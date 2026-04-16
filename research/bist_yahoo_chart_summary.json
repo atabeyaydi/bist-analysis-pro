@@ -1,0 +1,47 @@
+{
+  "bist100_1y_1d": {
+    "name": "bist100_1y_1d",
+    "pointCount": 253,
+    "latestClose": 14252.400390625,
+    "firstClose": 9266.099609375,
+    "percentChange": 53.81229418476246,
+    "latestVolume": 0,
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "symbol": "XU100.IS",
+    "regularMarketPrice": 14201.05,
+    "chartPreviousClose": 9266.1,
+    "fiftyTwoWeekHigh": 14532.7,
+    "fiftyTwoWeekLow": 8965
+  },
+  "bist100_5d_60m": {
+    "name": "bist100_5d_60m",
+    "pointCount": 46,
+    "latestClose": 14201.0498046875,
+    "firstClose": 13844.7802734375,
+    "percentChange": 2.573313004710781,
+    "latestVolume": 0,
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "symbol": "XU100.IS",
+    "regularMarketPrice": 14201.05,
+    "chartPreviousClose": 14073.8,
+    "fiftyTwoWeekHigh": 14532.7,
+    "fiftyTwoWeekLow": 8965
+  },
+  "bist100_1mo_1d": {
+    "name": "bist100_1mo_1d",
+    "pointCount": 23,
+    "latestClose": 14252.400390625,
+    "firstClose": 12956.7001953125,
+    "percentChange": 10.000232897117284,
+    "latestVolume": 0,
+    "currency": "TRY",
+    "exchangeName": "IST",
+    "symbol": "XU100.IS",
+    "regularMarketPrice": 14201.05,
+    "chartPreviousClose": 12956.7,
+    "fiftyTwoWeekHigh": 14532.7,
+    "fiftyTwoWeekLow": 8965
+  }
+}

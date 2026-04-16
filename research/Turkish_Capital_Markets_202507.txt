@@ -1,0 +1,3964 @@
+TURKISH CAPITAL MARKETS
+JULY 2025
+
+CONTENTS
+
+3
+
+Structure of the Turkish Financial Markets
+
+15
+
+Turkish Capital Markets Association
+
+23
+
+Turkish Capital Markets
+
+48
+
+Investment Institutions
+
+71
+
+Investor Profile
+
+STRUCTURE OF THE TURKISH CAPITAL MARKETS
+
+CAPITAL MARKETS BACKGROUND
+1982: Capital Markets Board established.
+1985: Istanbul Stock Exchange (ISE) established.
+1992: Takasbank (Settlement & Custody Bank) established.
+1995: Istanbul Gold Exchange (IGE) established.
+
+1997: Banks are forbidden to trade equities.
+2001: Association of Capital Markets Intermediary Institutions of Turkey established.
+CSD of Türkiye (MKK) established, Investors' Protection Fund established.
+2002: Private pension system introduced.
+2005: IFRS adopted for financial intermediaries and listed companies,
+Turkish Derivatives Exchange (TurkDex) established.
+Dematerialization of equities completed.
+2006: Dematerialization of corporate bonds & mutual funds completed.
+2009: Automated Disclosure Platform introduced.
+Istanbul International Financial Centre strategy announced.
+
+44
+
+CAPITAL MARKETS BACKGROUND
+2011: Forex regulation passed.
+2012: New Capital Markets Law passed.
+ISE demutualised and merged with Istanbul Gold Exchange under Borsa Istanbul.
+2013: Borsa Istanbul announced strategic partnership with Nasdaq, Borsa Istanbul and TurkDex merged.
+2014: The structure of the Association has changed and the membership base was expanded to cover asset management companies and investments
+trusts, in addition to brokerage firms and banks. The name of the Association was revised to Turkish Capital Markets Association.
+2015: Takasbank introduced the Electronic Fund Distribution Platform TEFAS.
+Borsa Istanbul introduced new trading platform BISTECH.
+2016: TCMA arbitration committees established.
+Turkey Wealth Fund established.
+
+2017: Auto-enrollment in the private pension system introduced.
+2018: Presidential Finance Office established.
+2019: TURIB- e-Warehouse Market started to operate.
+Equity based crowdfunding regulations introduced.
+2021: Takasbank launched the private pension fund trading platform BEFAS.
+New crowdfunding regulations introduced.
+2022: Guidelines on green and sustainable debt instruments and lease certificates released.
+2023: Turkey Sustainability Reporting Standards released.
+5
+
+REGULATORY STRUCTURE OF THE FINANCIAL MARKETS
+
+Capital Markets
+
+Insurance
+
+Payment System
+
+Banking Regulation and
+Supervision Agency (BRSA)
+
+Capital Markets Board
+(CMB)
+
+Insurance & Private Pension
+Regulation and Supervision
+Agency
+
+The Central Bank of Turkey
+
+-Banks’ Association of Türkiye
+-Participation Banks’ Association of
+Turkey
+-Association of Financial
+Institutions
+
+-Turkish Capital Markets
+Association
+-Borsa Istanbul
+-Turkish Appraisers Association
+
+-Banks
+-Participation Banks
+-Savings Deposit Insurance Fund
+-Leasing Companies
+-Factoring Companies
+-Consumer Finance Companies
+-NPL Management Companies
+-Rating, Audit Firms
+-Financial Holding Companies
+
+-Banks
+-Brokerage Firms
+-Asset Management Firms
+-Investment Trusts
+-CSD of Türkiye
+-Settlement and Custody Bank
+-Capital Markets Licensing and
+Training Agency
+-Investor Compensation Center
+-Public and Listed Companies
+-Rating, Appraisal, Audit Firms
+-Crowdfunding Platforms
+-Crypto Asset Transaction
+Platforms
+
+Banking
+
+6
+
+-Insurance Association of Turkey
+-Pension Monitoring Center
+
+The Association of Payment and
+Electronic Money Institutions
+of Turkey
+
+-Insurance Companies
+-Pension Companies
+-Pension Funds
+
+-Payment Institutions
+-Electronic Money Institutions
+
+CAPITAL MARKETS BOARD
+
+‣ Capital Markets Board (CMB) is the main regulatory and supervisory authority for
+the securities markets and institutions in Turkey.
+
+‣ The Board is responsible for the protection of rights and interests of investors.
+‣ The CMB’s jurisdiction areas:
+• Primary markets
+• Secondary markets
+• Investment services
+
+7
+
+BORSA ISTANBUL
+
+‣ Borsa Istanbul, formerly named as Istanbul Stock Exchange, was established in 1985.
+‣ The exchange was demutualised in 2013.
+‣ The exchanges operating in Turkey, namely Istanbul Stock Exchange, Istanbul Gold Exchange and the Turkish
+Derivatives Exchange merged under the roof of Borsa Istanbul.
+
+‣ The main markets and the traded securities on Borsa Istanbul are:
+• Equity Market: Shares, rights coupons, ETFs, warrants, certificates, real estate and venture capital
+investment funds; Turkish state mint certificates.
+• Debt Securities Market: Government bonds, corporate bonds, asset-backed securities, Islamic bonds,
+repo-reverse repo transactions, Turkish eurobonds, money market and swap transactions.
+• Derivatives Market: Single stock, equity index, foreign currency, physically delivered FX, precious
+metals, energy, foreign index and interest rate futures, single stock, currency, equity index, USDTRY
+and physically delivered USDTRY options.
+• Precious Metals and Diamond Market: Gold, silver, platinum and palladium.
+
+8
+
+TAKASBANK (ISTANBUL SETTLEMENT AND CUSTODY BANK)
+
+‣ Takasbank was established in 1988 as a department of Borsa Istanbul, It was incorporated as a separate company in
+1992 and became a non-deposit taking bank in 1995.
+
+‣ Takasbank is:
+• The clearing and settlement center for Borsa Istanbul
+• The central counterparty for Borsa Istanbul Futures & Options, Debt Securities, Equities, Money and Swap
+markets
+• The national numbering agency of Turkey
+
+‣ Services offered:
+• Securities Lending & Borrowing Market and Takasbank Money Market (Takasbank acts as CCP in those
+markets)
+• Clearing and central counter party services for Turkish lira interest rate swap and overnight index swap contracts
+in OTC markets
+• Custodian to private pension system
+• Operates the electronic fund (TEFAS) and private pension fund (BEFAS) distribution platforms
+• Record keeping for leveraged transactions and collateral management as trade repository.
+
+9
+
+CSD OF TÜRKİYE (MKK)
+
+‣ CSD of Türkiye (MKK) was established in 2001 as a private company.
+‣ MKK is:
+• The central securities depository for dematerialised securities including all publicly traded equities, mutual funds,
+government debt instruments (non-bank holdings only), corporate bonds and bills, asset backed securities, warrants real
+estate certificates, mint certificates and electronic warehouse receipts.
+• A securities settlement system operator (Centralised Dematerialised System).
+• The trade repository for the reporting of derivatives and fixed income transactions.
+
+‣ MKK also runs various electronic services for investors and companies:
+• Operates the Public Disclosure Platform (KAP); the single information platform on listed companies and investment
+funds.
+• Operates the Electronic General Meeting System (e-GENELKURUL); the single electronic platform for general meeting
+processes in Türkiye.
+• Provides investor information services through its e-YATIRIMCI platform.
+• Provides data on capital markets via its Data Analysis Platform (VAP).
+• Provides integrated crowdfunding services through its KFS system for crowdfunding platforms.
+• Acts as the registration centre for bearer shares of unlisted joint-stock companies through its HPKS system.
+
+10
+
+INVESTOR COMPENSATION CENTRE
+
+‣ Investors’ Protection Fund, which covered equity settlement obligations, was established in 2001.
+‣ Investor Compensation Centre replaced the Investors’ Protection Fund in 2013 with the renewed Capital Market Law.
+‣ It covers settlement obligations of all capital market instruments, up to TL ​1,645,665 in 2024, in case of liquidation or
+bankruptcy of investment institutions.
+
+‣ All investment institutions must be a member of the Investor Compensation Centre.
+
+11
+
+ACTIVITIES OF INTERMEDIARIES
+
+• Equity Trading*
+• Leveraged FX trading
+• Public Offering*
+BROKERAGE
+
+FIRMS
+
+• Asset Management
+• Investment Consultancy
+
+• Fixed Income Trading
+BANKS
+
+*Authorized activities for investment banks
+
+• Derivatives Trading (excluding equitylinked products for banks)
+
+12
+
+TYPES OF BROKERAGE FIRMS
+
+• Execution of orders from their own
+account by positioning their customers as
+counterparty
+• Minimum capital: TL 300 mn.
+
+• Execution of orders of in the name of
+customers and/or their own account
+• Offering custody services
+• Minimum capital: TL 150 mn.
+
+• Reception of orders and transfer them
+to other brokers
+• Minimum capital: TL 35 mn.
+
+13
+
+ASSET MANAGEMENT COMPANIES
+
+Portfolio
+Portfolio
+Management
+Management
+Companies
+Companies
+
+••Minimum
+capital
+required
+Minimum Capital
+required
+varies btw.
+TL 75 million
+and3.1
+TL 240
+millionand
+varies
+btw. TL
+million
+depending
+on AUM.*
+TL
+15.8 million
+depending on
+AUM.
+
+Real Estate/
+Venture Capital
+
+• May establish only real
+May establish
+establish
+only real
+realcapital
+estate or
+or
+•• estate
+May
+only
+estate
+or venture
+venture capital
+capital investment
+investment funds
+funds
+venture
+investment funds
+
+Portfolio
+Management
+Companies
+
+• Minimum capital required
+• varies
+Minimum Capital required varies
+btw. TL 1.5 million
+btw. TL 37.5 million and TL 120
+and
+TL
+7.9
+million
+million depending on AUM.
+depending on AUM.
+
+14
+
+TURKISH CAPITAL MARKETS ASSOCIATION
+
+TCMA
+
+‣ TCMA is the self-regulatory professional organization in the Turkish capital markets.
+‣ Brokerage firms, banks, asset management companies, and investment trusts are members of the Association.
+‣ Founded in April 2001 according to the Capital Markets Law.
+‣ Membership base expanded in 2014 with new law.
+
+‣ Membership is mandatory.
+‣ Under CMB supervision.
+
+16
+
+MEMBERS
+
+Investment Trusts
+
+215
+52
+
+Asset Management Firms
+
+231
+55
+
+242
+60
+
+Banks
+
+Brokerage Firms
+
+259
+
+264
+
+65
+
+67
+
+74
+
+53
+
+59
+
+65
+
+70
+
+45
+
+46
+
+49
+
+53
+
+54
+
+71
+
+71
+
+71
+
+71
+
+69
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/07
+
+17
+
+AIMS
+
+‣ Contribute to the development of the capital market.
+‣ Meet the collective needs of members and facilitate solidarity among its members.
+‣ Prevent unfair competition between its members.
+‣ Enhance know-how in the sector.
+
+18
+
+FUNCTIONS
+
+‣ Establish code of ethics for the profession.
+‣ Establish professional rules and regulations.
+‣ Conduct research.
+‣ Offer educational programs.
+
+‣ Assist in the resolution of disputes.
+‣ Cooperate with related foreign institutions.
+
+‣ Engage in financial literacy activities.
+
+19
+
+NATIONAL MEMBERSHIPS
+
+‣ Foreign Economic Relations Board of Turkey (DEİK), founder member since 2008.
+‣ Tax Council, member since 2013.
+‣ Istanbul Arbitration Center (ISTAC), member since 2017.
+‣ Impact Investing Advisory Board (EYDK), member since 2021.
+
+20
+
+INTERNATIONAL MEMBERSHIPS
+
+‣ Asia Securities Forum (ASF) member since 2009.
+‣ OECD International Network on Financial Education (INFE) affiliate member since 2015.
+‣ International Council of Securities Associations (ICSA) member since 2006.
+‣ International Organization of Securities Commissions (IOSCO) affiliate member since 2003.
+
+21
+
+PARTICIPATIONS
+CENTRAL SECURITIES DEPOSITORY
+
+‣ 5% stake
+‣ one seat at the board of directors, out of 8 members
+BORSA ISTANBUL
+
+‣ 1.3% stake
+CAPITAL MARKETS LICENSING & TRAINING AGENCY
+
+‣ 49% stake
+‣ 2 seats at the board of directors, out of 7 members
+JCR EURASIA CREDIT RATING AGENCY
+
+‣ 6% stake
+TURKEY SECURITIZATION COMPANY
+
+‣ 5% stake
+22
+
+TURKISH CAPITAL MARKETS
+
+BIST-100 INDEX & TRADING VOLUME
+
+İşlem Hacmi (myr. TL)
+
+BIST 100
+
+12,000
+
+350
+
+11,000
+300
+
+10,000
+
+250
+
+8,000
+7,000
+
+200
+
+6,000
+150
+
+5,000
+4,000
+
+100
+
+3,000
+2,000
+
+50
+
+1,000
+
+Source: Borsa Istanbul
+
+24
+
+06.25
+
+05.25
+
+04.25
+
+02.25
+03.25
+
+01.25
+
+12.24
+
+11.24
+
+10.24
+
+09.24
+
+08.24
+
+07.24
+
+06.24
+
+05.24
+
+04.24
+
+03.24
+
+02.24
+
+01.24
+
+12.23
+
+11.23
+
+10.23
+
+09.23
+
+08.23
+
+07.23
+
+06.23
+
+0
+
+05.23
+
+0
+
+Trading Volume
+
+BIST – 100 Index
+
+9,000
+
+MARKET CAPITALIZATION OF BORSA ISTANBUL (BILLION TL)
+
+13,423
+
+14,222
+
+2024
+
+2025/06
+
+10,043
+6,208
+
+2,182
+2021
+
+Source: Borsa İstanbul
+
+2022
+
+2023
+
+25
+25
+
+BREAKDOWN OF BORSA ISTANBUL MARKET CAPITALIZATION
+
+100%
+90%
+
+80%
+
+Technology
+
+70%
+
+Financials
+
+60%
+
+Services
+
+Industrials
+
+50%
+
+40%
+30%
+20%
+10%
+
+0%
+
+2020
+
+Source: Borsa İstanbul
+
+2021
+
+2022
+26
+26
+
+2023
+
+2024
+
+CONCENTRATION IN THE EQUITY MARKET (MCAP)
+
+No. of Equities
+
+1-10
+
+11-25
+
+26-50
+
+51-100
+
+100+
+
+100%
+90%
+80%
+
+70%
+60%
+50%
+40%
+30%
+20%
+10%
+0%
+
+2020
+
+Source: Borsa İstanbul
+
+2021
+
+2022
+
+27
+27
+
+2023
+
+2024
+
+DOMESTIC MARKET CAPITALIZATION* (2025/03, BILLION $)
+Lima
+Athens
+Colombia
+New Zealand
+Casablanca
+Chile Electronica
+Wien
+Tehran
+Kuwait
+Qatar
+Taipei
+Santiago
+HoChiMinh
+Dubai
+Philippines
+Warsaw
+Tel Aviv
+Borsa Istanbul
+Malaysia
+Mexico
+Thailand
+Singapore
+Brazil
+Abu Dhabi
+Spain
+S. Africa
+South Korea
+Australia
+OMX Nordic
+Taiwan
+Deutsche
+Swiss
+Saudi Arabia
+TMX
+Shenzhen
+NSE India
+Hong Kong
+Euronext
+Tokyo
+Shanghai
+Nasdaq OMX
+NYSE
+
+361
+
+6,317
+7,222
+27,090
+31,590
+0
+
+Source: WFE
+
+RANK
+25
+
+1,000
+
+2,000
+
+3,000
+
+28
+28
+
+4,000
+
+5,000
+
+6,000
+
+*WFE definition does not include mutual funds, exchange traded funds, investment trusts,
+unlisted firms and holding companies.
+
+MARKET CAPITALIZATION/GDP* (2024)
+Warsaw
+Shenzhen
+Taipei
+Astana International
+Nigeria
+Borsa Istanbul
+Lima
+Chile Electronic
+Zambia
+Brazil
+Croatia
+Cyprus
+Athens
+Tehran
+New Zealand
+Shanghai
+Bahrain
+Deutsche
+Spain
+HoChiMinh
+Luxembourg
+Casablanca
+Santiago
+Tel Aviv
+Philippines
+Mauritius
+Indonesia
+Jamaica
+Qatar
+South Korea
+Kuwait
+Australia
+Thailand
+Malaysia
+Nasdaq OMX
+NYSE
+Euronext
+OMX Nordic
+Singapore
+London Group
+NSE India
+BSE India
+Abu Dhabi
+TMX
+Tokyo
+Swiss
+S. Africa
+Saudi Arabia
+Taiwan
+Hong Kong
+
+28%
+
+209%
+245%
+248%
+291%
+1,132%
+0%
+
+Source: WFE, IMF
+
+RANK
+45
+
+50%
+
+100%
+
+29
+
+150%
+
+200%
+
+*Only main markets
+In USD terms
+
+NUMBER OF SECURITIES IN THE EQUITY MARKET
+
+Stars Market
+Main Market
+Watch List
+Pre-Market Trading Platform
+Other*
+
+572
+539
+483
+
+226
+
+446
+240
+141
+
+585
+
+316
+
+194
+
+269
+228
+
+19
+19
+39
+2021
+
+Source: Borsa İstanbul
+
+230
+
+220
+
+15
+25 19
+
+13
+
+2022
+
+208
+19
+
+16
+
+18
+
+47
+
+14 18
+16
+
+56
+
+2023
+
+2024
+
+2025/06
+
+30
+30
+
+*Includes SubMarket, Structured Products and Fund Market, Equity
+Market for Qualified Investors and Commodity Market.
+
+NUMBER OF LISTED COMPANIES* (2024)
+Mexico
+Kuwait
+Athens
+Amman
+Nigeria
+Lima
+Swiss
+Bulgaria
+Egypt
+S. Africa
+Philippines
+Chile Electronica
+Spain
+Brazil
+Dhaka
+Saudi Arabia
+Santiago
+Tehran
+HoChiMinh
+Deutsche
+Bulgaria
+Pakistan
+Tel Aviv
+Borsa Istanbul
+Singapore
+Canada
+Warsaw
+Taipei
+Thailand
+Wien
+Malaysia
+Taiwan
+OMX Nordic
+Euronext
+Australia
+NYSE
+Shanghai
+Hong Kong
+South Korea
+NSE India
+Shenzhen
+Nasdaq OMX
+TMX
+Tokyo
+China- NEEQ
+
+564
+
+3,377
+3,564
+3,941
+0
+
+Source: WFE
+
+RANK
+22
+
+500
+
+1,000
+
+1,500
+
+31
+31
+
+2,000
+
+2,500
+
+3,000
+
+*Borsa Istanbul data excludes mutual funds, investment trusts
+and Pre-Market Trading Platform
+
+EQUITY TRADING VOLUME OF BORSA ISTANBUL (BILLION TL)
+
+32,559
+
+33,907
+
+17,679
+
+17,360
+
+7,463
+2021
+
+Source: Borsa İstanbul
+
+2022
+
+2023
+
+2024
+
+32
+
+2025/06
+
+EQUITY TRADING VOLUME (2024, BILLION $)
+Athens
+Tel Aviv
+Warsaw
+Tehran
+Mexico
+Abu Dhabi
+Indonesia
+HoChiMinh
+Singapore
+S. Africa
+Thailand
+Spain
+Malaysia
+Saudi Arabia
+Taipei
+OMX Nordic
+Swiss
+Borsa Istanbul
+Brazil
+Australia
+Deutsche
+Miami Exchange
+TMX
+Euronext
+Taiwan
+Hong Kong
+South Korea
+NSE India
+CBOE Europe
+Tokyo
+Shanghai
+CBOE US
+Shenzhen
+NYSE
+Nasdaq OMX
+
+1,028
+
+8,724
+15,005
+16,143
+20,375
+30,448
+93,927
+0
+
+Source: WFE
+
+RANK
+18
+
+1,000
+
+2,000
+
+3,000
+
+33
+
+4,000
+
+5,000
+
+6,000
+
+Excluding London Stock Exchange.
+
+TURNOVER RATIO (2024, EQUITY TRADING VOLUME/MARKET CAPITALIZATION)
+Tel Aviv
+S. Africa
+Mexico
+Kuwait
+Singapore
+Pakistan
+Swiss
+OMX Nordic
+Euronext
+Spain
+Dhaka
+Warsaw
+Deutsche
+Thailand
+Egypt
+Australia
+Tehran
+NSE India
+TMX
+Hong Kong
+Malaysia
+NYSE
+HoChiMinh
+Taiwan
+Tokyo
+Brazil
+Shanghai
+South Korea
+Borsa Istanbul
+Nasdaq OMX
+Taipei
+Shenzhen
+
+271%
+307%
+271%
+450%
+0%
+
+Source: WFE
+
+RANK
+4
+
+50%
+
+100%
+
+150%
+
+34
+
+200%
+
+250%
+
+Excluding London Stock Exchange.
+
+SECURITIES LENDING/BORROWING IN BORSA ISTANBUL (BILLION TL)
+
+91.3
+
+94.1
+60.4
+
+2021
+
+Source: Takasbank
+
+2022
+
+12.1
+
+0.0
+
+2023
+
+2024
+
+35
+
+2025/06
+
+SHORT SELLING IN BORSA ISTANBUL
+25 00
+
+25 %
+
+Short Selling Volume (bn. TL)
+Share in Total Volume
+
+20 00
+
+15 00
+
+20 %
+
+15 %
+
+12%
+11%
+10 00
+
+10 %
+
+5%
+50 0
+
+5%
+
+2%
+824
+
+2,178
+
+525
+
+0
+
+883
+
+0
+
+0%
+
+2021
+
+Source: Borsa İstanbul
+
+2022
+
+2023
+36
+36
+
+2024
+
+2025/06
+
+MARGIN TRADING
+
+57,001
+
+Outstanding Loan Size (bn. TL)
+No. of Contracts
+
+44,413
+
+44,054
+37,777
+29,979
+
+62.6
+48.4
+
+74.8
+
+30.2
+
+11.4
+
+2021
+
+Source: TCMA
+
+2022
+
+2023
+
+37
+
+2024
+
+2025/05
+
+FUTURES TRADING VOLUME OF BORSA ISTANBUL
+
+Futures Trading Volume (bn. TL)
+No. of Contracts (million)
+
+2,075
+
+Source: Borsa İstanbul
+
+2,724
+
+2,083
+
+1,999
+
+4,458
+
+7,857
+
+11,601
+
+16,349
+
+1,338
+10,776
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+38
+
+TRADING VOLUME IN FUTURES MARKETS (2024, BILLION $)
+Matba Rofex
+Warsaw
+Malasysia DE
+
+466
+
+Borsa Istanbul
+JSE
+
+RANK
+25
+
+Spain
+Shanghai EX
+MCX-India
+NSE-IX India
+OMX Nordic
+Euronext
+NSE-India
+
+TAIFEX
+Hong Kong
+Korea
+Zhengzhou CE
+Dalian CE-China
+Tokyo SE
+LME-London
+CFFEX- China
+ICE (US)
+Montreal
+Shanghai FE
+BM&F Bovespa
+ASX Group
+
+Deutsche Börse
+
+134,187
+
+ICE (Europe)
+
+409,513
+
+CME Group
+
+2,111,910
+0
+
+Source: WFE
+
+10,000
+
+20,000
+
+39
+
+30,000
+
+40,000
+
+NUMBER OF LISTED CORPORATE BONDS IN BORSA ISTANBUL
+
+1,017
+
+823
+
+891
+
+867
+
+2023
+
+2024
+
+612
+
+2021
+
+Kaynak: WFE
+
+2022
+
+40
+
+2025/05
+
+MARKET VALUE OF DOMESTIC CORPORATE DEBT SECURITIES (BILLION TL)
+
+Bank
+Non Bank-Finance
+Non Finance
+
+535
+439
+
+146
+
+128
+
+301
+217
+151
+
+78
+
+85
+
+91
+
+49
+17
+2021
+
+Source: CBRT
+
+48
+2022
+
+222
+
+75
+173
+131
+
+95
+2023
+
+41
+41
+
+138
+
+167
+
+2024
+
+2025/06
+
+Lease certificates included.
+
+NUMBER OF LISTED CORPORATE BONDS (2025/03)
+Özbekistan
+Atina
+Brezilya
+Gana
+Namibya
+Nijerya
+Mauritius
+Pakistan
+Prag
+Bulgaristan
+Yeni Zelanda
+Tunus
+Ermenistan
+Baku
+FMDQ
+Meksika
+Tahran
+Lima
+İran
+Mısır
+Kosta Rika
+Varşova
+Macaristan
+Hong Kong
+Kolombiya
+Kazakistan
+Tel Aviv
+Borsa İstanbul
+Ulusal Hindistan
+Taipei
+Latin Amerika
+G. Afrika
+Şenzhen
+Güney Kore
+Şanghay
+
+RANK
+8
+978
+
+2,627
+10,100
+20371
+
+0
+
+Source: WFE, FESE
+
+500
+
+1000
+
+1500
+
+42
+42
+
+2000
+
+2500
+
+BOND TRADING VOLUME (BILLION TL)
+Eurobond
+Corporate Bonds
+5,397
+
+Government Bonds
+
+451
+
+627
+
+4,393
+
+287
+370
+
+691
+83
+185
+423
+2021
+Source: Borsa İstanbul
+
+1,610
+186
+382
+1,042
+2022
+
+2,309
+361
+
+4,319
+3,736
+
+612
+1,336
+
+2023
+43
+43
+
+2024
+
+2025/06
+OTC transactions included.
+
+REPO-REVERSE REPO, SWAP AND TAKASBANK MONEY MARKET
+TRADING VOLUME (TRILLION TL)
+BIST Swap
+
+235.6
+4.7
+10.3
+
+Takasbank Money Market
+BIST Repo-Reverse Repo
+
+188.9
+4.6
+2.7
+
+220.6
+181.6
+
+61.7
+
+21.6
+
+Source: Borsa Istanbul
+
+1.4
+11.4
+
+2.5
+0.9
+18.2
+
+20.7
+1.0
+3.5
+16.2
+
+48.9
+
+2021
+
+2022
+
+2023
+44
+44
+
+2024
+
+2025/06
+OTC transactions included.
+
+INITIAL PUBLIC OFFERINGS
+IPO Volume (bn. TL)
+No. of IPOs*
+54
+
+52
+
+40
+34
+
+11
+
+Source: Borsa İstanbul
+
+21.6
+
+19.3
+
+79.3
+
+59.8
+
+28.6
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+45
+45
+
+*Investment Trusts and ETFs included
+
+EQUITY FINANCING (BILLION TL)
+
+SPO + Rights Issue
+
+IPO
+
+157.1
+
+77.8
+
+105.7
+
+45.9
+55.6
+
+36.4
+
+36.3
+
+52.0
+79.3
+
+14.8
+
+Source: Borsa İstanbul
+
+21.6
+
+19.3
+
+2021
+
+2022
+
+59.8
+
+23.4
+28.6
+
+2023
+46
+46
+
+2024
+
+2025/06
+
+CORPORATE DEBT SECURITIES ISSUANCE
+Issuance (bn. TL)
+1,856
+
+1,813
+
+No. of Corporate
+Bonds Issued
+1,493
+1,294
+
+922
+
+2021
+Source: Borsa İstanbul
+
+2022
+
+2023
+47
+47
+
+2024
+
+2025/06
+
+INVESTMENT INSTITUTIONS
+
+FIXED INCOME TRADING VOLUME OF INTERMEDIARIES (BILLION TL)
+
+Brokerage Firms
+
+10,426
+
+Banks
+
+9,976
+1,559
+1,954
+
+Source: Borsa İstanbul
+
+2,699
+468
+
+1,308
+247
+1,060
+
+2,231
+
+2021
+
+2022
+
+3,808
+509
+
+8,867
+
+8,022
+
+3,299
+
+2023
+49
+49
+
+2024
+
+2025/06
+Excluding CBRT and Takasbank
+Excluding Eurobond transactions,
+OTC transactions included as of 30.06.2025
+
+REPO-REVERSE REPO TRADING VOLUME OF INTERMEDIARIES (BILLION TL)
+
+Brokerage Firms
+
+372,737
+
+Banks
+
+108,573
+
+296,215
+87,204
+
+264,165
+209,011
+
+61,147
+
+Source: TCMA
+
+29,412
+
+24,631
+
+3,828
+
+6,844
+22,568
+
+3,069
+21,562
+
+57,319
+
+2021
+
+2022
+
+2023
+50
+
+2024
+
+2025/06
+Excluding CBRT and Takasbank
+OTC transactions included, as of 30.06.2025
+
+EQUITY TRADING VOLUME OF INTERMEDIARIES (BILLION TL)
+
+Banks
+65,481
+
+Brokerage Firms
+
+6,960
+
+68,617
+8,870
+
+35,408
+
+59,747
+
+3,999
+
+35,171
+4,740
+
+58,520
+
+15,027
+1,609
+
+31,409
+
+30,431
+
+13,418
+2021
+
+Source: Borsa Istanbul
+
+2022
+
+2023
+51
+
+2024
+
+2025/06
+
+FUTURES TRADING VOLUME OF INTERMEDIARIES (BILLION TL)
+Banks
+Brokerage Firms
+
+32,699
+2,716
+
+23,161
+21,552
+1,673
+
+2,485
+15,635
+29,983
+
+916
+8,872
+
+20,676
+
+19,879
+
+390
+14,719
+8,483
+
+2021
+Source: Borsa Istanbul
+
+2022
+
+2023
+52
+
+2024
+
+2025/06
+
+Excluding CBRT.
+
+FOREX TRADING VOLUME (BILLION TL)
+
+Liquidity Provider
+Client
+
+42,513
+
+18,261
+28,908
+24,872
+
+21,015
+
+12,129
+10,420
+
+10,004
+
+12,637
+
+24,252
+
+5,413
+14,452
+
+16,779
+11,011
+
+7,224
+2021
+
+Source: TCMA
+
+2022
+
+2023
+53
+
+2024
+
+2025/05
+
+CONCENTRATION IN TRADING VOLUMES (2025/06)
+No. of Intermediaries
+
+14%
+21%
+
+51+
+
+21-50
+
+11-20
+
+1-10
+
+10%
+
+12%
+
+20%
+
+18%
+
+11%
+
+88%
+
+Source: Borsa Istanbul, TCMA
+
+65%
+
+70%
+
+69%
+
+Equity
+
+Fixed Income
+
+Futures
+54
+
+Forex (Customer)
+Forex (Customer) as of May
+
+TOP 10 MEMBERS IN THE MARKETS (2025/06)
+Futures Market
+
+Equity Market
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+BANK OF AMERICA
+YAPI KREDİ YATIRIM
+İŞ YATIRIM
+AK YATIRIM
+İNFO YATIRIM
+ZİRAAT YATIRIM
+GARANTİ YATIRIM
+QNB YATIRIM
+DENİZ YATIRIM
+VAKIF YATIRIM
+Total (billion TL)
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+13%
+12%
+11%
+7%
+4%
+4%
+4%
+4%
+3%
+3%
+35,170
+
+JPMORGAN
+TÜRKİYE GARANTİ BANKASI
+Akbank
+TÜRKİYE İŞ BANKASI
+FİNANSBANK
+Ziraat Yatırım
+HSBC
+Vakıfbank
+Vakıf Yatırım
+Aktif Yatırım
+Total (billion TL)
+
+Source: Borsa Istanbul, TCMA
+
+20%
+13%
+7%
+6%
+6%
+5%
+4%
+4%
+3%
+2%
+21,551
+
+Forex Market (Customer)**
+
+Fixed Income Market*
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+YAPI KREDİ YATIRIM
+İŞ YATIRIM
+QNB YATIRIM
+İNFO YATIRIM
+AK YATIRIM
+BANK OF AMERICA
+TEB YATIRIM
+DENİZ YATIRIM
+TACİLER YATIRIM
+GARANTİ MENKUL
+Total (billion TL)
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+15%
+13%
+9%
+7%
+6%
+5%
+5%
+4%
+3%
+3%
+9,976
+
+55
+
+GCM YATIRIM
+INTEGRAL YATIRIM
+İNFO YATIRIM
+MEKSA YATIRIM
+ALB YATIRIM
+NOOR CAPITAL
+QNB YATIRIM
+GEDİK YATIRIM
+İŞ YATIRIM
+TRİVE YATIRIM
+Total (billion TL)
+
+31%
+14%
+13%
+9%
+5%
+4%
+4%
+3%
+3%
+3%
+13,837
+
+*Excluding Central Bank and Takasbank
+**As of May
+
+NUMBER OF FINALIZED CORPORATE FINANCE DEALS (BROKERAGE FIRMS ONLY)
+
+Other Financing
+
+Privatization
+
+M&A
+
+1,769
+45
+81 64
+
+1,304
+
+IPO&SPO-Equities
+
+Corporate Actions
+
+Other Consultancy
+
+Bond Issuance
+
+1,664
+64
+73
+78
+
+1,385
+41
+81
+50
+
+59
+71
+72
+
+1,567
+
+1,443
+1,204
+
+1,085
+
+401
+3733 14
+341
+
+2021
+Source: TCMA
+
+2022
+
+2023
+56
+
+2024
+
+2025/03
+
+INSTITUTIONAL INVESTMENTS (BILLION TL)
+
+Investment Trusts + Venture Capital Investment Trusts
+
+7,860
+
+REITs
+Pension Funds
+
+6,457
+
+26
+560
+
+24
+529
+
+1,479
+
+Mutual Funds
+
+1,230
+
+2,948
+19
+
+1,452
+672
+
+344
+
+755
+
+14
+434 205
+
+8 95
+244
+326
+
+799
+
+1,830
+
+4,675
+
+5,795
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/05
+
+Source: Borsa Istanbul, TCMA
+
+57
+
+Mcap of investment trusts
+
+ASSET MANAGEMENT BY BROKERAGE FIRMS
+
+Assets under Management (bn. TL)
+
+No. of Investors
+3,410
+
+3,206
+
+3,176
+
+3,074
+
+2,634
+
+Source: TCMA
+
+4.4
+
+10.8
+
+19.0
+
+30.4
+
+31.5
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/03
+
+58
+
+ASSET MANAGEMENT BY ASSET MANAGEMENT COMPANIES (BILLION TL)
+
+Discretionary
+Investment Trust
+Pension Funds
+Mutual Funds
+
+7,931
+1,088
+6,891
+984
+
+1,479
+
+1,230
+3,163
+577
+1,575
+653
+82
+326
+2021
+
+Source: TCMA
+
+244
+
+755
+
+335
+433
+806
+
+1,830
+
+2022
+
+2023
+
+59
+
+5,795
+4,675
+
+2024
+
+2025/05
+
+CONCENTRATION IN ASSET MANAGEMENT FIRMS (2025/05)
+
+Number of Asset Management Companies
+
+21%
+
+10+
+
+3%
+11%
+
+6-10
+
+1-5
+
+8%
+8%
+
+8%
+
+26%
+
+86%
+
+83%
+
+Pension Funds
+
+Discretionary Asset Man.
+
+92%
+
+52%
+
+Mutual Funds
+
+Source: TCMA
+
+60
+
+Investment Trusts
+
+TOP 5 MEMBERS IN ASSET MANAGEMENT ACTIVITIES (2025/05)
+
+Mutual Funds
+1
+2
+3
+4
+5
+
+GARANTİ PORTFÖY
+AK PORTFÖY
+ZİRAAT PORTFÖY
+DENİZ PORTFÖY
+İŞ PORTFÖY
+Total (billion TL)
+
+Pension Funds
+12%
+11%
+11%
+10%
+9%
+5,795.1
+
+Discretionary Asset Management
+1
+2
+3
+4
+5
+
+Source: TCMA
+
+ZİRAAT PORTFÖY
+AZİMUT PORTFÖY
+AK PORTFÖY
+İŞ PORTFÖY
+İSTANBUL PORTFÖY
+Total (billion TL)
+
+1
+2
+3
+4
+5
+
+ZİRAAT PORTFÖY
+AK PORTFÖY
+İŞ PORTFÖY
+GARANTİ PORTFÖY
+YAPI KREDİ PORTFÖY
+Total (billion TL)
+
+21%
+19%
+18%
+16%
+12%
+1,479.3
+
+Investment Trusts
+50%
+14%
+8%
+6%
+5%
+1,088.7
+
+1
+2
+3
+4
+5
+
+61
+
+METRO PORTFÖY
+İŞ PORTFÖY
+LOGOS PORTFÖY
+HEDEF PORTFÖY
+ATLAS PORTFÖY
+Total (billion TL)
+
+37%
+20%
+15%
+14%
+7%
+2.82
+
+BROKERAGE FIRMS’ BRANCH NETWORK
+Bank Branches
+9,827
+128
+302
+
+Source: TCMA
+
+Branches
+
+9,900
+124
+327
+
+Rep. Offices
+
+9,638
+145
+
+9,749
+141
+
+9,595
+
+120
+
+340
+
+390
+410
+
+9,397
+
+9,449
+
+9,153
+
+9,218
+
+9,065
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/03
+
+62
+
+BROKERAGE FIRMS’ EMPLOYEES
+Male Employees
+Female Employees
+
+8,075
+
+8,062
+
+3,588
+
+3,584
+
+4,231
+
+4,487
+
+4,478
+
+2023
+
+2024
+
+2025/03
+
+7,573
+
+6,771
+3,342
+
+6,179
+2,948
+2,656
+
+Source: TCMA
+
+3,523
+
+3,823
+
+2021
+
+2022
+
+63
+
+ASSET MANAGEMENT COMPANIES’ EMPLOYEES
+
+Male Employees
+
+Female Employees
+1,734
+
+1,774
+
+661
+
+684
+
+1073
+
+1090
+
+2024
+
+2025/03
+
+1,518
+1,187
+559
+932
+
+455
+
+359
+
+573
+
+2021
+
+Source: TCMA
+
+728
+
+2022
+
+894
+
+2023
+64
+
+BALANCE SHEET OF BROKERAGE FIRMS (BILLION TL)
+Current Assets
+
+Total Assets
+
+Shareholders' Equity
+
+338.1
+274.0
+
+192.6
+
+353.3
+
+289.6
+
+204.1
+
+145.4 152.4
+115.1
+68.7
+
+57.6 61.4
+32.1
+
+16.8
+
+2021
+Source: TCMA
+
+125.9
+
+2022
+
+2023
+65
+
+2024
+
+2025/03
+Not inflation adjusted
+
+INCOME STATEMENT OF BROKERAGE FIRMS (BILLION TL)
+Total Revenues
+
+Operating Profit
+
+Net Profit
+
+89.2
+
+65.9
+58.8
+
+48.8
+
+48.7
+35.4
+
+27.2
+
+11.6
+
+16.9 14.5
+7.0
+
+2021
+Source: TCMA
+
+25.2
+
+14.5
+
+20.9
+
+5.8
+2022
+
+2023
+66
+
+2024
+
+2025/03
+Not inflation adjusted
+
+BREAKDOWN OF BROKERAGE FIRMS’ REVENUES (BILLION TL)
+Brokerage Commissions
+
+Proprietary Trading Profits
+
+Corporate Finance
+
+Others
+
+88.3
+
+65.5
+50.1
+29.0
+
+27.2
+
+2.9
+11.9
+
+11.6
+3.1
+0.8 1.8
+5.8
+
+2021
+
+Source: TCMA
+
+11.3
+1.0
+3.4
+11.3
+
+2022
+
+2.7
+10.1
+
+24.8
+
+21.7
+
+25.4
+
+13.1
+1.0
+3.8
+6.9
+
+2023
+
+2024
+
+2025/03
+
+67
+
+Not inflation adjusted
+
+BALANCE SHEET OF ASSET MANAGEMENT COMPANIES (BILLION TL)
+
+41.9
+
+Current Assets
+Total Assets
+Shareholders' Equity
+
+36.0
+29.9
+
+35.7
+
+33.1
+
+29.7
+
+17.7
+14.2
+6.3
+
+7.5
+
+14.3
+
+5.9
+
+3.3 3.4 2.8
+2021
+Source: TCMA
+
+2022
+
+2023
+68
+
+2024
+
+2025/03
+Not inflation adjusted
+
+INCOME STATEMENT OF ASSET MANAGEMENT COMPANIES (BILLION TL)
+
+Total Revenues
+Operating Profit
+Net Profit
+
+20.9
+16.6
+
+10.5
+
+9.6
+
+15.6
+
+8.5
+
+7.1
+4.8
+
+1.9 1.7
+
+2021
+
+Source: TCMA
+
+3.9
+
+6.0
+
+5.7
+
+3.5
+
+1.5
+
+2022
+
+2023
+
+69
+
+2024
+
+2025/03
+
+Not inflation adjusted
+
+BREAKDOWN OF ASSET MANAGEMENT COMPANIES’ REVENUES (MILLION TL)
+Discretionary Asset Mgmt.
+Financial Advisory
+Pension Fund Mgmt.
+
+Other
+Investment Trust Mgmt.
+Mutual Fund Mgmt.
+20,736
+1,045
+1,560
+936 29
+
+10,437
+854
+35
+629
+
+1,936
+165
+6
+187
+1,400
+2021
+
+Source: TCMA
+
+162
+
+4,739
+603
+600
+339 13
+3,206
+2022
+
+1,258
+
+7,003
+17,357
+
+171
+268
+
+7,661
+
+2023
+70
+
+4
+
+6,560
+
+2024
+
+2025/03
+
+Not inflation adjusted
+
+INVESTOR PROFILE
+
+BREAKDOWN OF TOTAL SAVINGS (BILLION TL)
+Equities
+
+Fixed Income
+
+48,006
+
+Deposits
+33,722
+
+6,087
+
+5,746
+25,182
+4,184
+15,755
+
+11,787
+9,421
+
+6,376
+
+2,603
+8,440
+
+4,390
+
+873
+2,373
+
+18,555
+
+22,272
+
+2024
+
+2025/06
+
+14,622
+8,762
+
+5,193
+2021
+Source: BRSA, MKK, TCMA estimates
+
+2022
+
+2023
+72
+
+SAVINGS OF DOMESTIC INVESTORS (%, BILLION TL)
+100%
+
+525
+90%
+
+80%
+
+2,627
+
+3,640
+
+3,942
+
+6,297
+
+8,792
+
+11,284
+
+8,220
+
+13,685
+
+17,399
+
+20,871
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+1,842
+
+2,326
+4,365
+
+70%
+
+60%
+
+50%
+
+40%
+
+30%
+
+4,906
+
+20%
+
+10%
+
+0%
+
+2021
+
+Source: BRSA, MKK, TCMA estimates
+
+73
+
+Equities
+Fixed Income
+Deposits
+
+SAVINGS OF FOREIGN INVESTORS (%, BILLION TL)
+100%
+
+Equities
+
+90%
+
+Fixed Income
+
+80%
+
+Deposits
+
+348
+70%
+
+760
+
+2,106
+
+1,557
+
+2,145
+
+60%
+
+50%
+
+47
+40%
+
+25
+
+79
+
+629
+
+503
+
+30%
+
+20%
+
+288
+
+542
+
+938
+
+1,157
+
+1,402
+
+10%
+
+0%
+
+2021
+
+Source: BRSA, MKK, TCMA estimates
+
+2022
+
+2023
+
+2024
+74
+
+2025/06
+
+NUMBER OF EQUITY INVESTORS
+
+Number of Equity Investors
+(thousand)
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+Domestic Investors
+
+2,341.9
+
+3,766.4
+
+7,614.9
+
+6,839.7
+
+6,447.0
+
+Domestic Individuals
+
+2,333.6
+
+3,757.3
+
+7,604.4
+
+6,829.0
+
+6,436.1
+
+Domestic Corporations
+
+7.4
+
+8.0
+
+9.3
+
+9.3
+
+9.3
+
+Domestic Other
+
+0.9
+
+1.1
+
+1.3
+
+1.5
+
+1.6
+
+Foreign Investors
+
+13.1
+
+17.0
+
+28.9
+
+29.4
+
+29.0
+
+Foreign Individuals
+
+10.7
+
+14.8
+
+26.6
+
+26.9
+
+26.5
+
+Foreign Corporations
+
+1.2
+
+1.1
+
+1.1
+
+1.1
+
+1.1
+
+Foreign Other
+
+1.3
+
+1.2
+
+1.3
+
+1.4
+
+1.4
+
+2,355.1
+
+3,783.5
+
+7,643.9
+
+6,869.1
+
+6,476.0
+
+Total
+
+Source: MKK
+
+75
+
+NUMBER OF EQUITY INVESTORS
+
+06.2025
+
+04.2025
+
+02.2025
+
+12.2024
+
+10.2024
+
+08.2024
+
+06.2024
+
+04.2024
+
+02.2024
+
+12.2023
+
+10.2023
+
+08.2023
+
+06.2023
+
+04.2023
+
+02.2023
+
+12.2022
+
+10.2022
+
+No. of Investors
+
+08.2022
+
+06.2022
+
+04.2022
+
+02.2022
+
+12.2021
+
+10.2021
+
+06.2021
+
+9,000,000
+8,500,000
+8,000,000
+7,500,000
+7,000,000
+6,500,000
+6,000,000
+5,500,000
+5,000,000
+4,500,000
+4,000,000
+3,500,000
+3,000,000
+2,500,000
+2,000,000
+1,500,000
+1,000,000
+500,000
+0
+
+08.2021
+
+No. of Active Accounts*
+
+*No. of Active Accounts: Accounts with at least one order execution per month
+
+Source: TCMA, MKK
+
+76
+
+Double counting due to investors with accounts in multiple brokers
+
+BREAKDOWN OF MARKET CAPITALIZATION (BILLION TL)
+Foreigners' Portfolio
+Domestics' Portfolio
+Privately Held
+
+13,423
+
+14,222
+2,145
+
+2,106
+
+10,043
+1,557
+
+6,208
+
+3,606
+
+3,889
+
+2,600
+
+760
+1,836
+2,183
+
+8,188
+
+2024
+
+2025/06
+
+5,886
+
+348
+525
+1,310
+
+3,612
+
+2021
+
+2022
+
+Source: MKK, Borsa Istanbul
+
+7,711
+
+2023
+77
+
+SHARE OF FOREIGN INVESTORS
+Trading Vol.
+
+MCap
+60%
+
+Share in Free Float Mcap (left)*
+
+Share in Trading Volume (right)
+
+36%
+32%
+
+50%
+
+28%
+40%
+
+24%
+20%
+
+30%
+16%
+20%
+
+12%
+8%
+
+10%
+4%
+0%
+
+0%
+
+2021
+
+Source: MKK, Borsa Istanbul
+
+2022
+
+2023
+
+78
+
+2024
+
+2025/05
+
+EQUITY OWNERSHIP ACCORDING TO INVESTOR CATEGORIES (%, BILLION TL)
+100%
+
+90%
+
+146
+
+331
+
+537
+
+766
+
+784
+
+For. Other
+For. Corporation
+
+80%
+
+70%
+
+60%
+
+420
+199
+3
+77
+
+11
+420
+
+1,326
+
+1,344
+
+For. Individual
+
+14
+766
+
+17
+
+Dom. Other
+
+874
+
+Dom. Corporation
+
+568
+
+50%
+
+40%
+
+10
+264
+
+1,009
+
+Dom. Individual
+
+743
+
+153
+
+1,020
+
+1,105
+
+30%
+
+20%
+
+294
+
+1,003
+
+1,438
+
+1,820
+
+1,911
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+10%
+
+0%
+
+2021
+
+Source: MKK
+
+79
+
+EQUITY TRADING VOLUME BY INVESTOR CATEGORIES
+100%
+
+For. Institutional
+
+90%
+
+For. Corporation
+
+80%
+
+For. Individual
+
+Dom. Institutional
+
+70%
+
+Dom. Corporation
+60%
+
+Dom. Individual
+50%
+
+40%
+
+30%
+
+20%
+
+10%
+
+0%
+
+2021
+
+Source: TCMA
+
+2022
+
+2023
+
+2024
+80
+
+2025/03
+
+NUMBER OF CORPORATE BOND INVESTORS
+
+Number of Corporate Bond Investors
+2021
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+Domestic Investors
+
+46,793
+
+40,669
+
+45,906
+
+47,896
+
+46,578
+
+Domestic Individuals
+
+45,013
+
+38,832
+
+44,378
+
+46,507
+
+45,233
+
+Domestic Corporations
+
+1,163
+
+1,212
+
+906
+
+774
+
+715
+
+Domestic Other
+
+617
+
+625
+
+622
+
+615
+
+630
+
+Foreign Investors
+
+388
+
+274
+
+232
+
+266
+
+249
+
+Foreign Individuals
+
+365
+
+252
+
+212
+
+218
+
+209
+
+Foreign Corporations
+
+18
+
+17
+
+15
+
+28
+
+30
+
+Foreign Other
+
+5
+
+5
+
+5
+
+20
+
+10
+
+47,181
+
+40,943
+
+46,138
+
+48,162
+
+46,827
+
+Total
+
+Source: MKK
+
+81
+
+Lease certificates (sukuks) excluded,
+
+CORPORATE BOND OWNERSHIP ACCORDING TO INVESTOR CATEGORIES (%, BILLION TL)
+100%
+
+1.0
+
+0.6
+
+0.7
+
+9.3
+
+26.0
+
+90%
+
+For. Other
+For. Corporation
+
+80%
+
+For. Individual
+
+70%
+
+79.2
+
+111.8
+
+175.8
+
+143.0
+
+219.4
+
+Dom. Other
+
+60%
+
+Dom. Corporation
+
+50%
+
+Dom. Individual
+
+40%
+
+30%
+
+20%
+
+127.3
+
+19.9
+
+40.8
+
+71.0
+
+13.4
+
+14.5
+
+17.3
+
+27.5
+
+27.2
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+129.2
+
+10%
+
+0%
+
+Source: MKK
+
+82
+Lease certificates (sukuks) excluded
+
+MUTUAL FUND INVESTORS
+Portfolio Size (bn. TL)
+5.5
+
+Number of Investors (mn.)
+
+5.6
+
+4.3
+
+3.6
+3.2
+
+Source: MKK
+
+298
+
+766
+
+1,793
+
+4,621
+
+6,031
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+83
+
+PENSION FUND INVESTORS
+Auto Enrolment - Portfolio Size (bn. TL)
+Voluntary Enrolment - Portfolio Size (bn. TL)
+Voluntary Enrolment - Number of Investors (mn.)
+Auto Enrolment - Number of Investors (mn.)
+Unique Number of Investors (mn.)
+
+15.2
+
+15.4
+
+14.2
+
+98
+
+12.9
+11.8
+83
+
+8.8
+7.0
+6.3
+6.2
+
+7.8
+7.350
+
+8.6
+7.6
+
+7.6
+
+6.7
+32
+
+16
+
+Source: PMC
+
+228
+
+349
+
+626
+
+1,013
+
+1,280
+
+2021
+
+2022
+
+2023
+
+2024
+
+2025/06
+
+84
+Portfolio size includes government contributions
+
+BREAKDOWN OF FUTURES TRADING VOLUME BY INVESTOR CATEGORIES*
+100%
+
+For. Institutional
+
+90%
+
+For. Corporation
+
+80%
+
+For. Individual
+Dom. Institutional
+
+70%
+
+Dom. Corporation
+60%
+
+Dom. Individual
+50%
+
+40%
+30%
+20%
+10%
+0%
+
+2021
+
+Source: TCMA
+
+2022
+
+2023
+
+2024
+
+85
+
+2025/03
+
+*Brokerage firms and investment banks only
+
+BREAKDOWN OF FOREX TRADING VOLUME BY INVESTOR CATEGORIES
+100%
+
+For. Institutional
+
+For. Corporation
+80%
+
+For. Individual
+Dom. Institutional
+Dom. Corporation
+
+60%
+
+Dom. Individual
+40%
+
+20%
+
+0%
+
+2021
+
+Source: TCMA
+
+2022
+
+2023
+
+2024
+86
+
+2025/03
+
+www.tspb.org.tr
+
+arastirma@tspb.org.tr
+
+87
+
+

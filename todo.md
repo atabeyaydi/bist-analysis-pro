@@ -1,0 +1,29 @@
+# Project TODO
+
+- [x] Create a premium single-page dark-theme experience with gold and amber accents suitable for pitching, education, and strategic planning.
+- [x] Build a sticky top navigation bar with exact labels: Overview, PESTEL, SWOT, Charts, Key Takeaways.
+- [x] Implement smooth scrolling navigation behavior for all major sections.
+- [x] Design a hero section with a BIST market overview and animated KPI cards for market cap, BIST 100 index level, number of listed companies, and daily volume.
+- [x] Select and document the most suitable business analysis framework narrative for BIST, centered on PESTEL and supported by SWOT.
+- [x] Create six color-coded PESTEL cards with BIST-specific insights and representative icons for Political, Economic, Social, Technological, Environmental, and Legal dimensions.
+- [x] Create a four-quadrant SWOT matrix with realistic BIST-specific strengths, weaknesses, opportunities, and threats.
+- [x] Build interactive Recharts visualizations including a BIST 100 historical performance line chart, a sector breakdown donut chart, and a foreign vs. domestic investor ratio bar chart.
+- [x] Add a Key Takeaways section with strategic recommendations tailored to investors, policymakers, and educators.
+- [x] Implement a fully responsive layout optimized for desktop, tablet, and mobile viewports.
+- [x] Create a forecasting simulation and testing environment using multiple forecasting algorithms, public indicators, detailed data panels, and projected buy/sell transaction signals a few days in advance.
+- [x] Ensure the forecasting environment references publicly available data panels and indicators and is presented with analysis depth appropriate for formal strategic use.
+- [x] Add polished motion, spacing, typography, and visual hierarchy consistent with an elegant financial presentation.
+- [x] Add supporting server-side or typed local data structures needed to power charts, scenario panels, and forecasting simulations.
+- [x] Write and run Vitest coverage for core analysis and forecasting data logic.
+- [x] Validate the app state, responsiveness, and production readiness before final delivery.
+- [ ] Save a final checkpoint so the site can be published through the interface.
+- [ ] Provide the user with the project result and clear instructions for making the site public and permanent through the interface.
+- [x] Add an accurate bilingual language switcher supporting both English and Turkish across all navigation labels, section content, chart text, and strategic recommendations.
+- [x] Implement multi-horizon forecasting outputs for 1-hour, 2-hour, 4-hour, 1-day, 3-day, 5-day, 7-day, and 1-month forward signals.
+- [x] Shape the forecasting environment as a Bloomberg-style professional educational simulation with multiple algorithms, confidence scoring, dense public indicator panels, and simulated buy/sell signals.
+- [x] Ensure the bilingual content conversion remains accurate and presentation-ready for formal pitching and educational use.
+- [x] Add true entrance/count-up animation behavior to the hero KPI cards.
+- [x] Expand the forecasting area with explicit horizon testing controls and projected signal outputs beyond static action labels.
+- [x] Add visible indicator panels for the forecasting engine, including trend, momentum, mean reversion, and volatility readings.
+- [x] Add Vitest coverage for bilingual content mappings and structural analysis data.
+- [x] Run and pass a production build check after the final UI refinements.

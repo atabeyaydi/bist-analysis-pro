@@ -18,3 +18,7 @@ The next iteration should prioritize replacing any component styles that are fig
 The clean screenshot confirms that the page is functional but still visually flatter than intended. The header text, navigation, and language toggle remain materially less styled than expected, and several card surfaces are not yet reading as premium glass or elevated panels in the viewport. The issue is not annotation overlay; it is genuine under-expression of the intended design system in the current render.
 
 This suggests the next iteration should simplify the layout primitives further and explicitly strengthen visible panel backgrounds, borders, padding, and hierarchy rather than relying on subtle token-based styling alone.
+
+## HMR verification after WebSocket fix
+
+After updating the middleware-mode Vite HMR settings in `server/_core/vite.ts`, the affected preview URL with `?from_webdev=1` loaded successfully and the browser console returned no output during verification. This indicates the prior Vite fallback WebSocket error is no longer reproducing in the checked preview state.

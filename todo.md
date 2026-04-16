@@ -16,8 +16,8 @@
 - [x] Add supporting server-side or typed local data structures needed to power charts, scenario panels, and forecasting simulations.
 - [x] Write and run Vitest coverage for core analysis and forecasting data logic.
 - [x] Validate the app state, responsiveness, and production readiness before final delivery.
-- [ ] Save a final checkpoint so the site can be published through the interface.
-- [ ] Provide the user with the project result and clear instructions for making the site public and permanent through the interface.
+- [x] Save a final checkpoint so the site can be published through the interface.
+- [x] Provide the user with the project result and clear instructions for making the site public and permanent through the interface.
 - [x] Add an accurate bilingual language switcher supporting both English and Turkish across all navigation labels, section content, chart text, and strategic recommendations.
 - [x] Implement multi-horizon forecasting outputs for 1-hour, 2-hour, 4-hour, 1-day, 3-day, 5-day, 7-day, and 1-month forward signals.
 - [x] Shape the forecasting environment as a Bloomberg-style professional educational simulation with multiple algorithms, confidence scoring, dense public indicator panels, and simulated buy/sell signals.
@@ -27,3 +27,5 @@
 - [x] Add visible indicator panels for the forecasting engine, including trend, momentum, mean reversion, and volatility readings.
 - [x] Add Vitest coverage for bilingual content mappings and structural analysis data.
 - [x] Run and pass a production build check after the final UI refinements.
+- [x] Fix the Vite HMR WebSocket connection error in the preview environment so the page loads without dev-console connection failures.
+- [x] Verify the corrected preview in the browser and confirm the single-page BIST experience still renders correctly after the HMR fix.

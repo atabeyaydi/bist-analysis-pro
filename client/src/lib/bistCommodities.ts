@@ -71,12 +71,12 @@ export type CommoditySummary = {
   rsi: number;
 };
 
-const timeframeConfig: Record<CommodityTimeframe, { points: number; drift: number }> = {
-  "1D": { points: 24, drift: 0.3 },
-  "1W": { points: 7, drift: 0.6 },
-  "1M": { points: 22, drift: 1.2 },
-  "3M": { points: 66, drift: 1.7 },
-  "1Y": { points: 52, drift: 2.4 },
+const timeframeConfig: Record<CommodityTimeframe, { points: number; drift: number; scale: number }> = {
+  "1D": { points: 24, drift: 0.3, scale: 1 },
+  "1W": { points: 7, drift: 0.6, scale: 5 },
+  "1M": { points: 22, drift: 1.2, scale: 22 },
+  "3M": { points: 66, drift: 1.7, scale: 66 },
+  "1Y": { points: 52, drift: 2.4, scale: 252 },
 };
 
 const round = (value: number, digits = 2) => Number(value.toFixed(digits));
@@ -113,8 +113,7 @@ function buildPointLabel(index: number, timeframe: CommodityTimeframe) {
   if (timeframe === "1D") return `${String(index + 1).padStart(2, "0")}:00`;
   if (timeframe === "1W") return `D${index + 1}`;
   if (timeframe === "1M") return `W${Math.floor(index / 5) + 1}-D${(index % 5) + 1}`;
-  if (timeframe === "3M") return `W${index + 1}`;
-  return `M${index + 1}`;
+  return `W${index + 1}`;
 }
 
 export function buildCommoditySeries(symbol: string, timeframe: CommodityTimeframe): CommodityChartPoint[] {
@@ -155,7 +154,7 @@ export function buildCommoditySummary(symbol: string, timeframe: CommodityTimefr
   const latest = points[points.length - 1];
   const previous = points[Math.max(0, points.length - 2)] ?? latest;
   const changePct = previous.close === 0 ? 0 : round(((latest.close - previous.close) / previous.close) * 100, 2);
-  const timeframeScale = timeframe === "1D" ? 1 : timeframe === "1W" ? 5 : timeframe === "1M" ? 22 : timeframe === "3M" ? 66 : 252;
+  const timeframeScale = timeframeConfig[timeframe].scale;
   return {
     price: latest.close,
     changePct,

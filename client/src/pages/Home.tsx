@@ -257,11 +257,28 @@ export default function Home() {
       : "bg-rose-500/20 text-rose-200 border-rose-400/35";
   const selectedSymbolChangeLabel = `${commoditySummary.changePct > 0 ? "+" : ""}${commoditySummary.changePct.toFixed(2)}%`;
 
-  const chartFooterTime = new Date().toLocaleString(locale === "en" ? "en-GB" : "tr-TR", {
-    dateStyle: "medium",
-    timeStyle: "medium",
-    timeZone: "Europe/Istanbul",
-  });
+  const chartFooterTime = useMemo(
+    () =>
+      new Date().toLocaleString(locale === "en" ? "en-GB" : "tr-TR", {
+        dateStyle: "medium",
+        timeStyle: "medium",
+        timeZone: "Europe/Istanbul",
+      }),
+    [locale],
+  );
+  const sectorContextData = useMemo(() => {
+    const selectedSectorLabel = selectedCommodity.sector[locale];
+    const selectedSectorShare = 35;
+    const bankingShare = selectedCommodity.sector.en === "Banking" ? 18 : 24;
+    const industryShare = selectedCommodity.sector.en === "Banking" ? 24 : 22;
+    const remaining = 100 - selectedSectorShare - bankingShare - industryShare;
+    return [
+      { name: selectedSectorLabel, value: selectedSectorShare },
+      { name: locale === "en" ? "Financials" : "Finans", value: bankingShare },
+      { name: locale === "en" ? "Industrials" : "Sanayi", value: industryShare },
+      { name: locale === "en" ? "Other" : "Diğer", value: remaining },
+    ];
+  }, [locale, selectedCommodity.sector]);
 
   useEffect(() => {
     setIsLoadingSymbol(true);
@@ -633,21 +650,9 @@ export default function Home() {
                       contentStyle={{ backgroundColor: "#0b1423", border: "1px solid rgba(0,212,255,0.24)", borderRadius: 12 }}
                       formatter={(value: number, _name, item) => [`${value}%`, item.payload.name]}
                     />
-                    <Pie
-                      data={[
-                        { name: locale === "en" ? "Selected sector" : "Seçilen sektör", value: 31 },
-                        { name: locale === "en" ? "Financials" : "Finans", value: 24 },
-                        { name: locale === "en" ? "Industrials" : "Sanayi", value: 22 },
-                        { name: locale === "en" ? "Other" : "Diğer", value: 23 },
-                      ]}
-                      dataKey="value"
-                      nameKey="name"
-                      innerRadius={55}
-                      outerRadius={88}
-                      paddingAngle={3}
-                    >
-                      {[0, 1, 2, 3].map((index) => (
-                        <Cell key={index} fill={donutColors[index % donutColors.length]} />
+                    <Pie data={sectorContextData} dataKey="value" nameKey="name" innerRadius={55} outerRadius={88} paddingAngle={3}>
+                      {sectorContextData.map((entry, index) => (
+                        <Cell key={entry.name} fill={donutColors[index % donutColors.length]} />
                       ))}
                     </Pie>
                   </PieChart>

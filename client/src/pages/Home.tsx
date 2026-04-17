@@ -1,3 +1,15 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useIsMobile } from "@/hooks/useMobile";
 import {
   heroKpis,
   investorOwnership,
@@ -5,11 +17,18 @@ import {
   pageCopy,
   pestelCards,
   recommendations,
-  sectorBreakdown,
   swotMatrix,
   type Locale,
 } from "@/lib/bistContent";
-import { historicalPerformance, recentHourlyPerformance, forecastSeries } from "@/lib/bistMarketData";
+import {
+  bistCommodities,
+  buildCommodityNarrative,
+  buildCommoditySeries,
+  buildCommoditySummary,
+  commodityTimeframes,
+  type CommodityTimeframe,
+} from "@/lib/bistCommodities";
+import { forecastSeries, recentHourlyPerformance } from "@/lib/bistMarketData";
 import { generateForecastPanels, summarizeSignalBalance } from "@/lib/bistForecast";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -22,7 +41,9 @@ import {
   Globe2,
   Landmark,
   Leaf,
+  Menu,
   Scale,
+  Search,
   ShieldAlert,
   Sparkles,
   TrendingUp,
@@ -62,23 +83,15 @@ const swotIcons: Record<string, LucideIcon> = {
 };
 
 const kpiIcons: LucideIcon[] = [Building2, TrendingUp, BriefcaseBusiness, Banknote];
-const donutColors = ["#f5c56f", "#dba24f", "#8d6d3b", "#4b5563"];
-const barColors = { foreign: "#f5c56f", domestic: "#8b7355" };
+const donutColors = ["#00d4ff", "#0093d0", "#2c4f79", "#22324e"];
+const volumeColor = "#1b8fff";
+const gridColor = "rgba(148, 163, 184, 0.18)";
+
 const animatedTargets = {
   marketCap: 19.68,
   bist100: 14201,
   listedCompanies: 575,
   dailyVolume: 184.34,
-} as const;
-const horizonMoveMultipliers = {
-  "1h": 0.6,
-  "2h": 0.9,
-  "4h": 1.2,
-  "1d": 1.7,
-  "3d": 2.6,
-  "5d": 3.4,
-  "7d": 4.2,
-  "1m": 6.8,
 } as const;
 
 function formatAnimatedMetric(metricKey: keyof typeof animatedTargets, locale: Locale, value: number) {
@@ -94,16 +107,14 @@ function AnimatedKpiValue({ metricKey, locale }: { metricKey: keyof typeof anima
 
   useEffect(() => {
     let frame = 0;
-    const totalFrames = 32;
+    const totalFrames = 30;
     const interval = window.setInterval(() => {
       frame += 1;
       const progress = frame / totalFrames;
       const eased = 1 - Math.pow(1 - progress, 3);
       setValue(target * eased);
-      if (frame >= totalFrames) {
-        window.clearInterval(interval);
-      }
-    }, 24);
+      if (frame >= totalFrames) window.clearInterval(interval);
+    }, 22);
 
     return () => window.clearInterval(interval);
   }, [target]);
@@ -122,7 +133,7 @@ function SectionHeader({
 }) {
   return (
     <div className="mb-8 max-w-3xl space-y-3 md:mb-10">
-      <span className="inline-flex rounded-full border border-amber-300/20 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-200/80">
+      <span className="inline-flex rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-cyan-100/85">
         {eyebrow}
       </span>
       <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">{title}</h2>
@@ -131,21 +142,77 @@ function SectionHeader({
   );
 }
 
+function CommoditySelector({
+  locale,
+  searchTerm,
+  onSearchTermChange,
+  filteredSymbols,
+  selectedSymbol,
+  onSymbolSelect,
+}: {
+  locale: Locale;
+  searchTerm: string;
+  onSearchTermChange: (value: string) => void;
+  filteredSymbols: typeof bistCommodities;
+  selectedSymbol: string;
+  onSymbolSelect: (symbol: string) => void;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-700/80 bg-[#111c30]/90 p-4 shadow-[0_12px_38px_rgba(0,0,0,0.4)]">
+      <p className="text-xs uppercase tracking-[0.22em] text-cyan-200/80">{locale === "en" ? "BIST symbols" : "BIST sembolleri"}</p>
+      <div className="relative mt-3">
+        <Search className="pointer-events-none absolute top-2.5 left-2.5 h-4 w-4 text-slate-500" />
+        <Input
+          value={searchTerm}
+          onChange={(event) => onSearchTermChange(event.target.value)}
+          placeholder={locale === "en" ? "Search symbol..." : "Sembol ara..."}
+          className="border-slate-700/90 bg-[#0b1423] pl-8 text-slate-200 placeholder:text-slate-500 focus-visible:ring-cyan-400/35"
+        />
+      </div>
+      <div className="mt-4 max-h-[420px] space-y-2 overflow-auto pr-1">
+        {filteredSymbols.map((item) => {
+          const active = selectedSymbol === item.symbol;
+          return (
+            <button
+              key={item.symbol}
+              type="button"
+              onClick={() => onSymbolSelect(item.symbol)}
+              className={`w-full rounded-xl border px-3 py-2 text-left transition ${
+                active
+                  ? "border-cyan-300/70 bg-cyan-400/12 text-cyan-100 shadow-[0_0_20px_rgba(0,212,255,0.2)]"
+                  : "border-slate-700 bg-[#0b1423] text-slate-300 hover:border-cyan-400/35 hover:text-cyan-100"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-sm font-semibold">{item.symbol}</span>
+                <span className="text-[11px] uppercase text-slate-500">{item.sector[locale]}</span>
+              </div>
+              <p className="mt-1 truncate text-xs text-slate-400">{item.name[locale]}</p>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const [locale, setLocale] = useState<Locale>("en");
   const [selectedHorizon, setSelectedHorizon] = useState<"1h" | "2h" | "4h" | "1d" | "3d" | "5d" | "7d" | "1m">("3d");
+  const [selectedSymbol, setSelectedSymbol] = useState("THYAO");
+  const [selectedTimeframe, setSelectedTimeframe] = useState<CommodityTimeframe>("1M");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [isLoadingSymbol, setIsLoadingSymbol] = useState(false);
+  const [selectorOpen, setSelectorOpen] = useState(false);
+
   const copy = pageCopy[locale];
+  const isMobile = useIsMobile();
 
   const forecastPanels = useMemo(
     () => generateForecastPanels(Array.from(forecastSeries), recentHourlyPerformance.map((item) => item.close)),
     [],
   );
   const forecastSummary = useMemo(() => summarizeSignalBalance(forecastPanels), [forecastPanels]);
-
-  const localizedSectorData = useMemo(
-    () => sectorBreakdown.map((item) => ({ name: item.name[locale], value: item.value })),
-    [locale],
-  );
 
   const localizedPestel = pestelCards.map((card) => ({
     ...card,
@@ -160,105 +227,114 @@ export default function Home() {
   }));
 
   const selectedPanel = forecastPanels.find((panel) => panel.horizon === selectedHorizon) ?? forecastPanels[0];
-  const latestIndexLevel = recentHourlyPerformance[recentHourlyPerformance.length - 1]?.close ?? Array.from(forecastSeries).at(-1) ?? 0;
-  const projectedMovePct = Number((selectedPanel.score * horizonMoveMultipliers[selectedPanel.horizon]).toFixed(2));
-  const projectedIndexLevel = Number((latestIndexLevel * (1 + projectedMovePct / 100)).toFixed(2));
-  const indicatorPanels = [
-    {
-      title: locale === "en" ? "Trend / EMA" : "Trend / EMA",
-      value: `${Math.round((selectedPanel.trendScore + 1) * 50)} / 100`,
-      body: locale === "en" ? "Fast-vs-slow directional bias" : "Hızlı ve yavaş ortalama yön eğilimi",
-    },
-    {
-      title: locale === "en" ? "Momentum / RSI" : "Momentum / RSI",
-      value: `${Math.round((selectedPanel.momentumScore + 1) * 50)} / 100`,
-      body: locale === "en" ? "Momentum strength around neutral zone" : "Nötr bölge etrafında momentum gücü",
-    },
-    {
-      title: locale === "en" ? "Mean reversion" : "Ortalamaya dönüş",
-      value: `${Math.round((selectedPanel.meanReversionScore + 1) * 50)} / 100`,
-      body: locale === "en" ? "Stretch vs equilibrium pressure" : "Dengeye göre gerilim ve dönüş baskısı",
-    },
-    {
-      title: locale === "en" ? "Volatility" : "Oynaklık",
-      value: `${Math.round(selectedPanel.volatilityPenalty * 100)} / 100`,
-      body: locale === "en" ? "Volatility penalty within confidence model" : "Güven modelindeki oynaklık cezası",
-    },
-  ];
+  const selectedCommodity = useMemo(
+    () => bistCommodities.find((item) => item.symbol === selectedSymbol) ?? bistCommodities[0],
+    [selectedSymbol],
+  );
+  const narrative = useMemo(() => buildCommodityNarrative(selectedSymbol, locale), [locale, selectedSymbol]);
+  const commodityChartData = useMemo(
+    () => buildCommoditySeries(selectedSymbol, selectedTimeframe),
+    [selectedSymbol, selectedTimeframe],
+  );
+  const commoditySummary = useMemo(
+    () => buildCommoditySummary(selectedSymbol, selectedTimeframe, commodityChartData),
+    [commodityChartData, selectedSymbol, selectedTimeframe],
+  );
+
+  const filteredSymbols = useMemo(
+    () =>
+      bistCommodities.filter(
+        (item) =>
+          item.symbol.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          item.name[locale].toLowerCase().includes(searchTerm.toLowerCase()),
+      ),
+    [locale, searchTerm],
+  );
+
+  const selectedSymbolChangeClass =
+    commoditySummary.changePct >= 0
+      ? "bg-emerald-500/20 text-emerald-200 border-emerald-400/35"
+      : "bg-rose-500/20 text-rose-200 border-rose-400/35";
+  const selectedSymbolChangeLabel = `${commoditySummary.changePct > 0 ? "+" : ""}${commoditySummary.changePct.toFixed(2)}%`;
+
+  const chartFooterTime = new Date().toLocaleString(locale === "en" ? "en-GB" : "tr-TR", {
+    dateStyle: "medium",
+    timeStyle: "medium",
+    timeZone: "Europe/Istanbul",
+  });
+
+  useEffect(() => {
+    setIsLoadingSymbol(true);
+    const timer = window.setTimeout(() => setIsLoadingSymbol(false), 320);
+    return () => window.clearTimeout(timer);
+  }, [selectedSymbol, selectedTimeframe]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(245,197,111,0.16),_transparent_30%),linear-gradient(180deg,_#09090b_0%,_#101217_45%,_#09090b_100%)]" />
-      <div className="fixed inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:72px_72px]" />
+    <div className="min-h-screen bg-[#0b1220] text-foreground">
+      <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_12%,_rgba(27,143,255,0.22),_transparent_32%),radial-gradient(circle_at_88%_16%,_rgba(0,212,255,0.17),_transparent_35%),linear-gradient(180deg,#1a1a2e_0%,#16213e_55%,#0f3460_100%)]" />
+      <div className="fixed inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(rgba(148,163,184,0.22)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.22)_1px,transparent_1px)] [background-size:48px_48px]" />
 
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/75 backdrop-blur-xl">
-        <div className="container flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-amber-200/70">BIST Analysis Pro</p>
-            <p className="mt-1 text-sm text-slate-300">Borsa Istanbul market intelligence</p>
+      <header className="sticky top-0 z-50 border-b border-slate-700/80 bg-[#0b1220]/90 backdrop-blur-xl">
+        <div className="container flex flex-col gap-4 py-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="text-xs uppercase tracking-[0.3em] text-cyan-200/80">BIST Analysis Pro Terminal</p>
+              <p className="mt-1 text-sm text-slate-300">Bloomberg-style strategic market intelligence</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-lg border border-slate-600 bg-[#111c30]/90 px-3 py-2 text-xs text-slate-300">
+                BIST 100 <span className="font-mono text-cyan-100">{animatedTargets.bist100.toLocaleString("en-US")}</span>
+              </span>
+              <span className={`rounded-lg border px-3 py-2 text-xs ${selectedSymbolChangeClass}`}>
+                {selectedSymbol} <span className="ml-1 font-mono">{selectedSymbolChangeLabel}</span>
+              </span>
+              <span className="rounded-lg border border-slate-600 bg-[#111c30]/90 px-3 py-2 text-xs text-slate-300">
+                {locale === "en" ? "Vol" : "Hacim"} <span className="font-mono text-cyan-100">{Math.round(commoditySummary.volume / 1_000_000)}M</span>
+              </span>
+            </div>
           </div>
 
-          <nav className="flex flex-wrap items-center justify-end gap-2 lg:gap-4">
-            {navLabels.en.map((label) => (
-              <a
-                key={label}
-                href={`#${label.toLowerCase().replace(/ /g, "-")}`}
-                className="rounded-full border border-amber-200/10 bg-slate-900/85 px-3 py-2 text-sm font-medium text-slate-200 no-underline shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition hover:border-amber-300/25 hover:bg-amber-300/10 hover:text-amber-100"
-                style={{ textDecoration: "none", color: "#e2e8f0" }}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <nav className="flex flex-wrap items-center gap-2">
+              {navLabels.en.map((label) => (
+                <a
+                  key={label}
+                  href={`#${label.toLowerCase().replace(/ /g, "-")}`}
+                  className="rounded-full border border-slate-600/80 bg-[#111c30]/85 px-3 py-1.5 text-xs font-medium text-slate-200 no-underline transition hover:border-cyan-300/55 hover:text-cyan-100 hover:shadow-[0_0_16px_rgba(0,212,255,0.2)]"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
 
-          <button
-            type="button"
-            className="rounded-full border border-amber-300/40 bg-slate-900/92 px-4 py-2 text-sm font-semibold tracking-wide text-amber-100 shadow-[0_12px_30px_rgba(0,0,0,0.28)] transition hover:bg-amber-300/20 hover:text-white"
-            style={{ color: "#fde68a" }}
-            onClick={() => setLocale((current) => (current === "en" ? "tr" : "en"))}
-          >
-            {copy.languageToggle}
-          </button>
+            <Button
+              type="button"
+              className="rounded-full border border-cyan-300/55 bg-cyan-500/20 px-4 py-2 text-xs font-semibold tracking-wide text-cyan-100 hover:bg-cyan-400/30 hover:shadow-[0_0_18px_rgba(0,212,255,0.35)]"
+              onClick={() => setLocale((current) => (current === "en" ? "tr" : "en"))}
+            >
+              {copy.languageToggle}
+            </Button>
+          </div>
         </div>
       </header>
 
-      <main className="container pb-20">
-        <section id="overview" className="grid gap-10 py-12 md:py-20 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
-          <div className="space-y-8">
-            <div className="inline-flex items-center gap-3 rounded-full border border-amber-300/15 bg-white/5 px-4 py-2 text-xs text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-amber-300 shadow-[0_0_16px_rgba(245,197,111,0.95)]" />
+      <main className="container pb-16">
+        <section id="overview" className="grid gap-8 py-10 md:py-16 lg:grid-cols-[1.08fr_0.92fr]">
+          <div className="space-y-7">
+            <div className="inline-flex items-center gap-3 rounded-full border border-cyan-300/20 bg-cyan-400/10 px-4 py-2 text-xs text-cyan-100/90">
+              <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_15px_rgba(0,212,255,0.95)]" />
               {copy.heroEyebrow}
             </div>
 
             <div className="space-y-5">
-              <h1 className="max-w-4xl text-4xl font-semibold leading-tight text-white md:text-6xl md:leading-[1.04]">
-                {copy.heroTitle}
-              </h1>
+              <h1 className="max-w-4xl text-4xl font-semibold leading-tight text-white md:text-6xl md:leading-[1.04]">{copy.heroTitle}</h1>
               <p className="max-w-3xl text-base leading-8 text-slate-300 md:text-lg">{copy.heroBody}</p>
             </div>
 
             <div className="flex flex-wrap gap-3 text-xs text-slate-300">
-              <span className="rounded-full border border-amber-200/10 bg-slate-900/76 px-3 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.2)]">{copy.sourceBadge}</span>
-              <span className="rounded-full border border-amber-200/10 bg-slate-900/76 px-3 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.2)]">{copy.methodologyBadge}</span>
-              <span className="rounded-full border border-amber-200/10 bg-slate-900/76 px-3 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.2)]">{copy.simulationBadge}</span>
-            </div>
-
-            <div className="rounded-3xl border border-amber-300/20 bg-slate-900/78 p-6 shadow-[0_30px_90px_rgba(0,0,0,0.42)] backdrop-blur">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <p className="text-sm uppercase tracking-[0.22em] text-amber-200/70">{copy.overviewTag}</p>
-                  <h2 className="mt-2 text-2xl font-semibold text-white md:text-3xl">BIST 100 / XUTUM strategic dashboard</h2>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-right">
-                  <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Signal balance</p>
-                  <p className="mt-2 text-2xl font-semibold text-white">{forecastSummary.averageConfidence}%</p>
-                  <p className="text-sm text-slate-400">
-                    {forecastSummary.bullish} bullish / {forecastSummary.neutral} neutral / {forecastSummary.bearish} bearish
-                  </p>
-                </div>
-              </div>
-              <p className="mt-5 text-sm leading-7 text-slate-300">{copy.heroSourceLine}</p>
-              <p className="mt-3 text-xs leading-6 text-slate-400">{copy.heroFootnote}</p>
+              <span className="rounded-full border border-slate-500/45 bg-[#111c30]/90 px-3 py-2">{copy.sourceBadge}</span>
+              <span className="rounded-full border border-slate-500/45 bg-[#111c30]/90 px-3 py-2">{copy.methodologyBadge}</span>
+              <span className="rounded-full border border-slate-500/45 bg-[#111c30]/90 px-3 py-2">{copy.simulationBadge}</span>
             </div>
           </div>
 
@@ -268,20 +344,22 @@ export default function Home() {
               return (
                 <div
                   key={kpi.key}
-                  className="group relative overflow-hidden rounded-3xl border border-amber-200/10 bg-slate-900/82 p-5 shadow-[0_24px_90px_rgba(0,0,0,0.34)] transition duration-500 hover:-translate-y-1 hover:border-amber-300/30 hover:bg-slate-900/92"
+                  className="group relative overflow-hidden rounded-2xl border border-slate-600/70 bg-[#111c30]/88 p-5 shadow-[0_20px_40px_rgba(0,0,0,0.35)] transition duration-300 hover:-translate-y-1 hover:border-cyan-300/55 hover:shadow-[0_0_26px_rgba(0,212,255,0.18)]"
                 >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(245,197,111,0.18),_transparent_34%)] opacity-80" />
-                  <div className="relative space-y-5">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(0,212,255,0.15),_transparent_36%)] opacity-80" />
+                  <div className="relative space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="rounded-2xl border border-amber-300/20 bg-amber-300/10 p-3 text-amber-200">
+                      <div className="rounded-xl border border-cyan-300/35 bg-cyan-400/10 p-2.5 text-cyan-100">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="text-xs uppercase tracking-[0.22em] text-slate-500">BIST</span>
+                      <span className="text-[11px] uppercase tracking-[0.2em] text-slate-500">BIST</span>
                     </div>
                     <div>
-                      <p className="text-3xl font-semibold tracking-tight text-white md:text-4xl"><AnimatedKpiValue metricKey={kpi.key as keyof typeof animatedTargets} locale={locale} /></p>
+                      <p className="font-mono text-3xl font-semibold tracking-tight text-white">
+                        <AnimatedKpiValue metricKey={kpi.key as keyof typeof animatedTargets} locale={locale} />
+                      </p>
                       <p className="mt-2 text-sm font-medium text-slate-200">{kpi.label[locale]}</p>
-                      <p className="mt-1 text-sm text-slate-400">{kpi.context[locale]}</p>
+                      <p className="mt-1 text-xs text-slate-400">{kpi.context[locale]}</p>
                     </div>
                   </div>
                 </div>
@@ -290,23 +368,27 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="pestel" className="py-12 md:py-20">
+        <section id="pestel" className="py-10 md:py-16">
           <SectionHeader eyebrow="Framework" title="PESTEL" description={copy.pestelIntro} />
+          <article className="mb-5 rounded-2xl border border-cyan-300/30 bg-cyan-400/8 p-4 text-sm leading-7 text-slate-200">
+            <p className="font-mono text-cyan-100">{selectedCommodity.symbol} · {selectedCommodity.name[locale]}</p>
+            <p className="mt-2">{narrative.pestel}</p>
+          </article>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {localizedPestel.map((card) => {
               const Icon = iconMap[card.key];
               return (
                 <article
                   key={card.key}
-                  className={`rounded-3xl border border-white/10 bg-gradient-to-br ${card.color} p-6 shadow-[0_18px_60px_rgba(0,0,0,0.22)] backdrop-blur`}
+                  className={`rounded-2xl border border-slate-600/70 bg-gradient-to-br ${card.color} p-6 shadow-[0_16px_45px_rgba(0,0,0,0.25)]`}
                 >
                   <div className="mb-5 flex items-center gap-3">
-                    <div className="rounded-2xl border border-amber-200/20 bg-slate-950/40 p-3 text-amber-200">
+                    <div className="rounded-xl border border-cyan-300/25 bg-[#0b1423]/70 p-3 text-cyan-200">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-xl font-semibold text-white">{card.title}</h3>
                   </div>
-                  <div className="space-y-4 text-sm leading-7 text-slate-200">
+                  <div className="space-y-4 text-sm leading-7 text-slate-100">
                     {card.insights.map((insight) => (
                       <p key={insight}>{insight}</p>
                     ))}
@@ -317,20 +399,24 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="swot" className="py-12 md:py-20">
+        <section id="swot" className="py-10 md:py-16">
           <SectionHeader eyebrow="Strategic synthesis" title="SWOT" description={copy.swotIntro} />
+          <article className="mb-5 rounded-2xl border border-cyan-300/30 bg-cyan-400/8 p-4 text-sm leading-7 text-slate-200">
+            <p className="font-mono text-cyan-100">{selectedCommodity.symbol} · {selectedCommodity.sector[locale]}</p>
+            <p className="mt-2">{narrative.swot}</p>
+          </article>
           <div className="grid gap-5 md:grid-cols-2">
             {(Object.keys(swotMatrix) as Array<keyof typeof swotMatrix>).map((quadrant) => {
               const Icon = swotIcons[quadrant];
               return (
-                <article key={quadrant} className="rounded-3xl border border-white/10 bg-slate-900/78 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur">
+                <article key={quadrant} className="rounded-2xl border border-slate-600/70 bg-[#111c30]/86 p-6 shadow-[0_16px_45px_rgba(0,0,0,0.3)]">
                   <div className="mb-5 flex items-center gap-3">
-                    <div className="rounded-2xl border border-amber-300/20 bg-amber-300/10 p-3 text-amber-200">
+                    <div className="rounded-xl border border-cyan-300/25 bg-cyan-400/12 p-3 text-cyan-100">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="text-xl font-semibold text-white">{copy.quadrantLabels[quadrant]}</h3>
                   </div>
-                  <div className="space-y-4 text-sm leading-7 text-slate-300">
+                  <div className="space-y-3 text-sm leading-7 text-slate-300">
                     {swotMatrix[quadrant][locale].map((point) => (
                       <p key={point}>{point}</p>
                     ))}
@@ -341,247 +427,290 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="charts" className="py-12 md:py-20">
+        <section id="charts" className="py-10 md:py-16">
           <SectionHeader eyebrow="Evidence layer" title="Charts" description={copy.chartsIntro} />
-          <div className="grid gap-5 xl:grid-cols-[1.12fr_0.88fr]">
-            <article className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur">
-              <div className="mb-6 space-y-2">
-                <h3 className="text-xl font-semibold text-white">{copy.chartTitles.historical}</h3>
-                <p className="text-sm leading-7 text-slate-400">{copy.chartSubtitles.historical}</p>
-              </div>
-              <div className="h-80">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={[...historicalPerformance]}>
-                    <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
-                    <XAxis dataKey="month" tick={{ fill: "#cbd5e1", fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: "#cbd5e1", fontSize: 12 }} axisLine={false} tickLine={false} width={72} />
-                    <Tooltip
-                      contentStyle={{ backgroundColor: "#111827", border: "1px solid rgba(245,197,111,0.18)", borderRadius: 16 }}
-                      labelStyle={{ color: "#f8fafc" }}
+
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              {isMobile && (
+                <Sheet open={selectorOpen} onOpenChange={setSelectorOpen}>
+                  <SheetTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className="border-slate-600 bg-[#111c30]/90 text-slate-100 hover:bg-[#1a2b45] hover:text-cyan-100"
+                    >
+                      <Menu className="mr-2 h-4 w-4" />
+                      {locale === "en" ? "Symbols" : "Semboller"}
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="left" className="border-slate-700 bg-[#0b1220]">
+                    <SheetHeader className="px-0 pb-3">
+                      <SheetTitle className="text-cyan-100">{locale === "en" ? "BIST Selector" : "BIST Seçici"}</SheetTitle>
+                      <SheetDescription>{locale === "en" ? "Choose a symbol for chart analysis." : "Analiz için sembol seçin."}</SheetDescription>
+                    </SheetHeader>
+                    <CommoditySelector
+                      locale={locale}
+                      searchTerm={searchTerm}
+                      onSearchTermChange={setSearchTerm}
+                      filteredSymbols={filteredSymbols}
+                      selectedSymbol={selectedSymbol}
+                      onSymbolSelect={(symbol) => {
+                        setSelectedSymbol(symbol);
+                        setSelectorOpen(false);
+                      }}
                     />
-                    <Line type="monotone" dataKey="close" stroke="#f5c56f" strokeWidth={3} dot={{ r: 0 }} activeDot={{ r: 5 }} />
-                  </LineChart>
+                  </SheetContent>
+                </Sheet>
+              )}
+
+              <div className="flex flex-wrap gap-2">
+                {commodityTimeframes.map((timeframe) => (
+                  <button
+                    key={timeframe}
+                    type="button"
+                    onClick={() => setSelectedTimeframe(timeframe)}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                      selectedTimeframe === timeframe
+                        ? "border-cyan-300/65 bg-cyan-400/15 text-cyan-100 shadow-[0_0_14px_rgba(0,212,255,0.25)]"
+                        : "border-slate-600 bg-[#111c30]/80 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-100"
+                    }`}
+                  >
+                    {timeframe}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <span className="rounded-lg border border-slate-600/80 bg-[#111c30]/85 px-3 py-2 text-xs text-slate-300">
+              {locale === "en" ? "Active" : "Aktif"}: <span className="font-mono text-cyan-100">{selectedCommodity.symbol}</span> · {selectedCommodity.name[locale]}
+            </span>
+          </div>
+
+          <div className="grid gap-5 xl:grid-cols-[0.32fr_0.68fr]">
+            {!isMobile && (
+              <CommoditySelector
+                locale={locale}
+                searchTerm={searchTerm}
+                onSearchTermChange={setSearchTerm}
+                filteredSymbols={filteredSymbols}
+                selectedSymbol={selectedSymbol}
+                onSymbolSelect={setSelectedSymbol}
+              />
+            )}
+
+            <div className="space-y-5">
+              <article className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-5 shadow-[0_20px_45px_rgba(0,0,0,0.35)]">
+                {isLoadingSymbol ? (
+                  <div className="grid gap-4 md:grid-cols-4">
+                    <Skeleton className="h-20 bg-slate-700/55" />
+                    <Skeleton className="h-20 bg-slate-700/55" />
+                    <Skeleton className="h-20 bg-slate-700/55" />
+                    <Skeleton className="h-20 bg-slate-700/55" />
+                  </div>
+                ) : (
+                  <div className="grid gap-4 md:grid-cols-4">
+                    <div className="rounded-xl border border-slate-600 bg-[#0b1423] p-4">
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-slate-500">{locale === "en" ? "Price" : "Fiyat"}</p>
+                      <p className="mt-2 font-mono text-2xl font-semibold text-white">{commoditySummary.price.toLocaleString(locale === "en" ? "en-US" : "tr-TR")}</p>
+                    </div>
+                    <div className="rounded-xl border border-slate-600 bg-[#0b1423] p-4">
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-slate-500">{locale === "en" ? "Change" : "Değişim"}</p>
+                      <p className={`mt-2 font-mono text-2xl font-semibold ${commoditySummary.changePct >= 0 ? "text-emerald-300" : "text-rose-300"}`}>
+                        {selectedSymbolChangeLabel}
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-slate-600 bg-[#0b1423] p-4">
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-slate-500">{locale === "en" ? "Volume" : "Hacim"}</p>
+                      <p className="mt-2 font-mono text-2xl font-semibold text-white">{Math.round(commoditySummary.volume / 1_000_000).toLocaleString(locale === "en" ? "en-US" : "tr-TR")}M</p>
+                    </div>
+                    <div className="rounded-xl border border-slate-600 bg-[#0b1423] p-4">
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-slate-500">{locale === "en" ? "Mkt Cap" : "Piyasa Değeri"}</p>
+                      <p className="mt-2 font-mono text-2xl font-semibold text-white">{commoditySummary.marketCapBillionTry.toLocaleString(locale === "en" ? "en-US" : "tr-TR")}B</p>
+                    </div>
+                  </div>
+                )}
+              </article>
+
+              <article className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-5 shadow-[0_20px_45px_rgba(0,0,0,0.35)]">
+                <div className="mb-4 flex items-end justify-between gap-3">
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">{locale === "en" ? "Price chart with moving averages" : "Hareketli ortalamalı fiyat grafiği"}</h3>
+                    <p className="text-xs text-slate-400">{selectedCommodity.symbol} · {selectedTimeframe}</p>
+                  </div>
+                </div>
+                <div className="h-72">
+                  {isLoadingSymbol ? (
+                    <Skeleton className="h-full w-full bg-slate-700/55" />
+                  ) : (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={commodityChartData}>
+                        <CartesianGrid stroke={gridColor} vertical={false} />
+                        <XAxis dataKey="label" tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={24} />
+                        <YAxis tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} width={72} />
+                        <Tooltip
+                          contentStyle={{ backgroundColor: "#0b1423", border: "1px solid rgba(0,212,255,0.24)", borderRadius: 12 }}
+                          labelStyle={{ color: "#e2e8f0" }}
+                        />
+                        <Line type="monotone" dataKey="close" stroke="#00d4ff" strokeWidth={2.5} dot={false} />
+                        <Line type="monotone" dataKey="ma20" stroke="#60a5fa" strokeWidth={1.8} dot={false} />
+                        <Line type="monotone" dataKey="ma50" stroke="#22d3ee" strokeWidth={1.8} dot={false} />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  )}
+                </div>
+              </article>
+
+              <div className="grid gap-5 xl:grid-cols-2">
+                <article className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-5 shadow-[0_18px_35px_rgba(0,0,0,0.32)]">
+                  <h3 className="text-lg font-semibold text-white">{locale === "en" ? "Volume" : "İşlem hacmi"}</h3>
+                  <div className="mt-4 h-60">
+                    {isLoadingSymbol ? (
+                      <Skeleton className="h-full w-full bg-slate-700/55" />
+                    ) : (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={commodityChartData}>
+                          <CartesianGrid stroke={gridColor} vertical={false} />
+                          <XAxis dataKey="label" tick={{ fill: "#cbd5e1", fontSize: 10 }} axisLine={false} tickLine={false} minTickGap={24} />
+                          <YAxis tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} width={68} />
+                          <Tooltip
+                            contentStyle={{ backgroundColor: "#0b1423", border: "1px solid rgba(0,212,255,0.24)", borderRadius: 12 }}
+                            formatter={(value: number) => [`${Math.round(value / 1_000_000)}M`, locale === "en" ? "Volume" : "Hacim"]}
+                          />
+                          <Bar dataKey="volume" fill={volumeColor} radius={[4, 4, 0, 0]} />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    )}
+                  </div>
+                </article>
+
+                <article className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-5 shadow-[0_18px_35px_rgba(0,0,0,0.32)]">
+                  <h3 className="text-lg font-semibold text-white">{locale === "en" ? "Technical panel" : "Teknik panel"}</h3>
+                  <div className="mt-4 h-36">
+                    {isLoadingSymbol ? (
+                      <Skeleton className="h-full w-full bg-slate-700/55" />
+                    ) : (
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart data={commodityChartData}>
+                          <CartesianGrid stroke={gridColor} vertical={false} />
+                          <XAxis dataKey="label" hide />
+                          <YAxis domain={[0, 100]} tick={{ fill: "#cbd5e1", fontSize: 10 }} axisLine={false} tickLine={false} width={30} />
+                          <Tooltip
+                            contentStyle={{ backgroundColor: "#0b1423", border: "1px solid rgba(0,212,255,0.24)", borderRadius: 12 }}
+                            formatter={(value: number) => [value.toFixed(2), "RSI"]}
+                          />
+                          <Line type="monotone" dataKey="rsi" stroke="#34d399" strokeWidth={2} dot={false} />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    )}
+                  </div>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                    <div className="rounded-lg border border-slate-600 bg-[#0b1423] p-3">
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-slate-500">MA20</p>
+                      <p className="mt-1 font-mono text-lg text-cyan-100">{commoditySummary.ma20.toFixed(2)}</p>
+                    </div>
+                    <div className="rounded-lg border border-slate-600 bg-[#0b1423] p-3">
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-slate-500">MA50</p>
+                      <p className="mt-1 font-mono text-lg text-cyan-100">{commoditySummary.ma50.toFixed(2)}</p>
+                    </div>
+                    <div className="rounded-lg border border-slate-600 bg-[#0b1423] p-3">
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-slate-500">RSI</p>
+                      <p className={`mt-1 font-mono text-lg ${commoditySummary.rsi > 70 ? "text-rose-300" : commoditySummary.rsi < 30 ? "text-emerald-300" : "text-cyan-100"}`}>
+                        {commoditySummary.rsi.toFixed(2)}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-5 xl:grid-cols-2">
+            <article className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-5 shadow-[0_18px_35px_rgba(0,0,0,0.3)]">
+              <h3 className="text-lg font-semibold text-white">{locale === "en" ? "Sector context basket" : "Sektör bağlam sepeti"}</h3>
+              <div className="mt-4 h-60">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Tooltip
+                      contentStyle={{ backgroundColor: "#0b1423", border: "1px solid rgba(0,212,255,0.24)", borderRadius: 12 }}
+                      formatter={(value: number, _name, item) => [`${value}%`, item.payload.name]}
+                    />
+                    <Pie
+                      data={[
+                        { name: locale === "en" ? "Selected sector" : "Seçilen sektör", value: 31 },
+                        { name: locale === "en" ? "Financials" : "Finans", value: 24 },
+                        { name: locale === "en" ? "Industrials" : "Sanayi", value: 22 },
+                        { name: locale === "en" ? "Other" : "Diğer", value: 23 },
+                      ]}
+                      dataKey="value"
+                      nameKey="name"
+                      innerRadius={55}
+                      outerRadius={88}
+                      paddingAngle={3}
+                    >
+                      {[0, 1, 2, 3].map((index) => (
+                        <Cell key={index} fill={donutColors[index % donutColors.length]} />
+                      ))}
+                    </Pie>
+                  </PieChart>
                 </ResponsiveContainer>
               </div>
             </article>
 
-            <div className="grid gap-5">
-              <article className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur">
-                <div className="mb-6 space-y-2">
-                  <h3 className="text-xl font-semibold text-white">{copy.chartTitles.sectors}</h3>
-                  <p className="text-sm leading-7 text-slate-400">{copy.chartSubtitles.sectors}</p>
-                </div>
-                <div className="h-72">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Tooltip
-                        contentStyle={{ backgroundColor: "#111827", border: "1px solid rgba(245,197,111,0.18)", borderRadius: 16 }}
-                        formatter={(value: number, _name, item) => [`${value}%`, item.payload.name]}
-                      />
-                      <Pie data={localizedSectorData} dataKey="value" nameKey="name" innerRadius={72} outerRadius={102} paddingAngle={3}>
-                        {localizedSectorData.map((entry, index) => (
-                          <Cell key={entry.name} fill={donutColors[index % donutColors.length]} />
-                        ))}
-                      </Pie>
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {localizedSectorData.map((item, index) => (
-                    <div key={item.name} className="rounded-2xl border border-white/8 bg-white/5 px-4 py-3 text-sm text-slate-300">
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-2">
-                          <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: donutColors[index % donutColors.length] }} />
-                          <span>{item.name}</span>
-                        </div>
-                        <span className="font-semibold text-white">{item.value}%</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </article>
-
-              <article className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur">
-                <div className="mb-6 space-y-2">
-                  <h3 className="text-xl font-semibold text-white">{copy.chartTitles.investors}</h3>
-                  <p className="text-sm leading-7 text-slate-400">{copy.chartSubtitles.investors}</p>
-                </div>
-                <div className="h-72">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={[...investorOwnership]}>
-                      <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
-                      <XAxis dataKey="period" tick={{ fill: "#cbd5e1", fontSize: 12 }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fill: "#cbd5e1", fontSize: 12 }} axisLine={false} tickLine={false} width={46} />
-                      <Tooltip
-                        contentStyle={{ backgroundColor: "#111827", border: "1px solid rgba(245,197,111,0.18)", borderRadius: 16 }}
-                        formatter={(value: number, name: string) => [`${value}%`, name === "foreign" ? (locale === "en" ? "Foreign" : "Yabancı") : locale === "en" ? "Domestic" : "Yerli"]}
-                      />
-                      <Legend />
-                      <Bar dataKey="foreign" name={locale === "en" ? "Foreign" : "Yabancı"} fill={barColors.foreign} radius={[8, 8, 0, 0]} />
-                      <Bar dataKey="domestic" name={locale === "en" ? "Domestic" : "Yerli"} fill={barColors.domestic} radius={[8, 8, 0, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div className="mt-5 rounded-3xl border border-white/10 bg-slate-900/55 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.22)]">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-semibold text-white">{copy.forecastTitle}</h3>
-                <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-400">{copy.forecastIntro}</p>
+            <article className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-5 shadow-[0_18px_35px_rgba(0,0,0,0.3)]">
+              <h3 className="text-lg font-semibold text-white">{locale === "en" ? "Foreign vs domestic positioning" : "Yabancı ve yerli pozisyonlama"}</h3>
+              <div className="mt-4 h-60">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={[...investorOwnership]}>
+                    <CartesianGrid stroke={gridColor} vertical={false} />
+                    <XAxis dataKey="period" tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} width={46} />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: "#0b1423", border: "1px solid rgba(0,212,255,0.24)", borderRadius: 12 }}
+                      formatter={(value: number, name: string) => [
+                        `${value}%`,
+                        name === "foreign" ? (locale === "en" ? "Foreign" : "Yabancı") : locale === "en" ? "Domestic" : "Yerli",
+                      ]}
+                    />
+                    <Legend />
+                    <Bar dataKey="foreign" name={locale === "en" ? "Foreign" : "Yabancı"} fill="#22d3ee" radius={[8, 8, 0, 0]} />
+                    <Bar dataKey="domestic" name={locale === "en" ? "Domestic" : "Yerli"} fill="#2563eb" radius={[8, 8, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
-              <p className="max-w-xl text-sm leading-7 text-slate-400">{copy.forecastNote}</p>
-            </div>
-
-            <div className="mb-8 grid gap-5 xl:grid-cols-[1.08fr_0.92fr]">
-              <div>
-                <div className="mb-6 flex flex-wrap gap-2">
-                  {forecastPanels.map((panel) => (
-                    <button
-                      key={panel.horizon}
-                      type="button"
-                      onClick={() => setSelectedHorizon(panel.horizon)}
-                      className={`rounded-full border px-3 py-2 text-sm transition ${selectedHorizon === panel.horizon ? "border-amber-300/35 bg-amber-300/12 text-amber-100" : "border-white/10 bg-white/5 text-slate-300 hover:border-amber-300/20 hover:text-amber-100"}`}
-                    >
-                      {copy.forecastLabels.horizon[panel.horizon]}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="rounded-3xl border border-amber-300/18 bg-slate-950/55 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.28)]">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.24em] text-amber-200/70">{copy.forecastLabels.panelTitle}</p>
-                      <h4 className="mt-2 text-2xl font-semibold text-white">{copy.forecastLabels.horizon[selectedPanel.horizon]}</h4>
-                      <p className="mt-2 text-sm leading-7 text-slate-300">
-                        {locale === "en"
-                          ? "Use the horizon controls to test how the same public-data model behaves across shorter and longer signal windows."
-                          : "Aynı kamu verisi modelinin kısa ve uzun sinyal pencerelerinde nasıl davrandığını görmek için zaman ufku düğmelerini kullanın."}
-                      </p>
-                    </div>
-                    <span className={`rounded-full px-3 py-1 text-sm font-semibold ${selectedPanel.direction === "bullish" ? "bg-emerald-500/15 text-emerald-200" : selectedPanel.direction === "bearish" ? "bg-rose-500/15 text-rose-200" : "bg-slate-500/15 text-slate-200"}`}>
-                      {copy.forecastLabels[selectedPanel.action]}
-                    </span>
-                  </div>
-
-                  <div className="mt-6 grid gap-4 md:grid-cols-3">
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-xs uppercase tracking-[0.24em] text-slate-500">{locale === "en" ? "Projected move" : "Projeksiyon hareketi"}</p>
-                      <p className="mt-2 text-2xl font-semibold text-white">{projectedMovePct > 0 ? "+" : ""}{projectedMovePct}%</p>
-                      <p className="mt-2 text-sm text-slate-400">{locale === "en" ? "Model-implied directional move" : "Modelin ima ettiği yönsel hareket"}</p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-xs uppercase tracking-[0.24em] text-slate-500">{locale === "en" ? "Projected index level" : "Projeksiyon endeks seviyesi"}</p>
-                      <p className="mt-2 text-2xl font-semibold text-white">{projectedIndexLevel.toLocaleString(locale === "en" ? "en-US" : "tr-TR")}</p>
-                      <p className="mt-2 text-sm text-slate-400">{locale === "en" ? "Based on the latest public close" : "Güncel kamu kapanışı baz alınmıştır"}</p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="text-xs uppercase tracking-[0.24em] text-slate-500">{copy.forecastLabels.confidence}</p>
-                      <p className="mt-2 text-2xl font-semibold text-white">{selectedPanel.confidence}%</p>
-                      <p className="mt-2 text-sm text-slate-400">{locale === "en" ? "Composite conviction from four indicators" : "Dört göstergeden türetilen bileşik kanaat"}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                {indicatorPanels.map((item) => (
-                  <div key={item.title} className="rounded-3xl border border-white/10 bg-white/5 p-5">
-                    <p className="text-xs uppercase tracking-[0.24em] text-amber-200/70">{item.title}</p>
-                    <p className="mt-3 text-2xl font-semibold text-white">{item.value}</p>
-                    <p className="mt-2 text-sm leading-7 text-slate-400">{item.body}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mb-8 h-72">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={[...recentHourlyPerformance]}>
-                  <CartesianGrid stroke="rgba(255,255,255,0.08)" vertical={false} />
-                  <XAxis dataKey="time" tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={28} />
-                  <YAxis tick={{ fill: "#cbd5e1", fontSize: 12 }} axisLine={false} tickLine={false} width={66} />
-                  <Tooltip contentStyle={{ backgroundColor: "#111827", border: "1px solid rgba(245,197,111,0.18)", borderRadius: 16 }} />
-                  <Line type="monotone" dataKey="close" stroke="#f5c56f" strokeWidth={2.8} dot={false} />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              {forecastPanels.map((panel) => (
-                <article key={panel.horizon} className="rounded-3xl border border-white/10 bg-white/5 p-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{copy.forecastLabels.horizon[panel.horizon]}</p>
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                        panel.direction === "bullish"
-                          ? "bg-emerald-500/15 text-emerald-200"
-                          : panel.direction === "bearish"
-                            ? "bg-rose-500/15 text-rose-200"
-                            : "bg-slate-500/15 text-slate-200"
-                      }`}
-                    >
-                      {copy.forecastLabels[panel.direction]}
-                    </span>
-                  </div>
-
-                  <div className="mt-5 grid gap-3 text-sm text-slate-300">
-                    <div className="flex items-center justify-between gap-3">
-                      <span>{copy.forecastLabels.action}</span>
-                      <span className="font-medium text-white">{copy.forecastLabels[panel.action]}</span>
-                    </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span>{copy.forecastLabels.confidence}</span>
-                      <span className="font-medium text-white">{panel.confidence}%</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-white/8">
-                      <div className="h-2 rounded-full bg-gradient-to-r from-amber-300 to-amber-500" style={{ width: `${panel.confidence}%` }} />
-                    </div>
-                    <div className="flex items-center justify-between gap-3">
-                      <span>{copy.forecastLabels.risk}</span>
-                      <span className="font-medium text-white">{copy.forecastLabels[panel.riskLevel]}</span>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 border-t border-white/8 pt-4">
-                    <p className="mb-3 text-xs uppercase tracking-[0.24em] text-slate-500">{copy.forecastLabels.drivers}</p>
-                    <div className="space-y-2 text-sm leading-6 text-slate-300">
-                      {panel.drivers.map((driver) => (
-                        <p key={driver}>{copy.forecastLabels.driversMap[driver as keyof typeof copy.forecastLabels.driversMap]}</p>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+            </article>
           </div>
         </section>
 
-        <section id="key-takeaways" className="py-12 md:py-20">
+        <section id="key-takeaways" className="py-10 md:py-16">
           <SectionHeader eyebrow="Strategic output" title={copy.keyTakeawaysTitle} description={copy.keyTakeawaysIntro} />
           <div className="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-            <article className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.28)] backdrop-blur">
+            <article className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-6 shadow-[0_16px_45px_rgba(0,0,0,0.32)]">
               <h3 className="text-xl font-semibold text-white">{copy.marketStructureTitle}</h3>
               <p className="mt-4 text-sm leading-8 text-slate-300">{copy.marketStructureBody}</p>
               <div className="mt-6 space-y-4">
-                <div className="rounded-2xl border border-white/8 bg-white/5 p-4">
+                <div className="rounded-xl border border-slate-600 bg-[#0b1423] p-4">
                   <p className="text-xs uppercase tracking-[0.24em] text-slate-500">BIST 2024–2026</p>
                   <p className="mt-2 text-lg font-semibold text-white">Domestic capital depth is the core stabilizer.</p>
                   <p className="mt-2 text-sm leading-7 text-slate-300">
                     {locale === "en"
-                      ? "Retail participation, issuance activity, and exchange product breadth support resilience, but foreign trust remains crucial for valuation quality and multiple expansion."
-                      : "Perakende katılım, ihraç faaliyeti ve ürün çeşitliliği dayanıklılığı destekler; ancak değerleme kalitesi ve çarpan genişlemesi için yabancı güveni kritik önem taşır."}
+                      ? "Retail participation and issuance breadth support resilience, while foreign trust remains crucial for valuation quality."
+                      : "Perakende katılım ve ihraç genişliği dayanıklılığı desteklerken, değerleme kalitesi için yabancı güveni kritik kalmaktadır."}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-white/8 bg-white/5 p-4">
+                <div className="rounded-xl border border-slate-600 bg-[#0b1423] p-4">
                   <p className="text-xs uppercase tracking-[0.24em] text-slate-500">Simulation posture</p>
-                  <p className="mt-2 text-lg font-semibold text-white">{forecastSummary.bullish >= forecastSummary.bearish ? (locale === "en" ? "Cautiously constructive" : "Temkinli olumlu") : locale === "en" ? "Defensively selective" : "Savunmacı seçicilik"}</p>
+                  <p className="mt-2 text-lg font-semibold text-white">
+                    {forecastSummary.bullish >= forecastSummary.bearish
+                      ? locale === "en"
+                        ? "Cautiously constructive"
+                        : "Temkinli olumlu"
+                      : locale === "en"
+                        ? "Defensively selective"
+                        : "Savunmacı seçicilik"}
+                  </p>
                   <p className="mt-2 text-sm leading-7 text-slate-300">
                     {locale === "en"
-                      ? "The current panel mix leans constructive on a medium-term basis, but shorter horizons remain sensitive to volatility and should be interpreted with discipline."
-                      : "Mevcut panel karması orta vadede temkinli biçimde olumluya işaret etse de kısa vadeli ufuklar oynaklığa duyarlı kalmakta ve disiplinle yorumlanmalıdır."}
+                      ? "Current signal mix supports selective risk-taking with strict volatility discipline."
+                      : "Mevcut sinyal karması, oynaklık disiplini korunarak seçici risk alımını desteklemektedir."}
                   </p>
                 </div>
               </div>
@@ -589,10 +718,10 @@ export default function Home() {
 
             <div className="grid gap-5">
               {localizedRecommendations.map((item) => (
-                <article key={item.audience} className="rounded-3xl border border-white/10 bg-slate-900/55 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.22)]">
+                <article key={item.audience} className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-6 shadow-[0_16px_45px_rgba(0,0,0,0.28)]">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-xs uppercase tracking-[0.24em] text-amber-200/70">{copy.recommendationAudience[item.audience]}</p>
-                    <ArrowUpRight className="h-5 w-5 text-amber-200" />
+                    <p className="text-xs uppercase tracking-[0.24em] text-cyan-200/70">{copy.recommendationAudience[item.audience]}</p>
+                    <ArrowUpRight className="h-5 w-5 text-cyan-200" />
                   </div>
                   <h3 className="mt-3 text-xl font-semibold text-white">{item.title}</h3>
                   <p className="mt-3 text-sm leading-8 text-slate-300">{item.body}</p>
@@ -602,6 +731,16 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      <footer className="border-t border-slate-700/80 bg-[#0b1220]/95 py-4">
+        <div className="container flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <p>
+            {locale === "en" ? "Market data snapshot timestamp:" : "Piyasa verisi zaman damgası:"}{" "}
+            <span className="font-mono text-cyan-100">{chartFooterTime}</span>
+          </p>
+          <p>{locale === "en" ? "Data source: public datasets, delayed simulation feed." : "Kaynak: kamuya açık veri setleri, gecikmeli simülasyon akışı."}</p>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -8,7 +8,7 @@ Premium, single-page market intelligence experience for **Borsa Istanbul (BIST)*
 - Bilingual analysis content (English / Turkish)
 - PESTEL-led narrative with SWOT support
 - Interactive charts for historical performance, sector profile, and investor structure
-- Multi-horizon forecasting simulation panel (1h to 1m)
+- Multi-horizon forecasting simulation panel (1 hour to 1 month)
 
 ## Tech Stack
 
@@ -22,27 +22,28 @@ Premium, single-page market intelligence experience for **Borsa Istanbul (BIST)*
 ### 1) Install dependencies
 
 ```bash
-corepack pnpm install
+corepack enable
+pnpm install
 ```
 
 ### 2) Run in development
 
 ```bash
-corepack pnpm dev
+pnpm dev
 ```
 
 ### 3) Type-check, test, and build
 
 ```bash
-corepack pnpm check
-corepack pnpm test
-corepack pnpm build
+pnpm check
+pnpm test
+pnpm build
 ```
 
 ### 4) Run production build
 
 ```bash
-corepack pnpm start
+pnpm start
 ```
 
 ## Available Scripts

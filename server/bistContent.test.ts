@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { heroKpis, navLabels, pageCopy, pestelCards, recommendations, sectorBreakdown } from "../client/src/lib/bistContent";
+import {
+  heroKpis,
+  navLabels,
+  pageCopy,
+  pestelCards,
+  recommendations,
+  sectorBreakdown,
+} from "../client/src/lib/bistContent";
 
 describe("bistContent", () => {
   it("keeps the required navigation labels exact in both locales", () => {
@@ -22,6 +29,8 @@ describe("bistContent", () => {
     expect(heroKpis).toHaveLength(4);
     expect(pestelCards).toHaveLength(6);
     expect(recommendations).toHaveLength(3);
-    expect(sectorBreakdown.reduce((sum, item) => sum + item.value, 0)).toBeCloseTo(100, 5);
+    expect(
+      sectorBreakdown.reduce((sum, item) => sum + item.value, 0)
+    ).toBeCloseTo(100, 5);
   });
 });

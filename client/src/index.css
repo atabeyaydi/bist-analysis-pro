@@ -124,7 +124,10 @@ html {
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "ss01" 1, "cv01" 1, "cv11" 1;
+    font-feature-settings:
+      "ss01" 1,
+      "cv01" 1,
+      "cv11" 1;
   }
 
   ::selection {

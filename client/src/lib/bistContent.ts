@@ -9,7 +9,8 @@ export const pageCopy = {
   en: {
     languageToggle: "TR",
     heroEyebrow: "Borsa Istanbul Strategic Intelligence",
-    heroTitle: "A premium market analysis and forecasting view of the BIST ecosystem.",
+    heroTitle:
+      "A premium market analysis and forecasting view of the BIST ecosystem.",
     heroBody:
       "This bilingual briefing combines PESTEL analysis, SWOT synthesis, public-market evidence, and a Bloomberg-style simulation environment to support investor communication, education, and strategic planning around Borsa Istanbul.",
     heroFootnote:
@@ -52,9 +53,12 @@ export const pageCopy = {
     },
     chartSubtitles: {
       historical: "Monthly close points derived from public XU100.IS history.",
-      sectors: "Visible leading sectors from the official BIST All Shares distribution, with the remainder consolidated.",
-      investors: "Non-resident equity share cross-checked through public CBRT-linked market research reporting.",
-      forecast: "Hourly public index closes used for short-horizon educational signal generation.",
+      sectors:
+        "Visible leading sectors from the official BIST All Shares distribution, with the remainder consolidated.",
+      investors:
+        "Non-resident equity share cross-checked through public CBRT-linked market research reporting.",
+      forecast:
+        "Hourly public index closes used for short-horizon educational signal generation.",
     },
     quadrantLabels: {
       strengths: "Strengths",
@@ -98,8 +102,10 @@ export const pageCopy = {
         trend_down: "Fast trend is below the slower baseline.",
         momentum_positive: "Momentum remains in positive territory.",
         momentum_negative: "Momentum is fading below neutral levels.",
-        reversion_support: "Price is slightly below mean and may find rebound support.",
-        reversion_stretched: "Price is stretched above mean and vulnerable to cooling.",
+        reversion_support:
+          "Price is slightly below mean and may find rebound support.",
+        reversion_stretched:
+          "Price is stretched above mean and vulnerable to cooling.",
         volatility_high: "Volatility is elevated and reduces conviction.",
         mixed_signals: "Signals are mixed with limited directional agreement.",
       },
@@ -108,7 +114,8 @@ export const pageCopy = {
   tr: {
     languageToggle: "EN",
     heroEyebrow: "Borsa İstanbul Stratejik Zekâ Katmanı",
-    heroTitle: "BIST ekosisteminin premium düzeyde piyasa analizi ve öngörü görünümü.",
+    heroTitle:
+      "BIST ekosisteminin premium düzeyde piyasa analizi ve öngörü görünümü.",
     heroBody:
       "Bu iki dilli sunum, Borsa İstanbul etrafındaki yatırımcı iletişimi, eğitim ve stratejik planlama ihtiyaçları için PESTEL analizi, SWOT sentezi, kamuya açık piyasa verileri ve Bloomberg tarzı bir simülasyon ortamını bir araya getirir.",
     heroFootnote:
@@ -150,10 +157,14 @@ export const pageCopy = {
       forecast: "Güncel Gün İçi Endeks Patikası",
     },
     chartSubtitles: {
-      historical: "Kamuya açık XU100.IS geçmişinden türetilen aylık kapanış noktaları.",
-      sectors: "Resmî BIST Tüm Hisseler dağılımında görünür olan önde gelen sektörler ve konsolide edilen kalan bölüm.",
-      investors: "Kamuya açık, CBRT bağlantılı piyasa araştırmasıyla çapraz kontrol edilmiş yabancı yatırımcı payı.",
-      forecast: "Kısa vadeli eğitsel sinyal üretiminde kullanılan saatlik kamuya açık endeks kapanışları.",
+      historical:
+        "Kamuya açık XU100.IS geçmişinden türetilen aylık kapanış noktaları.",
+      sectors:
+        "Resmî BIST Tüm Hisseler dağılımında görünür olan önde gelen sektörler ve konsolide edilen kalan bölüm.",
+      investors:
+        "Kamuya açık, CBRT bağlantılı piyasa araştırmasıyla çapraz kontrol edilmiş yabancı yatırımcı payı.",
+      forecast:
+        "Kısa vadeli eğitsel sinyal üretiminde kullanılan saatlik kamuya açık endeks kapanışları.",
     },
     quadrantLabels: {
       strengths: "Güçlü Yönler",
@@ -197,8 +208,10 @@ export const pageCopy = {
         trend_down: "Hızlı trend, yavaş temel seviyenin altında seyrediyor.",
         momentum_positive: "Momentum pozitif bölgede kalıyor.",
         momentum_negative: "Momentum nötr seviyenin altına zayıflıyor.",
-        reversion_support: "Fiyat ortalamanın bir miktar altında ve tepki desteği bulabilir.",
-        reversion_stretched: "Fiyat ortalamanın üzerinde gerilmiş durumda ve soğumaya açık.",
+        reversion_support:
+          "Fiyat ortalamanın bir miktar altında ve tepki desteği bulabilir.",
+        reversion_stretched:
+          "Fiyat ortalamanın üzerinde gerilmiş durumda ve soğumaya açık.",
         volatility_high: "Oynaklık yüksek ve kanaat gücünü azaltıyor.",
         mixed_signals: "Sinyaller karışık ve yönsel uzlaşı sınırlı.",
       },
@@ -226,7 +239,10 @@ export const heroKpis = [
     value: "575",
     valueTr: "575",
     label: { en: "Listed companies", tr: "Halka açık şirket sayısı" },
-    context: { en: "SSE profile cross-check", tr: "SSE profili çapraz doğrulaması" },
+    context: {
+      en: "SSE profile cross-check",
+      tr: "SSE profili çapraz doğrulaması",
+    },
   },
   {
     key: "dailyVolume",
@@ -394,7 +410,10 @@ export const swotMatrix = {
 } as const;
 
 export const sectorBreakdown = [
-  { name: { en: "Holding & investment", tr: "Holding ve yatırım" }, value: 12.8 },
+  {
+    name: { en: "Holding & investment", tr: "Holding ve yatırım" },
+    value: 12.8,
+  },
   { name: { en: "Banks", tr: "Bankalar" }, value: 10.4 },
   { name: { en: "REITs", tr: "GYO'lar" }, value: 5.6 },
   { name: { en: "Other sectors", tr: "Diğer sektörler" }, value: 71.2 },
@@ -410,7 +429,10 @@ export const investorOwnership = [
 export const recommendations = [
   {
     audience: "investors",
-    title: { en: "Focus on quality liquidity and regime discipline", tr: "Kaliteli likiditeye ve rejim disiplinine odaklanın" },
+    title: {
+      en: "Focus on quality liquidity and regime discipline",
+      tr: "Kaliteli likiditeye ve rejim disiplinine odaklanın",
+    },
     body: {
       en: "Investors should treat BIST as a structurally compelling but regime-sensitive market, prioritizing liquid leaders, policy-sensitive sectors, and disciplined risk sizing over narrative-only exposure.",
       tr: "Yatırımcılar, BIST’i yapısal olarak cazip ancak rejime duyarlı bir piyasa olarak ele almalı; sadece anlatıya dayalı pozisyonlar yerine likit liderleri, politika duyarlı sektörleri ve disiplinli risk boyutlandırmasını öne çıkarmalıdır.",
@@ -418,7 +440,10 @@ export const recommendations = [
   },
   {
     audience: "policymakers",
-    title: { en: "Strengthen credibility to unlock rerating", tr: "Yeniden fiyatlama için güvenilirliği güçlendirin" },
+    title: {
+      en: "Strengthen credibility to unlock rerating",
+      tr: "Yeniden fiyatlama için güvenilirliği güçlendirin",
+    },
     body: {
       en: "Policy consistency, transparent regulation, and institutional trust remain the clearest levers for attracting deeper foreign capital and reducing the discount applied to Turkish equities.",
       tr: "Politika tutarlılığı, şeffaf düzenleme ve kurumsal güven; daha derin yabancı sermaye çekmek ve Türk hisselerine uygulanan iskontoyu azaltmak için en net kaldıraçlardır.",
@@ -426,7 +451,10 @@ export const recommendations = [
   },
   {
     audience: "educators",
-    title: { en: "Use BIST as a live teaching case in market structure", tr: "BIST’i piyasa yapısı için canlı bir öğretim vakası olarak kullanın" },
+    title: {
+      en: "Use BIST as a live teaching case in market structure",
+      tr: "BIST’i piyasa yapısı için canlı bir öğretim vakası olarak kullanın",
+    },
     body: {
       en: "Borsa Istanbul offers a rich classroom example of how inflation, investor behavior, regulation, exchange technology, and sustainability policy interact within an emerging equity market.",
       tr: "Borsa İstanbul; enflasyon, yatırımcı davranışı, düzenleme, borsa teknolojisi ve sürdürülebilirlik politikasının gelişen bir hisse piyasasında nasıl etkileştiğini göstermek için güçlü bir öğretim örneği sunar.",

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { generateForecastPanels, summarizeSignalBalance } from "../client/src/lib/bistForecast";
+import {
+  generateForecastPanels,
+  summarizeSignalBalance,
+} from "../client/src/lib/bistForecast";
 
 function buildSeries(length: number, start: number, step: number, wave = 0) {
   return Array.from({ length }, (_, index) => {
@@ -16,7 +19,16 @@ describe("bistForecast", () => {
     const panels = generateForecastPanels(daily, intraday);
 
     expect(panels).toHaveLength(8);
-    expect(panels.map((panel) => panel.horizon)).toEqual(["1h", "2h", "4h", "1d", "3d", "5d", "7d", "1m"]);
+    expect(panels.map(panel => panel.horizon)).toEqual([
+      "1h",
+      "2h",
+      "4h",
+      "1d",
+      "3d",
+      "5d",
+      "7d",
+      "1m",
+    ]);
 
     for (const panel of panels) {
       expect(panel.confidence).toBeGreaterThanOrEqual(34);
@@ -36,7 +48,9 @@ describe("bistForecast", () => {
 
     expect(summary.bullish).toBeGreaterThanOrEqual(summary.bearish);
     expect(summary.averageConfidence).toBeGreaterThan(45);
-    expect(panels.find((panel) => panel.horizon === "1m")?.direction).not.toBe("bearish");
+    expect(panels.find(panel => panel.horizon === "1m")?.direction).not.toBe(
+      "bearish"
+    );
   });
 
   it("summarizes signal counts without losing panel totals", () => {
@@ -46,7 +60,9 @@ describe("bistForecast", () => {
     const panels = generateForecastPanels(daily, intraday);
     const summary = summarizeSignalBalance(panels);
 
-    expect(summary.bullish + summary.neutral + summary.bearish).toBe(panels.length);
+    expect(summary.bullish + summary.neutral + summary.bearish).toBe(
+      panels.length
+    );
     expect(summary.averageConfidence).toBeGreaterThanOrEqual(34);
     expect(summary.averageConfidence).toBeLessThanOrEqual(92);
   });

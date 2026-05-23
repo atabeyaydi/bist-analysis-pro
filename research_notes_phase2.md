@@ -8,14 +8,14 @@ The annual integrated report PDF was opened successfully in the browser, but bro
 
 The Borsa Istanbul BIST All Shares page provided current headline market indicators suitable for the Overview section of the application.[1]
 
-| Indicator | Value |
-|---|---:|
-| Total Market Value | TRY 19,676,931,125,481.06 |
-| Weighted Free Float Market Value | TRY 5,964,734,035,706.60 |
-| Number of Constituents | 567 |
-| Number of Investors (Feb 2026) | 6,714,642 |
-| Number of Investors (Mar 2026) | 6,358,158 |
-| Update Frequency | Every 10 seconds |
+| Indicator                        |                     Value |
+| -------------------------------- | ------------------------: |
+| Total Market Value               | TRY 19,676,931,125,481.06 |
+| Weighted Free Float Market Value |  TRY 5,964,734,035,706.60 |
+| Number of Constituents           |                       567 |
+| Number of Investors (Feb 2026)   |                 6,714,642 |
+| Number of Investors (Mar 2026)   |                 6,358,158 |
+| Update Frequency                 |          Every 10 seconds |
 
 These figures are strong candidates for the hero KPI section, with the caveat that the user requested a market overview centered on BIST. The page also confirms that Borsa Istanbul provides a sectoral distribution visualization directly on the index page, which can help anchor the sector donut chart structure.
 
@@ -27,11 +27,11 @@ These figures are strong candidates for the hero KPI section, with the caveat th
 
 The sustainability page provides authoritative detail for the environmental, social, and governance dimensions of the PESTEL narrative.[2] The page states that the BIST Sustainability Index was launched on 4 November 2014 and that only publicly available data is considered in the sustainability assessment process. It also defines inclusion thresholds that are useful for a rigorous institutional analysis.
 
-| Sustainability Criterion | BIST Sustainability | BIST Sustainability 25 |
-|---|---:|---:|
-| ESG Score minimum | 50 | 70 |
-| Each pillar score minimum | 40 | 60 |
-| Minimum category score threshold | 8 categories at 26+ | 8 categories at 50+ |
+| Sustainability Criterion         | BIST Sustainability | BIST Sustainability 25 |
+| -------------------------------- | ------------------: | ---------------------: |
+| ESG Score minimum                |                  50 |                     70 |
+| Each pillar score minimum        |                  40 |                     60 |
+| Minimum category score threshold | 8 categories at 26+ |    8 categories at 50+ |
 
 This evidence supports a nuanced view: Borsa Istanbul has an established ESG architecture, but the market still depends on voluntary public disclosure quality and external scoring coverage.
 

@@ -48,11 +48,13 @@ async function main() {
     output[item.name] = result;
   }
 
-  const outputPath = resolve("/home/ubuntu/bist-analysis-pro/research/bist_yahoo_chart_data.json");
+  const outputPath = resolve(
+    "/home/ubuntu/bist-analysis-pro/research/bist_yahoo_chart_data.json"
+  );
   writeFileSync(outputPath, JSON.stringify(output, null, 2));
 }
 
-main().catch((error) => {
+main().catch(error => {
   console.error(error);
   process.exit(1);
 });

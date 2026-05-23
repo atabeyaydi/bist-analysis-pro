@@ -29,7 +29,10 @@ function round(value: number) {
 }
 
 const raw = JSON.parse(
-  readFileSync("/home/ubuntu/bist-analysis-pro/research/bist_yahoo_chart_data.json", "utf8"),
+  readFileSync(
+    "/home/ubuntu/bist-analysis-pro/research/bist_yahoo_chart_data.json",
+    "utf8"
+  )
 ) as Record<string, ChartPayload>;
 
 const daily = raw.bist100_1y_1d.chart?.result?.[0];
@@ -72,8 +75,13 @@ const recentHourly = (hourly.timestamp ?? [])
   })
   .filter((item): item is { time: string; close: number } => Boolean(item));
 
-const forecastSeries = dailyCloses.filter((value): value is number => typeof value === "number").map(round);
+const forecastSeries = dailyCloses
+  .filter((value): value is number => typeof value === "number")
+  .map(round);
 
 const source = `export const historicalPerformance = ${JSON.stringify(historicalPerformance, null, 2)} as const;\n\nexport const recentHourlyPerformance = ${JSON.stringify(recentHourly, null, 2)} as const;\n\nexport const forecastSeries = ${JSON.stringify(forecastSeries, null, 2)} as const;\n`;
 
-writeFileSync("/home/ubuntu/bist-analysis-pro/client/src/lib/bistMarketData.ts", source);
+writeFileSync(
+  "/home/ubuntu/bist-analysis-pro/client/src/lib/bistMarketData.ts",
+  source
+);

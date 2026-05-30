@@ -50,4 +50,8 @@ describe("bistForecast", () => {
     expect(summary.averageConfidence).toBeGreaterThanOrEqual(34);
     expect(summary.averageConfidence).toBeLessThanOrEqual(92);
   });
+
+  it("throws an error when provided with empty series", () => {
+    expect(() => generateForecastPanels([], [])).toThrow();
+  });
 });

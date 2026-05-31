@@ -21,17 +21,17 @@ export function TickerTape({ locale }: Props) {
         .ticker-track {
           display: flex;
           width: max-content;
-          animation: ticker-scroll ${Math.max(40, (items.length || 37) * 2.8)}s linear infinite;
+          animation: ticker-scroll ${Math.max(50, (items.length || 37) * 3.2)}s linear infinite;
           will-change: transform;
         }
         .ticker-track:hover { animation-play-state: paused; }
       `}</style>
 
-      <div className="relative overflow-hidden border-b border-slate-700/55 bg-[#07101e]/95 py-2 select-none">
+      <div className="relative overflow-hidden border-b border-slate-700/45 bg-[#050c18]/95 py-2 select-none">
         {isLoading && (
-          <div className="flex animate-pulse gap-8 px-6">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <span key={i} className="h-3 w-20 rounded bg-slate-700/50" />
+          <div className="flex animate-pulse gap-6 px-6">
+            {Array.from({ length: 14 }).map((_, i) => (
+              <span key={i} className="h-5 w-24 rounded-full bg-slate-700/40" />
             ))}
           </div>
         )}
@@ -50,14 +50,26 @@ export function TickerTape({ locale }: Props) {
               return (
                 <span
                   key={idx}
-                  className="inline-flex items-center gap-1.5 border-r border-slate-700/35 px-5 text-[11px] whitespace-nowrap last:border-0"
+                  className="inline-flex items-center gap-2 px-4 whitespace-nowrap"
                 >
-                  <span className="font-mono font-semibold text-slate-100">{item.symbol}</span>
-                  <span className="font-mono text-slate-300">
-                    {item.price?.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                  </span>
-                  <span className={`font-mono font-medium ${pos ? "text-emerald-400" : "text-rose-400"}`}>
-                    {pos ? "▲" : "▼"}{Math.abs(chg).toFixed(2)}%
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] whitespace-nowrap ${
+                      pos
+                        ? "border-emerald-500/25 bg-emerald-500/8 text-emerald-300"
+                        : "border-rose-500/25 bg-rose-500/8 text-rose-300"
+                    }`}
+                  >
+                    <span className="font-mono font-bold text-slate-100">{item.symbol}</span>
+                    <span className="font-mono text-slate-300 text-[10px]">
+                      {item.price?.toLocaleString("tr-TR", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </span>
+                    <span className={`font-mono font-semibold text-[10px] ${pos ? "text-emerald-400" : "text-rose-400"}`}>
+                      {pos ? "▲" : "▼"}
+                      {Math.abs(chg).toFixed(2)}%
+                    </span>
                   </span>
                 </span>
               );
@@ -65,12 +77,15 @@ export function TickerTape({ locale }: Props) {
           </div>
         )}
 
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#07101e] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#07101e] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-[#050c18] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#050c18] to-transparent" />
 
-        <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-widest text-emerald-400">
-          {locale === "en" ? "Live" : "Canlı"}
-        </span>
+        <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(34,197,94,0.9)] animate-pulse" />
+          <span className="rounded-full border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-widest text-emerald-400">
+            {locale === "en" ? "Live" : "Canlı"}
+          </span>
+        </div>
       </div>
     </>
   );

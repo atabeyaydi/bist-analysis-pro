@@ -34,6 +34,8 @@ import { forecastSeries, recentHourlyPerformance } from "@/lib/bistMarketData";
 import { generateForecastPanels, summarizeSignalBalance } from "@/lib/bistForecast";
 import { MarketGrid } from "@/components/MarketGrid";
 import { TickerTape } from "@/components/TickerTape";
+import { IndicatorStudio } from "@/components/IndicatorStudio";
+import type { InterpreterResult } from "@/lib/pineInterpreter";
 import { trpc } from "@/lib/trpc";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -41,32 +43,39 @@ import {
   ArrowUpRight,
   BadgeDollarSign,
   Banknote,
+  BarChart2,
   BriefcaseBusiness,
   Building2,
   Cpu,
   Globe2,
   Landmark,
   Leaf,
+  LineChart as LineChartIcon,
   Menu,
   RefreshCw,
   Scale,
   Search,
   ShieldAlert,
+  Sliders,
   Sparkles,
   TrendingUp,
   Users,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useLocation, useSearch } from "wouter";
 import {
+  Area,
   Bar,
   BarChart,
   CartesianGrid,
   Cell,
+  ComposedChart,
   Legend,
   Line,
   LineChart,
   Pie,
   PieChart,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -204,12 +213,31 @@ function CommoditySelector({
 }
 
 export default function Home() {
+  const [location, setLocation] = useLocation();
+  const search = useSearch();
   const [locale, setLocale] = useState<Locale>("en");
   const [selectedHorizon, setSelectedHorizon] = useState<"1h" | "2h" | "4h" | "1d" | "3d" | "5d" | "7d" | "1m">("3d");
-  const [selectedSymbol, setSelectedSymbol] = useState("THYAO");
   const [selectedTimeframe, setSelectedTimeframe] = useState<CommodityTimeframe>("1M");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectorOpen, setSelectorOpen] = useState(false);
+  const [pineResult, setPineResult] = useState<InterpreterResult>({ plots: [], hlines: [], fills: [], errors: [] });
+
+  const urlSymbol = useMemo(() => {
+    const params = new URLSearchParams(search);
+    return params.get("symbol");
+  }, [search]);
+
+  const [selectedSymbol, setSelectedSymbol] = useState(urlSymbol ?? "THYAO");
+
+  useEffect(() => {
+    if (urlSymbol && urlSymbol !== selectedSymbol) {
+      setSelectedSymbol(urlSymbol);
+      setTimeout(() => {
+        const el = document.getElementById("charts");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 200);
+    }
+  }, [urlSymbol]);
 
   const copy = pageCopy[locale];
   const isMobile = useIsMobile();
@@ -346,20 +374,25 @@ export default function Home() {
   }, [locale, selectedCommodity.sector]);
 
   return (
-    <div className="min-h-screen bg-[#0b1220] text-foreground">
-      <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_12%,_rgba(27,143,255,0.22),_transparent_32%),radial-gradient(circle_at_88%_16%,_rgba(0,212,255,0.17),_transparent_35%),linear-gradient(180deg,#1a1a2e_0%,#16213e_55%,#0f3460_100%)]" />
-      <div className="fixed inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(rgba(148,163,184,0.22)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.22)_1px,transparent_1px)] [background-size:48px_48px]" />
+    <div className="min-h-screen bg-[#050c18] text-foreground">
+      <div className="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_15%,_rgba(0,212,255,0.14),_transparent_38%),radial-gradient(ellipse_at_85%_10%,_rgba(124,58,237,0.12),_transparent_38%),radial-gradient(ellipse_at_50%_85%,_rgba(0,212,255,0.06),_transparent_40%),linear-gradient(180deg,#050c18_0%,#071120_100%)]" />
+      <div className="fixed inset-0 -z-10 opacity-[0.06] [background-image:linear-gradient(rgba(148,163,184,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.3)_1px,transparent_1px)] [background-size:44px_44px]" />
 
-      <header className="sticky top-0 z-50 border-b border-slate-700/80 bg-[#0b1220]/90 backdrop-blur-xl">
-        <div className="container flex flex-col gap-4 py-4">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-cyan-200/80">BIST Analysis Pro Terminal</p>
-              <p className="mt-1 text-sm text-slate-300">Bloomberg-style strategic market intelligence</p>
+      <header className="sticky top-0 z-50 border-b border-slate-700/60 bg-[#050c18]/92 backdrop-blur-xl">
+        <div className="container flex flex-col gap-3 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10">
+                <BarChart2 className="h-4 w-4 text-cyan-300" />
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.28em] text-cyan-100">AlgoTrader Pro</p>
+                <p className="text-[10px] text-slate-400">BIST100 Quant Dashboard</p>
+              </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-lg border border-slate-600 bg-[#111c30]/90 px-3 py-2 text-xs text-slate-300">
-                BIST 100{" "}
+              <span className="rounded-lg border border-slate-700/70 bg-[#0a1525]/80 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur">
+                XU100{" "}
                 {indexQuery.isLoading ? (
                   <span className="font-mono text-slate-500">—</span>
                 ) : (
@@ -372,37 +405,60 @@ export default function Home() {
                   </span>
                 )}
               </span>
-              <span className={`rounded-lg border px-3 py-2 text-xs ${selectedSymbolChangeClass}`}>
+              <span className={`rounded-lg border px-3 py-1.5 text-[11px] ${selectedSymbolChangeClass}`}>
                 {selectedSymbol} <span className="ml-1 font-mono">{selectedSymbolChangeLabel}</span>
               </span>
-              <span className="rounded-lg border border-slate-600 bg-[#111c30]/90 px-3 py-2 text-xs text-slate-300">
+              <span className="rounded-lg border border-slate-700/70 bg-[#0a1525]/80 px-3 py-1.5 text-[11px] text-slate-300">
                 {locale === "en" ? "Vol" : "Hacim"} <span className="font-mono text-cyan-100">{Math.round(commoditySummary.volume / 1_000_000)}M</span>
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <nav className="flex flex-wrap items-center gap-2">
-              {navLabels.en.map((label) => (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <nav className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setLocation("/stocks")}
+                className="flex items-center gap-1.5 rounded-full border border-slate-700/60 bg-slate-800/40 px-3 py-1.5 text-[11px] font-medium text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-100 hover:shadow-[0_0_12px_rgba(0,212,255,0.15)]"
+              >
+                <TrendingUp className="h-3 w-3" />
+                {locale === "en" ? "Stocks" : "Hisseler"}
+              </button>
+              <a
+                href="#charts"
+                className="flex items-center gap-1.5 rounded-full border border-slate-700/60 bg-slate-800/40 px-3 py-1.5 text-[11px] font-medium text-slate-300 no-underline transition hover:border-cyan-400/40 hover:text-cyan-100 hover:shadow-[0_0_12px_rgba(0,212,255,0.15)]"
+              >
+                <LineChartIcon className="h-3 w-3" />
+                {locale === "en" ? "Charts" : "Grafikler"}
+              </a>
+              <a
+                href="#indicators"
+                className="flex items-center gap-1.5 rounded-full border border-violet-500/35 bg-violet-400/8 px-3 py-1.5 text-[11px] font-medium text-violet-300 no-underline transition hover:border-violet-400/55 hover:text-violet-100 hover:shadow-[0_0_12px_rgba(124,58,237,0.2)]"
+              >
+                <Sliders className="h-3 w-3" />
+                {locale === "en" ? "Indicators" : "Göstergeler"}
+              </a>
+              <a
+                href="#market"
+                className="flex items-center gap-1.5 rounded-full border border-cyan-500/35 bg-cyan-400/8 px-3 py-1.5 text-[11px] font-medium text-cyan-300 no-underline transition hover:border-cyan-300/55 hover:text-cyan-100 hover:shadow-[0_0_12px_rgba(0,212,255,0.2)]"
+              >
+                <BarChart2 className="h-3 w-3" />
+                {locale === "en" ? "Market" : "Piyasa"}
+              </a>
+              {navLabels.en.slice(0, 3).map((label) => (
                 <a
                   key={label}
                   href={`#${label.toLowerCase().replace(/ /g, "-")}`}
-                  className="rounded-full border border-slate-600/80 bg-[#111c30]/85 px-3 py-1.5 text-xs font-medium text-slate-200 no-underline transition hover:border-cyan-300/55 hover:text-cyan-100 hover:shadow-[0_0_16px_rgba(0,212,255,0.2)]"
+                  className="rounded-full border border-slate-700/50 bg-slate-800/30 px-3 py-1.5 text-[11px] font-medium text-slate-400 no-underline transition hover:border-slate-500/60 hover:text-slate-200"
                 >
                   {label}
                 </a>
               ))}
-              <a
-                href="#market"
-                className="rounded-full border border-cyan-500/40 bg-cyan-400/8 px-3 py-1.5 text-xs font-medium text-cyan-200 no-underline transition hover:border-cyan-300/65 hover:text-cyan-100 hover:shadow-[0_0_16px_rgba(0,212,255,0.2)]"
-              >
-                {locale === "en" ? "Market" : "Piyasa"}
-              </a>
             </nav>
 
             <Button
               type="button"
-              className="rounded-full border border-cyan-300/55 bg-cyan-500/20 px-4 py-2 text-xs font-semibold tracking-wide text-cyan-100 hover:bg-cyan-400/30 hover:shadow-[0_0_18px_rgba(0,212,255,0.35)]"
+              className="rounded-full border border-cyan-300/45 bg-cyan-500/15 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-cyan-100 hover:bg-cyan-400/25 hover:shadow-[0_0_14px_rgba(0,212,255,0.3)]"
               onClick={() => setLocale((current) => (current === "en" ? "tr" : "en"))}
             >
               {copy.languageToggle}
@@ -674,7 +730,25 @@ export default function Home() {
                     </div>
                   ) : (
                     <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={commodityChartData}>
+                      <ComposedChart data={commodityChartData.map((pt, i) => {
+                        const overlay: Record<string, number | null> = {};
+                        for (const plot of pineResult.plots.filter(p => p.pane === "price")) {
+                          const found = plot.data.find(d => d.index === i);
+                          overlay[`pine_${plot.id}`] = found?.value ?? null;
+                        }
+                        for (const fill of pineResult.fills.filter(f => f.pane === "price")) {
+                          const v1 = overlay[`pine_${fill.series1Id}`] ?? null;
+                          const v2 = overlay[`pine_${fill.series2Id}`] ?? null;
+                          if (v1 !== null && v2 !== null) {
+                            overlay[`${fill.id}_base`] = Math.min(v1, v2);
+                            overlay[`${fill.id}_band`] = Math.max(v1, v2) - Math.min(v1, v2);
+                          } else {
+                            overlay[`${fill.id}_base`] = null;
+                            overlay[`${fill.id}_band`] = null;
+                          }
+                        }
+                        return { ...pt, ...overlay };
+                      })}>
                         <CartesianGrid stroke={gridColor} vertical={false} />
                         <XAxis dataKey="label" tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={24} />
                         <YAxis tick={{ fill: "#cbd5e1", fontSize: 11 }} axisLine={false} tickLine={false} width={72} />
@@ -682,10 +756,33 @@ export default function Home() {
                           contentStyle={{ backgroundColor: "#0b1423", border: "1px solid rgba(0,212,255,0.24)", borderRadius: 12 }}
                           labelStyle={{ color: "#e2e8f0" }}
                         />
-                        <Line type="monotone" dataKey="close" stroke="#00d4ff" strokeWidth={2.5} dot={false} />
-                        <Line type="monotone" dataKey="ma20" stroke="#60a5fa" strokeWidth={1.8} dot={false} />
-                        <Line type="monotone" dataKey="ma50" stroke="#22d3ee" strokeWidth={1.8} dot={false} />
-                      </LineChart>
+                        {pineResult.fills.filter(f => f.pane === "price").flatMap(fill => [
+                          <Area key={`${fill.id}_base`} type="monotone" dataKey={`${fill.id}_base`} stroke="none" fill="transparent" fillOpacity={0} stackId={fill.id} dot={false} legendType="none" />,
+                          <Area key={`${fill.id}_band`} type="monotone" dataKey={`${fill.id}_band`} stroke="none" fill={fill.color} fillOpacity={0.18} stackId={fill.id} dot={false} legendType="none" />,
+                        ])}
+                        <Line type="monotone" dataKey="close" stroke="#00d4ff" strokeWidth={2.5} dot={false} name="Price" />
+                        <Line type="monotone" dataKey="ma20" stroke="#60a5fa" strokeWidth={1.5} dot={false} name="MA20" strokeDasharray="4 2" />
+                        <Line type="monotone" dataKey="ma50" stroke="#22d3ee" strokeWidth={1.5} dot={false} name="MA50" strokeDasharray="4 2" />
+                        {pineResult.plots.filter(p => p.pane === "price").map(plot =>
+                          plot.style === "histogram" ? (
+                            <Bar key={plot.id} dataKey={`pine_${plot.id}`} fill={plot.color} opacity={0.8} name={plot.label} />
+                          ) : plot.style === "area" ? (
+                            <Area key={plot.id} type="monotone" dataKey={`pine_${plot.id}`} stroke={plot.color} strokeWidth={plot.lineWidth} fill={plot.color} fillOpacity={0.15} dot={false} name={plot.label} connectNulls={false} />
+                          ) : (
+                            <Line key={plot.id} type="monotone" dataKey={`pine_${plot.id}`} stroke={plot.color} strokeWidth={plot.lineWidth} dot={false} name={plot.label} connectNulls={false} />
+                          )
+                        )}
+                        {pineResult.hlines.filter(h => h.pane === "price").map(hl => (
+                          <ReferenceLine
+                            key={hl.id}
+                            y={hl.value}
+                            stroke={hl.color}
+                            strokeDasharray="6 3"
+                            strokeWidth={1}
+                            label={{ value: hl.label, fill: hl.color, fontSize: 10, position: "insideTopRight" }}
+                          />
+                        ))}
+                      </ComposedChart>
                     </ResponsiveContainer>
                   )}
                 </div>
@@ -725,16 +822,57 @@ export default function Home() {
                       <div className="flex h-full items-center justify-center text-xs text-slate-600">{locale === "en" ? "No RSI data" : "RSI verisi yok"}</div>
                     ) : (
                       <ResponsiveContainer width="100%" height="100%">
-                        <LineChart data={commodityChartData}>
+                        <ComposedChart data={commodityChartData.map((pt, i) => {
+                          const overlay: Record<string, number | null> = {};
+                          for (const plot of pineResult.plots.filter(p => p.pane === "oscillator")) {
+                            const found = plot.data.find(d => d.index === i);
+                            overlay[`pine_${plot.id}`] = found?.value ?? null;
+                          }
+                          for (const fill of pineResult.fills.filter(f => f.pane === "oscillator")) {
+                            const v1 = overlay[`pine_${fill.series1Id}`] ?? null;
+                            const v2 = overlay[`pine_${fill.series2Id}`] ?? null;
+                            if (v1 !== null && v2 !== null) {
+                              overlay[`${fill.id}_base`] = Math.min(v1, v2);
+                              overlay[`${fill.id}_band`] = Math.max(v1, v2) - Math.min(v1, v2);
+                            } else {
+                              overlay[`${fill.id}_base`] = null;
+                              overlay[`${fill.id}_band`] = null;
+                            }
+                          }
+                          return { ...pt, ...overlay };
+                        })}>
                           <CartesianGrid stroke={gridColor} vertical={false} />
                           <XAxis dataKey="label" hide />
-                          <YAxis domain={[0, 100]} tick={{ fill: "#cbd5e1", fontSize: 10 }} axisLine={false} tickLine={false} width={30} />
+                          <YAxis tick={{ fill: "#cbd5e1", fontSize: 10 }} axisLine={false} tickLine={false} width={36} />
                           <Tooltip
                             contentStyle={{ backgroundColor: "#0b1423", border: "1px solid rgba(0,212,255,0.24)", borderRadius: 12 }}
                             formatter={(value: number) => [value.toFixed(2), "RSI"]}
                           />
-                          <Line type="monotone" dataKey="rsi" stroke="#34d399" strokeWidth={2} dot={false} />
-                        </LineChart>
+                          {pineResult.fills.filter(f => f.pane === "oscillator").flatMap(fill => [
+                            <Area key={`${fill.id}_base`} type="monotone" dataKey={`${fill.id}_base`} stroke="none" fill="transparent" fillOpacity={0} stackId={fill.id} dot={false} legendType="none" />,
+                            <Area key={`${fill.id}_band`} type="monotone" dataKey={`${fill.id}_band`} stroke="none" fill={fill.color} fillOpacity={0.18} stackId={fill.id} dot={false} legendType="none" />,
+                          ])}
+                          <Line type="monotone" dataKey="rsi" stroke="#34d399" strokeWidth={2} dot={false} name="RSI" />
+                          {pineResult.plots.filter(p => p.pane === "oscillator").map(plot =>
+                            plot.style === "histogram" ? (
+                              <Bar key={plot.id} dataKey={`pine_${plot.id}`} fill={plot.color} opacity={0.8} name={plot.label} />
+                            ) : plot.style === "area" ? (
+                              <Area key={plot.id} type="monotone" dataKey={`pine_${plot.id}`} stroke={plot.color} strokeWidth={plot.lineWidth} fill={plot.color} fillOpacity={0.15} dot={false} name={plot.label} connectNulls={false} />
+                            ) : (
+                              <Line key={plot.id} type="monotone" dataKey={`pine_${plot.id}`} stroke={plot.color} strokeWidth={plot.lineWidth} dot={false} name={plot.label} connectNulls={false} />
+                            )
+                          )}
+                          {pineResult.hlines.filter(h => h.pane === "oscillator").map(hl => (
+                            <ReferenceLine
+                              key={hl.id}
+                              y={hl.value}
+                              stroke={hl.color}
+                              strokeDasharray="6 3"
+                              strokeWidth={1}
+                              label={{ value: hl.label, fill: hl.color, fontSize: 10, position: "insideTopRight" }}
+                            />
+                          ))}
+                        </ComposedChart>
                       </ResponsiveContainer>
                     )}
                   </div>
@@ -758,6 +896,49 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <section id="indicators" className="mt-6">
+            <div className="mb-3 flex items-center gap-2">
+              <div className="rounded-lg border border-violet-400/30 bg-violet-400/10 p-1.5">
+                <Sliders className="h-3.5 w-3.5 text-violet-300" />
+              </div>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-violet-200">
+                {locale === "en" ? "Indicator Studio" : "Gösterge Stüdyosu"}
+              </h3>
+            </div>
+            <IndicatorStudio
+              candles={historyQuery.data?.map((p) => ({
+                date: p.date,
+                open: p.open ?? p.close,
+                high: p.high ?? p.close,
+                low: p.low ?? p.close,
+                close: p.close,
+                volume: p.volume ?? 0,
+              })) ?? []}
+              onResult={setPineResult}
+            />
+            {pineResult.plots.length > 0 && (
+              <div className="mt-3 rounded-xl border border-slate-700/40 bg-[#0a1525]/60 p-3">
+                <p className="mb-2 text-[10px] uppercase tracking-widest text-slate-500">Active overlays</p>
+                <div className="flex flex-wrap gap-2">
+                  {pineResult.plots.map((plot) => (
+                    <span
+                      key={plot.id}
+                      className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px]"
+                      style={{
+                        borderColor: `${plot.color}40`,
+                        backgroundColor: `${plot.color}10`,
+                        color: plot.color,
+                      }}
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: plot.color }} />
+                      {plot.label} · {plot.pane}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
 
           <div className="mt-5 grid gap-5 xl:grid-cols-2">
             <article className="rounded-2xl border border-slate-600/75 bg-[#111c30]/88 p-5 shadow-[0_18px_35px_rgba(0,0,0,0.3)]">

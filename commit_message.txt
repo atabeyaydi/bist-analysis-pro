@@ -1,0 +1,5 @@
+🧪 [testing improvement] Add tests for getSessionCookieOptions
+
+🎯 **What:** The `getSessionCookieOptions` function in `server/_core/cookies.ts` was previously untested. It contains logic to determine if a connection is secure by parsing protocols and `x-forwarded-proto` headers.
+📊 **Coverage:** Scenarios covered include simple HTTP/HTTPS protocols, comma-separated `x-forwarded-proto` headers, array format of `x-forwarded-proto`, and missing headers.
+✨ **Result:** Enhanced the reliability and coverage of the core cookie functionality by covering all permutations of the proxy and protocol setups.

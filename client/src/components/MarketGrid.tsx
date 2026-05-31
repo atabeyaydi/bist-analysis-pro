@@ -21,7 +21,7 @@ function loadWatchlist(): Set<string> {
 }
 
 function saveWatchlist(set: Set<string>) {
-  try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify([...set])); } catch { }
+  try { localStorage.setItem(WATCHLIST_KEY, JSON.stringify(Array.from(set))); } catch { }
 }
 
 function fmtPrice(v: number | null): string {

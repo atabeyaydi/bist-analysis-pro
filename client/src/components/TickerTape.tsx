@@ -9,7 +9,7 @@ export function TickerTape({ locale }: Props) {
     retry: 2,
   });
 
-  const items = (data ?? []).filter(d => d.price !== null);
+  const items = data ?? [];
 
   return (
     <>
@@ -21,7 +21,7 @@ export function TickerTape({ locale }: Props) {
         .ticker-track {
           display: flex;
           width: max-content;
-          animation: ticker-scroll ${Math.max(40, (items.length || 20) * 2.8)}s linear infinite;
+          animation: ticker-scroll ${Math.max(40, (items.length || 37) * 2.8)}s linear infinite;
           will-change: transform;
         }
         .ticker-track:hover { animation-play-state: paused; }

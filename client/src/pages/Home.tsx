@@ -221,6 +221,22 @@ export default function Home() {
     { symbol: selectedSymbol, timeframe: selectedTimeframe },
     { refetchInterval: 60 * 60 * 1000, retry: 2 },
   );
+  const bist100ListQuery = trpc.market.bist100List.useQuery(undefined, {
+    refetchInterval: 30_000,
+    retry: 2,
+  });
+
+  const liveMarketCapT = useMemo(() => {
+    if (!bist100ListQuery.data) return null;
+    const totalB = bist100ListQuery.data.reduce((sum, item) => sum + item.marketCapBillionTry, 0);
+    return totalB / 1000;
+  }, [bist100ListQuery.data]);
+
+  const liveDailyVolumeB = useMemo(() => {
+    if (!bist100ListQuery.data) return null;
+    const totalVol = bist100ListQuery.data.reduce((sum, item) => sum + (item.volume ?? 0), 0);
+    return totalVol / 1_000_000_000;
+  }, [bist100ListQuery.data]);
 
   const isLoadingSymbol = quoteQuery.isLoading || historyQuery.isLoading;
 
@@ -424,7 +440,12 @@ export default function Home() {
                         <AnimatedKpiValue
                           metricKey={kpi.key as keyof typeof animatedTargets}
                           locale={locale}
-                          liveValue={kpi.key === "bist100" ? (indexQuery.data?.price ?? null) : null}
+                          liveValue={
+                            kpi.key === "bist100"     ? (indexQuery.data?.price ?? null)
+                            : kpi.key === "marketCap" ? liveMarketCapT
+                            : kpi.key === "dailyVolume" ? liveDailyVolumeB
+                            : null
+                          }
                         />
                       </p>
                       <p className="mt-2 text-sm font-medium text-slate-200">{kpi.label[locale]}</p>

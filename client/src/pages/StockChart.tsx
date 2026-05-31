@@ -18,6 +18,7 @@ import {
   BarChart,
   CartesianGrid,
   ComposedChart,
+  Customized,
   Line,
   ReferenceLine,
   ResponsiveContainer,
@@ -29,20 +30,19 @@ import {
 type Timeframe = "1D" | "1W" | "1M" | "3M" | "1Y";
 
 const TIMEFRAMES: Timeframe[] = ["1D", "1W", "1M", "3M", "1Y"];
-
 const gridColor = "rgba(148,163,184,0.07)";
 const indicatorColors = [
   "#00d4ff", "#7c3aed", "#22c55e", "#f97316", "#3b82f6",
   "#a78bfa", "#34d399", "#fb923c", "#60a5fa", "#4ade80",
 ];
 
-function fmtPrice(v: number | null): string {
-  if (v === null) return "—";
+function fmtPrice(v: number | null | undefined): string {
+  if (v == null) return "—";
   return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-function fmtVol(v: number | null): string {
-  if (v === null) return "—";
+function fmtVol(v: number | null | undefined): string {
+  if (v == null) return "—";
   if (v >= 1_000_000_000) return `${(v / 1_000_000_000).toFixed(2)}B`;
   if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
   if (v >= 1_000) return `${(v / 1_000).toFixed(0)}K`;
@@ -70,7 +70,6 @@ function buildChartData(
     close: h.close,
     volume: h.volume,
   }));
-
   for (const plot of indicatorResult.plots) {
     for (const pt of plot.data) {
       if (pt.index < base.length) {
@@ -78,8 +77,116 @@ function buildChartData(
       }
     }
   }
-
   return base;
+}
+
+type CandleLayerProps = {
+  xAxisMap?: Record<string, { scale: ((v: string) => number | undefined) & { bandwidth?: () => number } }>;
+  yAxisMap?: Record<string, { scale: (v: number) => number }>;
+  data?: ChartPoint[];
+};
+
+function CandlestickLayer({ xAxisMap, yAxisMap, data }: CandleLayerProps) {
+  if (!xAxisMap || !yAxisMap || !data || data.length === 0) return null;
+
+  const xAxis = Object.values(xAxisMap)[0];
+  const yAxis = Object.values(yAxisMap)[0];
+  if (!xAxis?.scale || !yAxis?.scale) return null;
+
+  const xScale = xAxis.scale;
+  const yScale = yAxis.scale;
+  const bandwidth = typeof xScale.bandwidth === "function" ? xScale.bandwidth() : 12;
+
+  return (
+    <g>
+      {data.map((point, i) => {
+        const { open, high, low, close, label } = point;
+        if (
+          typeof open !== "number" ||
+          typeof high !== "number" ||
+          typeof low !== "number" ||
+          typeof close !== "number"
+        )
+          return null;
+
+        const xPos = xScale(label as string);
+        if (xPos === undefined) return null;
+
+        const highY = yScale(high);
+        const lowY = yScale(low);
+        const openY = yScale(open);
+        const closeY = yScale(close);
+
+        const isGreen = close >= open;
+        const color = isGreen ? "#22c55e" : "#ef4444";
+
+        const barW = Math.max(bandwidth * 0.65, 3);
+        const barX = xPos + (bandwidth - barW) / 2;
+        const centerX = xPos + bandwidth / 2;
+
+        const bodyTop = Math.min(openY, closeY);
+        const bodyH = Math.max(Math.abs(closeY - openY), 1);
+
+        return (
+          <g key={i}>
+            <line
+              x1={centerX}
+              y1={highY}
+              x2={centerX}
+              y2={lowY}
+              stroke={color}
+              strokeWidth={1.5}
+            />
+            <rect
+              x={barX}
+              y={bodyTop}
+              width={barW}
+              height={bodyH}
+              fill={color}
+              fillOpacity={isGreen ? 0.75 : 1}
+              stroke={color}
+              strokeWidth={0.5}
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+function OHLCTooltip({ active, payload }: { active?: boolean; payload?: { payload: ChartPoint }[] }) {
+  if (!active || !payload?.length) return null;
+  const d = payload[0].payload;
+  const isGreen = d.close >= d.open;
+  return (
+    <div
+      style={{
+        backgroundColor: "#060e1b",
+        border: "1px solid rgba(0,212,255,0.2)",
+        borderRadius: 12,
+        padding: "10px 14px",
+        fontSize: 11,
+        fontFamily: "monospace",
+      }}
+    >
+      <p style={{ color: "#94a3b8", marginBottom: 6 }}>{d.label}</p>
+      {[
+        ["O", d.open],
+        ["H", d.high],
+        ["L", d.low],
+        ["C", d.close],
+      ].map(([k, v]) => (
+        <div key={String(k)} style={{ display: "flex", justifyContent: "space-between", gap: 16 }}>
+          <span style={{ color: "#64748b" }}>{k}</span>
+          <span style={{ color: isGreen ? "#22c55e" : "#ef4444" }}>{fmtPrice(v as number)}</span>
+        </div>
+      ))}
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 16, marginTop: 4 }}>
+        <span style={{ color: "#64748b" }}>Vol</span>
+        <span style={{ color: "#94a3b8" }}>{fmtVol(d.volume)}</span>
+      </div>
+    </div>
+  );
 }
 
 export default function StockChart() {
@@ -132,15 +239,18 @@ export default function StockChart() {
 
   const priceMin = useMemo(() => {
     if (candles.length === 0) return undefined;
-    const min = Math.min(...candles.map((c) => c.low));
-    return min * 0.995;
+    return Math.min(...candles.map((c) => c.low)) * 0.995;
   }, [candles]);
 
   const priceMax = useMemo(() => {
     if (candles.length === 0) return undefined;
-    const max = Math.max(...candles.map((c) => c.high));
-    return max * 1.005;
+    return Math.max(...candles.map((c) => c.high)) * 1.005;
   }, [candles]);
+
+  const candleRenderer = useMemo(
+    () => (props: object) => <CandlestickLayer {...(props as CandleLayerProps)} data={chartData} />,
+    [chartData],
+  );
 
   if (!symbol) {
     return (
@@ -188,11 +298,7 @@ export default function StockChart() {
                       : "border-rose-500/30 bg-rose-500/10 text-rose-400"
                   }`}
                 >
-                  {isUp ? (
-                    <TrendingUp className="h-3 w-3" />
-                  ) : (
-                    <TrendingDown className="h-3 w-3" />
-                  )}
+                  {isUp ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
                   {isUp ? "+" : ""}
                   {(quote.changePct ?? 0).toFixed(2)}%
                 </span>
@@ -240,7 +346,7 @@ export default function StockChart() {
               <div className="flex items-center justify-between border-b border-slate-700/40 px-4 py-3">
                 <div className="flex items-center gap-2">
                   <BarChart2 className="h-4 w-4 text-cyan-400" />
-                  <span className="text-sm font-semibold text-slate-100">Price Chart</span>
+                  <span className="text-sm font-semibold text-slate-100">OHLC Candlestick Chart</span>
                   {pricePricePlots.length > 0 && (
                     <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2 py-0.5 text-[10px] text-violet-300">
                       {pricePricePlots.length} overlay{pricePricePlots.length !== 1 ? "s" : ""}
@@ -248,12 +354,12 @@ export default function StockChart() {
                   )}
                 </div>
                 <span className="text-[10px] text-slate-600">
-                  {symbol} · {timeframe} · close + indicators
+                  {symbol} · {timeframe} · candlesticks
                 </span>
               </div>
 
               <div className="p-4">
-                <div className="h-72">
+                <div className="h-80">
                   {historyQuery.isLoading ? (
                     <Skeleton className="h-full w-full bg-slate-700/40" />
                   ) : historyQuery.isError || chartData.length === 0 ? (
@@ -276,7 +382,7 @@ export default function StockChart() {
                     </div>
                   ) : (
                     <ResponsiveContainer width="100%" height="100%">
-                      <ComposedChart data={chartData}>
+                      <ComposedChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
                         <CartesianGrid stroke={gridColor} vertical={false} />
                         <XAxis
                           dataKey="label"
@@ -291,41 +397,31 @@ export default function StockChart() {
                           axisLine={false}
                           tickLine={false}
                           width={72}
-                          tickFormatter={(v: number) => v.toLocaleString("tr-TR", { maximumFractionDigits: 0 })}
+                          tickFormatter={(v: number) =>
+                            v.toLocaleString("tr-TR", { maximumFractionDigits: 0 })
+                          }
                         />
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: "#060e1b",
-                            border: "1px solid rgba(0,212,255,0.2)",
-                            borderRadius: 12,
-                            fontSize: 11,
-                          }}
-                          labelStyle={{ color: "#e2e8f0" }}
-                          formatter={(value: number, name: string) => [
-                            fmtPrice(value),
-                            name === "close" ? "Close" : name,
-                          ]}
-                        />
-                        <Line
-                          type="monotone"
-                          dataKey="close"
-                          stroke="#00d4ff"
-                          strokeWidth={2}
-                          dot={false}
-                          activeDot={{ r: 4, fill: "#00d4ff" }}
-                        />
+                        <Tooltip content={<OHLCTooltip />} />
+
+                        <Customized component={candleRenderer} />
+
                         {pricePricePlots.map((plot, idx) => (
                           <Line
                             key={plot.id}
                             type="monotone"
                             dataKey={plot.id}
-                            stroke={plot.color !== "inherit" ? plot.color : indicatorColors[(idx + 1) % indicatorColors.length]}
+                            stroke={
+                              plot.color !== "inherit"
+                                ? plot.color
+                                : indicatorColors[(idx + 1) % indicatorColors.length]
+                            }
                             strokeWidth={plot.lineWidth}
                             dot={false}
                             connectNulls
                             name={plot.label}
                           />
                         ))}
+
                         {priceHlines.map((hl) => (
                           <ReferenceLine
                             key={hl.id}
@@ -333,25 +429,38 @@ export default function StockChart() {
                             stroke={hl.color}
                             strokeDasharray="4 3"
                             strokeWidth={1}
-                            label={{ value: hl.label, fill: hl.color, fontSize: 9, position: "right" }}
+                            label={{
+                              value: hl.label,
+                              fill: hl.color,
+                              fontSize: 9,
+                              position: "right",
+                            }}
                           />
                         ))}
+
+                        <Line
+                          type="monotone"
+                          dataKey="close"
+                          stroke="transparent"
+                          dot={false}
+                          isAnimationActive={false}
+                        />
                       </ComposedChart>
                     </ResponsiveContainer>
                   )}
                 </div>
 
-                <div className="mt-3 h-20">
+                <div className="mt-2 h-20">
                   {!historyQuery.isLoading && chartData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={chartData}>
+                      <BarChart data={chartData} margin={{ top: 0, right: 8, bottom: 0, left: 0 }}>
                         <XAxis dataKey="label" hide />
                         <YAxis
-                          tick={{ fill: "#64748b", fontSize: 9 }}
+                          tick={{ fill: "#475569", fontSize: 9 }}
                           axisLine={false}
                           tickLine={false}
                           width={72}
-                          tickFormatter={(v: number) => fmtVol(v)}
+                          tickFormatter={fmtVol}
                         />
                         <Tooltip
                           contentStyle={{
@@ -365,8 +474,9 @@ export default function StockChart() {
                         <Bar
                           dataKey="volume"
                           fill="#00d4ff"
-                          fillOpacity={0.3}
+                          fillOpacity={0.25}
                           radius={[2, 2, 0, 0]}
+                          isAnimationActive={false}
                         />
                       </BarChart>
                     </ResponsiveContainer>
@@ -379,7 +489,7 @@ export default function StockChart() {
 
                 {hasOscillator && (
                   <div className="mt-3">
-                    <div className="mb-1.5 flex items-center gap-2">
+                    <div className="mb-1 flex items-center gap-2 border-t border-slate-700/30 pt-3">
                       <span className="text-[10px] uppercase tracking-widest text-slate-600">
                         Oscillator
                       </span>
@@ -387,19 +497,24 @@ export default function StockChart() {
                         <span
                           key={p.id}
                           className="text-[10px]"
-                          style={{ color: p.color !== "inherit" ? p.color : indicatorColors[i % indicatorColors.length] }}
+                          style={{
+                            color:
+                              p.color !== "inherit"
+                                ? p.color
+                                : indicatorColors[i % indicatorColors.length],
+                          }}
                         >
                           {p.label}
                         </span>
                       ))}
                     </div>
-                    <div className="h-32">
+                    <div className="h-36">
                       <ResponsiveContainer width="100%" height="100%">
-                        <ComposedChart data={chartData}>
+                        <ComposedChart data={chartData} margin={{ top: 2, right: 8, bottom: 0, left: 0 }}>
                           <CartesianGrid stroke={gridColor} vertical={false} />
                           <XAxis dataKey="label" hide />
                           <YAxis
-                            tick={{ fill: "#64748b", fontSize: 9 }}
+                            tick={{ fill: "#475569", fontSize: 9 }}
                             axisLine={false}
                             tickLine={false}
                             width={36}
@@ -417,7 +532,11 @@ export default function StockChart() {
                               key={plot.id}
                               type="monotone"
                               dataKey={plot.id}
-                              stroke={plot.color !== "inherit" ? plot.color : indicatorColors[idx % indicatorColors.length]}
+                              stroke={
+                                plot.color !== "inherit"
+                                  ? plot.color
+                                  : indicatorColors[idx % indicatorColors.length]
+                              }
                               strokeWidth={plot.lineWidth}
                               dot={false}
                               connectNulls
@@ -431,7 +550,12 @@ export default function StockChart() {
                               stroke={hl.color}
                               strokeDasharray="4 3"
                               strokeWidth={1}
-                              label={{ value: String(hl.value), fill: hl.color, fontSize: 9, position: "right" }}
+                              label={{
+                                value: String(hl.value),
+                                fill: hl.color,
+                                fontSize: 9,
+                                position: "right",
+                              }}
                             />
                           ))}
                         </ComposedChart>

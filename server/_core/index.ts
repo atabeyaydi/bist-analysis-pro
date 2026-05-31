@@ -19,10 +19,11 @@ function isPortAvailable(port: number): Promise<boolean> {
 }
 
 async function findAvailablePort(startPort: number = 3000): Promise<number> {
-  for (let port = startPort; port < startPort + 20; port++) {
-    if (await isPortAvailable(port)) {
-      return port;
-    }
+  const ports = Array.from({ length: 20 }, (_, i) => startPort + i);
+  const results = await Promise.all(ports.map(port => isPortAvailable(port)));
+  const index = results.findIndex(available => available);
+  if (index !== -1) {
+    return ports[index];
   }
   throw new Error(`No available port found starting from ${startPort}`);
 }

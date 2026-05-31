@@ -32,6 +32,8 @@ import {
 } from "@/lib/bistCommodities";
 import { forecastSeries, recentHourlyPerformance } from "@/lib/bistMarketData";
 import { generateForecastPanels, summarizeSignalBalance } from "@/lib/bistForecast";
+import { MarketGrid } from "@/components/MarketGrid";
+import { TickerTape } from "@/components/TickerTape";
 import { trpc } from "@/lib/trpc";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -104,9 +106,9 @@ function formatAnimatedMetric(metricKey: keyof typeof animatedTargets, locale: L
   return Math.round(value).toLocaleString(locale === "en" ? "en-US" : "tr-TR");
 }
 
-function AnimatedKpiValue({ metricKey, locale }: { metricKey: keyof typeof animatedTargets; locale: Locale }) {
+function AnimatedKpiValue({ metricKey, locale, liveValue }: { metricKey: keyof typeof animatedTargets; locale: Locale; liveValue?: number | null }) {
   const [value, setValue] = useState(0);
-  const target = animatedTargets[metricKey];
+  const target = (liveValue != null && Number.isFinite(liveValue)) ? liveValue : animatedTargets[metricKey];
 
   useEffect(() => {
     let frame = 0;
@@ -360,6 +362,12 @@ export default function Home() {
                   {label}
                 </a>
               ))}
+              <a
+                href="#market"
+                className="rounded-full border border-cyan-500/40 bg-cyan-400/8 px-3 py-1.5 text-xs font-medium text-cyan-200 no-underline transition hover:border-cyan-300/65 hover:text-cyan-100 hover:shadow-[0_0_16px_rgba(0,212,255,0.2)]"
+              >
+                {locale === "en" ? "Market" : "Piyasa"}
+              </a>
             </nav>
 
             <Button
@@ -372,6 +380,8 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      <TickerTape locale={locale} />
 
       <main className="container pb-16">
         <section id="overview" className="grid gap-8 py-10 md:py-16 lg:grid-cols-[1.08fr_0.92fr]">
@@ -411,7 +421,11 @@ export default function Home() {
                     </div>
                     <div>
                       <p className="font-mono text-3xl font-semibold tracking-tight text-white">
-                        <AnimatedKpiValue metricKey={kpi.key as keyof typeof animatedTargets} locale={locale} />
+                        <AnimatedKpiValue
+                          metricKey={kpi.key as keyof typeof animatedTargets}
+                          locale={locale}
+                          liveValue={kpi.key === "bist100" ? (indexQuery.data?.price ?? null) : null}
+                        />
                       </p>
                       <p className="mt-2 text-sm font-medium text-slate-200">{kpi.label[locale]}</p>
                       <p className="mt-1 text-xs text-slate-400">{kpi.context[locale]}</p>
@@ -421,6 +435,25 @@ export default function Home() {
               );
             })}
           </div>
+        </section>
+
+        <section id="market" className="py-10 md:py-14">
+          <SectionHeader
+            eyebrow={locale === "en" ? "Live market data" : "Canlı piyasa verisi"}
+            title={locale === "en" ? "BIST100 Market Grid" : "BIST100 Piyasa Tablosu"}
+            description={locale === "en"
+              ? "Live prices, change percentages, and volume for all 37 BIST100 constituents. Click any row to load its chart below. Star symbols to build your watchlist."
+              : "37 BIST100 bileşeninin canlı fiyatları, değişim yüzdeleri ve hacim verileri. Grafik yüklemek için satıra tıklayın. Yıldız ile izleme listesi oluşturun."}
+          />
+          <MarketGrid
+            locale={locale}
+            selectedSymbol={selectedSymbol}
+            onSelectSymbol={(symbol) => {
+              setSelectedSymbol(symbol);
+              const chartsEl = document.getElementById("charts");
+              if (chartsEl) chartsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          />
         </section>
 
         <section id="pestel" className="py-10 md:py-16">

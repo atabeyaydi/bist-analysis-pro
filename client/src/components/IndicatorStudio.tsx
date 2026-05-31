@@ -10,7 +10,9 @@ import {
   ChevronDown,
   ChevronUp,
   Code2,
+  FilePlus,
   Play,
+  Save,
   Sliders,
   ToggleLeft,
   ToggleRight,
@@ -19,7 +21,7 @@ import {
   X,
   AlertCircle,
 } from "lucide-react";
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useRef } from "react";
 
 type Tab = "picker" | "editor";
 
@@ -125,6 +127,41 @@ hline(70, color=red, title="Overbought")
 hline(30, color=green, title="Oversold")
 `;
 
+const LS_SCRIPTS_KEY = "pine_scripts";
+const LS_LAST_CODE_KEY = "pine_last_code";
+const LS_LAST_NAME_KEY = "pine_last_name";
+const MAX_SLOTS = 5;
+
+type SavedScript = { name: string; code: string };
+
+function loadScripts(): SavedScript[] {
+  try {
+    const raw = localStorage.getItem(LS_SCRIPTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed as SavedScript[];
+  } catch {}
+  return [];
+}
+
+function persistScripts(scripts: SavedScript[]) {
+  localStorage.setItem(LS_SCRIPTS_KEY, JSON.stringify(scripts));
+}
+
+function loadLastCode(): string {
+  try {
+    return localStorage.getItem(LS_LAST_CODE_KEY) ?? DEFAULT_PINE;
+  } catch {}
+  return DEFAULT_PINE;
+}
+
+function loadLastName(): string {
+  try {
+    return localStorage.getItem(LS_LAST_NAME_KEY) ?? "";
+  } catch {}
+  return "";
+}
+
 type Props = {
   candles: OHLCVPoint[];
   onResult: (result: InterpreterResult) => void;
@@ -132,12 +169,33 @@ type Props = {
 
 export function IndicatorStudio({ candles, onResult }: Props) {
   const [tab, setTab] = useState<Tab>("picker");
-  const [code, setCode] = useState(DEFAULT_PINE);
+  const [code, setCode] = useState<string>(() => loadLastCode());
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [params, setParams] = useState<Record<string, Record<string, number>>>({});
   const [errors, setErrors] = useState<string[]>([]);
   const [runCount, setRunCount] = useState(0);
+
+  const [savedScripts, setSavedScripts] = useState<SavedScript[]>(() => loadScripts());
+  const [activeScriptName, setActiveScriptName] = useState<string>(() => loadLastName());
+  const [showSaveInput, setShowSaveInput] = useState(false);
+  const [saveInputValue, setSaveInputValue] = useState("");
+  const saveInputRef = useRef<HTMLInputElement>(null);
+
+  const persistCode = useCallback((c: string, name: string) => {
+    try {
+      localStorage.setItem(LS_LAST_CODE_KEY, c);
+      localStorage.setItem(LS_LAST_NAME_KEY, name);
+    } catch {}
+  }, []);
+
+  const handleCodeChange = useCallback(
+    (val: string) => {
+      setCode(val);
+      persistCode(val, activeScriptName);
+    },
+    [activeScriptName, persistCode],
+  );
 
   const getParams = useCallback(
     (id: string): Record<string, number> => {
@@ -180,7 +238,6 @@ export function IndicatorStudio({ candles, onResult }: Props) {
         else next.add(id);
 
         if (next.size === 0) {
-          // No indicators enabled — reset editor to placeholder without running it
           setCode(DEFAULT_PINE);
           setErrors([]);
           onResult({ plots: [], hlines: [], fills: [], errors: [] });
@@ -222,6 +279,18 @@ export function IndicatorStudio({ candles, onResult }: Props) {
     setRunCount((c) => c + 1);
   }, [code, candles, onResult]);
 
+  const handleNew = useCallback(() => {
+    setEnabled(new Set());
+    setCode(DEFAULT_PINE);
+    setErrors([]);
+    setActiveScriptName("");
+    setShowSaveInput(false);
+    setSaveInputValue("");
+    onResult({ plots: [], hlines: [], fills: [], errors: [] });
+    setRunCount((c) => c + 1);
+    persistCode(DEFAULT_PINE, "");
+  }, [onResult, persistCode]);
+
   const clearAll = useCallback(() => {
     setEnabled(new Set());
     setCode(DEFAULT_PINE);
@@ -250,6 +319,69 @@ export function IndicatorStudio({ candles, onResult }: Props) {
       }
     },
     [enabled, candles, getParams, setParam, onResult],
+  );
+
+  const handleSelectScript = useCallback(
+    (name: string) => {
+      if (!name) return;
+      const found = savedScripts.find((s) => s.name === name);
+      if (!found) return;
+      setCode(found.code);
+      setActiveScriptName(found.name);
+      setErrors([]);
+      setShowSaveInput(false);
+      persistCode(found.code, found.name);
+    },
+    [savedScripts, persistCode],
+  );
+
+  const handleSaveClick = useCallback(() => {
+    if (activeScriptName) {
+      const updated = savedScripts.map((s) =>
+        s.name === activeScriptName ? { name: s.name, code } : s,
+      );
+      setSavedScripts(updated);
+      persistScripts(updated);
+      setShowSaveInput(false);
+    } else {
+      setShowSaveInput(true);
+      setSaveInputValue("");
+      setTimeout(() => saveInputRef.current?.focus(), 0);
+    }
+  }, [activeScriptName, savedScripts, code]);
+
+  const handleSaveConfirm = useCallback(() => {
+    const trimmed = saveInputValue.trim();
+    if (!trimmed) return;
+    const existing = savedScripts.find((s) => s.name === trimmed);
+    let updated: SavedScript[];
+    if (existing) {
+      updated = savedScripts.map((s) => (s.name === trimmed ? { name: trimmed, code } : s));
+    } else {
+      const newEntry: SavedScript = { name: trimmed, code };
+      updated = savedScripts.length >= MAX_SLOTS
+        ? [...savedScripts.slice(1), newEntry]
+        : [...savedScripts, newEntry];
+    }
+    setSavedScripts(updated);
+    persistScripts(updated);
+    setActiveScriptName(trimmed);
+    persistCode(code, trimmed);
+    setShowSaveInput(false);
+    setSaveInputValue("");
+  }, [saveInputValue, savedScripts, code, persistCode]);
+
+  const handleDeleteScript = useCallback(
+    (name: string) => {
+      const updated = savedScripts.filter((s) => s.name !== name);
+      setSavedScripts(updated);
+      persistScripts(updated);
+      if (activeScriptName === name) {
+        setActiveScriptName("");
+        persistCode(code, "");
+      }
+    },
+    [savedScripts, activeScriptName, code, persistCode],
   );
 
   return (
@@ -400,13 +532,105 @@ export function IndicatorStudio({ candles, onResult }: Props) {
 
       {tab === "editor" && (
         <div className="p-4">
+          <div className="mb-3 flex items-center gap-2">
+            <div className="relative flex-1">
+              <select
+                value={activeScriptName}
+                onChange={(e) => handleSelectScript(e.target.value)}
+                className="w-full appearance-none rounded-lg border border-slate-700/60 bg-slate-800/60 px-3 py-1.5 pr-8 text-xs text-slate-200 focus:outline-none focus:border-cyan-400/50 focus:ring-1 focus:ring-cyan-400/20 cursor-pointer"
+              >
+                <option value="">— select a saved script —</option>
+                {savedScripts.map((s) => (
+                  <option key={s.name} value={s.name}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+            </div>
+
+            {activeScriptName && (
+              <button
+                type="button"
+                title={`Delete "${activeScriptName}"`}
+                onClick={() => handleDeleteScript(activeScriptName)}
+                className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-rose-400 transition hover:bg-rose-500/20"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={handleNew}
+              title="New script"
+              className="flex items-center gap-1.5 rounded-lg border border-slate-700/60 bg-slate-800/40 px-3 py-1.5 text-xs text-slate-300 transition hover:text-slate-100 hover:border-slate-600"
+            >
+              <FilePlus className="h-3.5 w-3.5" />
+              New
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSaveClick}
+              title={activeScriptName ? `Update "${activeScriptName}"` : "Save script"}
+              className="flex items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20 hover:shadow-[0_0_10px_rgba(16,185,129,0.2)]"
+            >
+              <Save className="h-3.5 w-3.5" />
+              {activeScriptName ? "Update" : "Save"}
+            </button>
+          </div>
+
+          {showSaveInput && (
+            <div className="mb-3 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/8 px-3 py-2">
+              <input
+                ref={saveInputRef}
+                type="text"
+                value={saveInputValue}
+                onChange={(e) => setSaveInputValue(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleSaveConfirm();
+                  if (e.key === "Escape") { setShowSaveInput(false); setSaveInputValue(""); }
+                }}
+                placeholder="Script name…"
+                maxLength={40}
+                className="flex-1 bg-transparent text-xs text-slate-100 placeholder-slate-500 focus:outline-none"
+              />
+              <span className="text-[10px] text-slate-600">{savedScripts.length}/{MAX_SLOTS} slots</span>
+              <button
+                type="button"
+                onClick={handleSaveConfirm}
+                disabled={!saveInputValue.trim()}
+                className="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25 disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                Save
+              </button>
+              <button
+                type="button"
+                onClick={() => { setShowSaveInput(false); setSaveInputValue(""); }}
+                className="text-slate-500 transition hover:text-slate-300"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
+          {activeScriptName && (
+            <div className="mb-2 flex items-center gap-1.5">
+              <span className="text-[10px] text-slate-500">Editing:</span>
+              <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] text-violet-300">
+                {activeScriptName}
+              </span>
+            </div>
+          )}
+
           <div className="overflow-hidden rounded-xl border border-slate-700/50">
             <CodeMirror
               value={code}
               height="280px"
               theme={oneDark}
               extensions={[javascript()]}
-              onChange={(val) => setCode(val)}
+              onChange={handleCodeChange}
               className="text-xs"
               basicSetup={{
                 lineNumbers: true,
@@ -426,14 +650,6 @@ export function IndicatorStudio({ candles, onResult }: Props) {
             >
               <Play className="h-3.5 w-3.5" />
               Run Script
-            </Button>
-            <Button
-              type="button"
-              onClick={clearAll}
-              variant="outline"
-              className="rounded-xl border-slate-700/60 bg-slate-800/40 px-4 py-2 text-xs text-slate-300 hover:text-slate-100"
-            >
-              Clear
             </Button>
             <span className="ml-auto text-[10px] text-slate-600">
               Pine v5 subset · client-side

@@ -25,11 +25,14 @@ import {
   buildCommodityNarrative,
   buildCommoditySeries,
   buildCommoditySummary,
+  buildLiveChartSeries,
   commodityTimeframes,
+  type CommodityChartPoint,
   type CommodityTimeframe,
 } from "@/lib/bistCommodities";
 import { forecastSeries, recentHourlyPerformance } from "@/lib/bistMarketData";
 import { generateForecastPanels, summarizeSignalBalance } from "@/lib/bistForecast";
+import { trpc } from "@/lib/trpc";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowUpRight,
@@ -202,11 +205,22 @@ export default function Home() {
   const [selectedSymbol, setSelectedSymbol] = useState("THYAO");
   const [selectedTimeframe, setSelectedTimeframe] = useState<CommodityTimeframe>("1M");
   const [searchTerm, setSearchTerm] = useState("");
-  const [isLoadingSymbol, setIsLoadingSymbol] = useState(false);
   const [selectorOpen, setSelectorOpen] = useState(false);
 
   const copy = pageCopy[locale];
   const isMobile = useIsMobile();
+
+  const indexQuery = trpc.market.indexQuote.useQuery(undefined, { refetchInterval: 5 * 60 * 1000, retry: 2 });
+  const quoteQuery = trpc.market.quote.useQuery(
+    { symbol: selectedSymbol },
+    { refetchInterval: 5 * 60 * 1000, retry: 2 },
+  );
+  const historyQuery = trpc.market.history.useQuery(
+    { symbol: selectedSymbol, timeframe: selectedTimeframe },
+    { refetchInterval: 60 * 60 * 1000, retry: 2 },
+  );
+
+  const isLoadingSymbol = quoteQuery.isLoading || historyQuery.isLoading;
 
   const forecastPanels = useMemo(
     () => generateForecastPanels(Array.from(forecastSeries), recentHourlyPerformance.map((item) => item.close)),
@@ -232,14 +246,33 @@ export default function Home() {
     [selectedSymbol],
   );
   const narrative = useMemo(() => buildCommodityNarrative(selectedSymbol, locale), [locale, selectedSymbol]);
-  const commodityChartData = useMemo(
-    () => buildCommoditySeries(selectedSymbol, selectedTimeframe),
-    [selectedSymbol, selectedTimeframe],
-  );
-  const commoditySummary = useMemo(
-    () => buildCommoditySummary(selectedSymbol, selectedTimeframe, commodityChartData),
-    [commodityChartData, selectedSymbol, selectedTimeframe],
-  );
+
+  const commodityChartData = useMemo((): CommodityChartPoint[] => {
+    if (historyQuery.data && historyQuery.data.length > 0) {
+      return buildLiveChartSeries(historyQuery.data);
+    }
+    return buildCommoditySeries(selectedSymbol, selectedTimeframe);
+  }, [historyQuery.data, selectedSymbol, selectedTimeframe]);
+
+  const commoditySummary = useMemo(() => {
+    const liveQuote = quoteQuery.data;
+    const chartPoints = commodityChartData;
+    const lastPoint = chartPoints[chartPoints.length - 1];
+
+    if (liveQuote && lastPoint) {
+      return {
+        price: liveQuote.price,
+        changePct: liveQuote.changePct,
+        volume: liveQuote.volume,
+        marketCapBillionTry: selectedCommodity.marketCapBillionTry,
+        ma20: lastPoint.ma20,
+        ma50: lastPoint.ma50,
+        rsi: lastPoint.rsi,
+      };
+    }
+
+    return buildCommoditySummary(selectedSymbol, selectedTimeframe, commodityChartData);
+  }, [quoteQuery.data, commodityChartData, selectedSymbol, selectedTimeframe, selectedCommodity]);
 
   const filteredSymbols = useMemo(
     () =>
@@ -280,12 +313,6 @@ export default function Home() {
     ];
   }, [locale, selectedCommodity.sector]);
 
-  useEffect(() => {
-    setIsLoadingSymbol(true);
-    const timer = window.setTimeout(() => setIsLoadingSymbol(false), 320);
-    return () => window.clearTimeout(timer);
-  }, [selectedSymbol, selectedTimeframe]);
-
   return (
     <div className="min-h-screen bg-[#0b1220] text-foreground">
       <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_12%,_rgba(27,143,255,0.22),_transparent_32%),radial-gradient(circle_at_88%_16%,_rgba(0,212,255,0.17),_transparent_35%),linear-gradient(180deg,#1a1a2e_0%,#16213e_55%,#0f3460_100%)]" />
@@ -300,7 +327,18 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-lg border border-slate-600 bg-[#111c30]/90 px-3 py-2 text-xs text-slate-300">
-                BIST 100 <span className="font-mono text-cyan-100">{animatedTargets.bist100.toLocaleString("en-US")}</span>
+                BIST 100{" "}
+                {indexQuery.isLoading ? (
+                  <span className="font-mono text-slate-500">—</span>
+                ) : (
+                  <span className={`font-mono ${(indexQuery.data?.changePct ?? 0) >= 0 ? "text-emerald-300" : "text-rose-300"}`}>
+                    {(indexQuery.data?.price ?? animatedTargets.bist100).toLocaleString("en-US")}
+                    <span className="ml-1 text-[10px]">
+                      {(indexQuery.data?.changePct ?? 0) >= 0 ? "▲" : "▼"}
+                      {Math.abs(indexQuery.data?.changePct ?? 0).toFixed(2)}%
+                    </span>
+                  </span>
+                )}
               </span>
               <span className={`rounded-lg border px-3 py-2 text-xs ${selectedSymbolChangeClass}`}>
                 {selectedSymbol} <span className="ml-1 font-mono">{selectedSymbolChangeLabel}</span>
@@ -743,7 +781,11 @@ export default function Home() {
             {locale === "en" ? "Market data snapshot timestamp:" : "Piyasa verisi zaman damgası:"}{" "}
             <span className="font-mono text-cyan-100">{chartFooterTime}</span>
           </p>
-          <p>{locale === "en" ? "Data source: public datasets, delayed simulation feed." : "Kaynak: kamuya açık veri setleri, gecikmeli simülasyon akışı."}</p>
+          <p>
+            {locale === "en"
+              ? `Data source: Yahoo Finance (live · 15-min delay). ${quoteQuery.data ? "Live data active." : "Showing estimated data."}`
+              : `Kaynak: Yahoo Finance (canlı · 15 dk gecikme). ${quoteQuery.data ? "Canlı veri aktif." : "Tahmini veri gösteriliyor."}`}
+          </p>
         </div>
       </footer>
     </div>

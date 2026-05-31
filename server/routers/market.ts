@@ -1,4 +1,5 @@
-import { and, desc, eq, gte } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
+import { and, asc, desc, eq, gte } from "drizzle-orm";
 import { z } from "zod";
 import { BIST100_INDEX_TICKER, BIST100_STOCKS, getStockBySymbol } from "../../shared/bist100";
 import { marketHistory, marketQuotes } from "../../drizzle/schema";
@@ -11,6 +12,63 @@ const HISTORY_TTL_MS = 60 * 60 * 1000;
 
 const memQuoteCache  = new Map<string, YFQuote>();
 const memHistoryCache = new Map<string, { points: YFOHLCVPoint[]; at: number }>();
+
+async function getStaleQuote(yahooTicker: string): Promise<YFQuote | null> {
+  const mem = memQuoteCache.get(yahooTicker);
+  if (mem) return mem;
+  const db = await getDb();
+  if (!db) return null;
+  try {
+    const rows = await db
+      .select()
+      .from(marketQuotes)
+      .where(eq(marketQuotes.yahooTicker, yahooTicker))
+      .orderBy(desc(marketQuotes.fetchedAt))
+      .limit(1);
+    if (rows.length === 0) return null;
+    const r = rows[0];
+    return {
+      symbol: yahooTicker,
+      price: Number(r.price),
+      open: Number(r.open ?? 0),
+      high: Number(r.high ?? 0),
+      low: Number(r.low ?? 0),
+      previousClose: Number(r.previousClose ?? 0),
+      changePct: Number(r.changePct ?? 0),
+      volume: r.volume ?? 0,
+      marketCap: r.marketCap ?? null,
+      fetchedAt: r.fetchedAt.getTime(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function getStaleHistory(yahooTicker: string, intervalRange: string): Promise<YFOHLCVPoint[]> {
+  const cacheKey = `${yahooTicker}:${intervalRange}`;
+  const mem = memHistoryCache.get(cacheKey);
+  if (mem) return mem.points;
+  const db = await getDb();
+  if (!db) return [];
+  try {
+    const rows = await db
+      .select()
+      .from(marketHistory)
+      .where(and(eq(marketHistory.yahooTicker, yahooTicker), eq(marketHistory.intervalRange, intervalRange)))
+      .orderBy(asc(marketHistory.tradeDate));
+    return rows.map(r => ({
+      timestamp: Math.floor(r.fetchedAt.getTime() / 1000),
+      date: r.tradeDate,
+      open: Number(r.open ?? 0),
+      high: Number(r.high ?? 0),
+      low: Number(r.low ?? 0),
+      close: Number(r.close),
+      volume: r.volume ?? 0,
+    }));
+  } catch {
+    return [];
+  }
+}
 
 async function getCachedQuote(yahooTicker: string, symbol: string): Promise<YFQuote | null> {
   const now = Date.now();
@@ -68,8 +126,10 @@ async function getCachedQuote(yahooTicker: string, symbol: string): Promise<YFQu
         });
       } catch { }
     }
+    return fresh;
   }
-  return fresh;
+
+  return getStaleQuote(yahooTicker);
 }
 
 async function getCachedHistory(
@@ -78,7 +138,8 @@ async function getCachedHistory(
   interval: HistoryInterval,
   range: HistoryRange,
 ): Promise<YFOHLCVPoint[]> {
-  const cacheKey = `${yahooTicker}:${interval}:${range}`;
+  const intervalRange = `${interval}:${range}`;
+  const cacheKey = `${yahooTicker}:${intervalRange}`;
   const now = Date.now();
 
   const mem = memHistoryCache.get(cacheKey);
@@ -88,32 +149,43 @@ async function getCachedHistory(
   if (db) {
     try {
       const cutoff = new Date(now - HISTORY_TTL_MS);
-      const rows = await db
-        .select()
+      const freshCheck = await db
+        .select({ fetchedAt: marketHistory.fetchedAt })
         .from(marketHistory)
-        .where(and(eq(marketHistory.yahooTicker, yahooTicker), gte(marketHistory.fetchedAt, cutoff)))
+        .where(
+          and(
+            eq(marketHistory.yahooTicker, yahooTicker),
+            eq(marketHistory.intervalRange, intervalRange),
+            gte(marketHistory.fetchedAt, cutoff),
+          )
+        )
         .orderBy(desc(marketHistory.fetchedAt))
         .limit(1);
 
-      if (rows.length > 0) {
-        const points = await db
+      if (freshCheck.length > 0) {
+        const rows = await db
           .select()
           .from(marketHistory)
-          .where(eq(marketHistory.yahooTicker, yahooTicker))
-          .orderBy(desc(marketHistory.fetchedAt));
+          .where(
+            and(
+              eq(marketHistory.yahooTicker, yahooTicker),
+              eq(marketHistory.intervalRange, intervalRange),
+            )
+          )
+          .orderBy(asc(marketHistory.tradeDate));
 
-        if (points.length > 0) {
-          const mapped: YFOHLCVPoint[] = points.map(p => ({
-            timestamp: Math.floor(p.fetchedAt.getTime() / 1000),
-            date: p.tradeDate,
-            open: Number(p.open ?? 0),
-            high: Number(p.high ?? 0),
-            low: Number(p.low ?? 0),
-            close: Number(p.close),
-            volume: p.volume ?? 0,
+        if (rows.length > 0) {
+          const points: YFOHLCVPoint[] = rows.map(r => ({
+            timestamp: Math.floor(r.fetchedAt.getTime() / 1000),
+            date: r.tradeDate,
+            open: Number(r.open ?? 0),
+            high: Number(r.high ?? 0),
+            low: Number(r.low ?? 0),
+            close: Number(r.close),
+            volume: r.volume ?? 0,
           }));
-          memHistoryCache.set(cacheKey, { points: mapped, at: now });
-          return mapped;
+          memHistoryCache.set(cacheKey, { points, at: now });
+          return points;
         }
       }
     } catch { }
@@ -124,26 +196,38 @@ async function getCachedHistory(
     memHistoryCache.set(cacheKey, { points: fresh, at: now });
     if (db) {
       try {
-        await db.delete(marketHistory).where(eq(marketHistory.yahooTicker, yahooTicker));
-        const toInsert = fresh.map(p => ({
-          symbol,
-          yahooTicker,
-          tradeDate: p.date,
-          open: String(p.open),
-          high: String(p.high),
-          low: String(p.low),
-          close: String(p.close),
-          volume: p.volume,
-          fetchedAt: new Date(p.timestamp * 1000),
-        }));
+        const fetchTime = new Date();
+        await db
+          .delete(marketHistory)
+          .where(
+            and(
+              eq(marketHistory.yahooTicker, yahooTicker),
+              eq(marketHistory.intervalRange, intervalRange),
+            )
+          );
         const CHUNK = 100;
-        for (let i = 0; i < toInsert.length; i += CHUNK) {
-          await db.insert(marketHistory).values(toInsert.slice(i, i + CHUNK));
+        for (let i = 0; i < fresh.length; i += CHUNK) {
+          await db.insert(marketHistory).values(
+            fresh.slice(i, i + CHUNK).map(p => ({
+              symbol,
+              yahooTicker,
+              intervalRange,
+              tradeDate: p.date,
+              open: String(p.open),
+              high: String(p.high),
+              low: String(p.low),
+              close: String(p.close),
+              volume: p.volume,
+              fetchedAt: fetchTime,
+            }))
+          );
         }
       } catch { }
     }
+    return fresh;
   }
-  return fresh;
+
+  return getStaleHistory(yahooTicker, intervalRange);
 }
 
 const timeframeMap: Record<string, { interval: HistoryInterval; range: HistoryRange }> = {
@@ -152,6 +236,10 @@ const timeframeMap: Record<string, { interval: HistoryInterval; range: HistoryRa
   "1M": { interval: "1d",  range: "3mo" },
   "3M": { interval: "1d",  range: "1y"  },
   "1Y": { interval: "1wk", range: "5y"  },
+};
+
+const timeframeMaxPoints: Record<string, number> = {
+  "1D": 1, "1W": 7, "1M": 22, "3M": 66, "1Y": 52,
 };
 
 export const marketRouter = router({
@@ -180,6 +268,7 @@ export const marketRouter = router({
         low: quote?.low ?? null,
         previousClose: quote?.previousClose ?? null,
         fetchedAt: quote?.fetchedAt ?? null,
+        isStale: quote !== null && Date.now() - (quote.fetchedAt) > QUOTE_TTL_MS,
       };
     });
   }),
@@ -193,8 +282,14 @@ export const marketRouter = router({
     .input(z.object({ symbol: z.string().max(16) }))
     .query(async ({ input }) => {
       const stock = getStockBySymbol(input.symbol.toUpperCase());
-      if (!stock) return null;
-      return getCachedQuote(stock.yahooTicker, stock.symbol);
+      if (!stock) {
+        throw new TRPCError({ code: "NOT_FOUND", message: `Unknown symbol: ${input.symbol}` });
+      }
+      const q = await getCachedQuote(stock.yahooTicker, stock.symbol);
+      if (!q) {
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Market data unavailable — no cached or live data found" });
+      }
+      return { ...q, isStale: Date.now() - q.fetchedAt > QUOTE_TTL_MS };
     }),
 
   history: publicProcedure
@@ -204,12 +299,17 @@ export const marketRouter = router({
     }))
     .query(async ({ input }) => {
       const stock = getStockBySymbol(input.symbol.toUpperCase());
-      if (!stock) return [];
+      if (!stock) {
+        throw new TRPCError({ code: "NOT_FOUND", message: `Unknown symbol: ${input.symbol}` });
+      }
       const { interval, range } = timeframeMap[input.timeframe];
-      const points = await getCachedHistory(stock.yahooTicker, stock.symbol, interval, range);
+      const all = await getCachedHistory(stock.yahooTicker, stock.symbol, interval, range);
 
-      const tfMap: Record<string, number> = { "1D": 1, "1W": 7, "1M": 22, "3M": 66, "1Y": 52 };
-      const maxPoints = tfMap[input.timeframe] ?? 52;
-      return points.slice(-maxPoints);
+      if (all.length === 0) {
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Price history unavailable — no cached or live data found" });
+      }
+
+      const maxPoints = timeframeMaxPoints[input.timeframe] ?? 52;
+      return all.slice(-maxPoints);
     }),
 });

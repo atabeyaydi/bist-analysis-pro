@@ -40,6 +40,7 @@ export const marketHistory = mysqlTable("market_history", {
   id: int("id").autoincrement().primaryKey(),
   symbol: varchar("symbol", { length: 16 }).notNull(),
   yahooTicker: varchar("yahooTicker", { length: 24 }).notNull(),
+  intervalRange: varchar("intervalRange", { length: 8 }).notNull(),
   tradeDate: varchar("tradeDate", { length: 10 }).notNull(),
   open: decimal("open", { precision: 14, scale: 4 }),
   high: decimal("high", { precision: 14, scale: 4 }),

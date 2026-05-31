@@ -166,6 +166,20 @@ export function buildCommoditySummary(symbol: string, timeframe: CommodityTimefr
   };
 }
 
+export function buildLiveChartSeries(
+  points: Array<{ date: string; close: number; volume: number }>,
+): CommodityChartPoint[] {
+  const closes = points.map(p => p.close);
+  return points.map((p, index) => ({
+    label: p.date.slice(5),
+    close: p.close,
+    volume: p.volume,
+    ma20: movingAverage(closes, index, 20),
+    ma50: movingAverage(closes, index, 50),
+    rsi: rsi(closes, index),
+  }));
+}
+
 export function buildCommodityNarrative(symbol: string, locale: CommodityLocale) {
   const selected = getCommodityBySymbol(symbol);
   const isBank = selected.sector.en === "Banking";

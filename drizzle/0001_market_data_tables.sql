@@ -18,6 +18,7 @@ CREATE TABLE `market_history` (
   `id` int AUTO_INCREMENT NOT NULL,
   `symbol` varchar(16) NOT NULL,
   `yahooTicker` varchar(24) NOT NULL,
+  `intervalRange` varchar(8) NOT NULL,
   `tradeDate` varchar(10) NOT NULL,
   `open` decimal(14,4),
   `high` decimal(14,4),
@@ -29,4 +30,4 @@ CREATE TABLE `market_history` (
 );
 
 CREATE INDEX `market_quotes_ticker_idx` ON `market_quotes` (`yahooTicker`, `fetchedAt`);
-CREATE INDEX `market_history_ticker_idx` ON `market_history` (`yahooTicker`, `fetchedAt`);
+CREATE INDEX `market_history_ticker_idx` ON `market_history` (`yahooTicker`, `intervalRange`, `fetchedAt`);

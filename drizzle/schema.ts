@@ -1,4 +1,6 @@
 import {
+  bigint,
+  decimal,
   int,
   mysqlEnum,
   mysqlTable,
@@ -7,18 +9,8 @@ import {
   varchar,
 } from "drizzle-orm/mysql-core";
 
-/**
- * Core user table backing auth flow.
- * Extend this file with additional tables as your product grows.
- * Columns use camelCase to match both database fields and generated types.
- */
 export const users = mysqlTable("users", {
-  /**
-   * Surrogate primary key. Auto-incremented numeric value managed by the database.
-   * Use this for relations between tables.
-   */
   id: int("id").autoincrement().primaryKey(),
-  /** Manus OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
@@ -29,5 +21,35 @@ export const users = mysqlTable("users", {
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
 });
 
+export const marketQuotes = mysqlTable("market_quotes", {
+  id: int("id").autoincrement().primaryKey(),
+  symbol: varchar("symbol", { length: 16 }).notNull(),
+  yahooTicker: varchar("yahooTicker", { length: 24 }).notNull(),
+  price: decimal("price", { precision: 14, scale: 4 }).notNull(),
+  open: decimal("open", { precision: 14, scale: 4 }),
+  high: decimal("high", { precision: 14, scale: 4 }),
+  low: decimal("low", { precision: 14, scale: 4 }),
+  previousClose: decimal("previousClose", { precision: 14, scale: 4 }),
+  changePct: decimal("changePct", { precision: 8, scale: 4 }),
+  volume: bigint("volume", { mode: "number" }),
+  marketCap: bigint("marketCap", { mode: "number" }),
+  fetchedAt: timestamp("fetchedAt").notNull(),
+});
+
+export const marketHistory = mysqlTable("market_history", {
+  id: int("id").autoincrement().primaryKey(),
+  symbol: varchar("symbol", { length: 16 }).notNull(),
+  yahooTicker: varchar("yahooTicker", { length: 24 }).notNull(),
+  tradeDate: varchar("tradeDate", { length: 10 }).notNull(),
+  open: decimal("open", { precision: 14, scale: 4 }),
+  high: decimal("high", { precision: 14, scale: 4 }),
+  low: decimal("low", { precision: 14, scale: 4 }),
+  close: decimal("close", { precision: 14, scale: 4 }).notNull(),
+  volume: bigint("volume", { mode: "number" }),
+  fetchedAt: timestamp("fetchedAt").notNull(),
+});
+
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
+export type MarketQuote = typeof marketQuotes.$inferSelect;
+export type MarketHistory = typeof marketHistory.$inferSelect;

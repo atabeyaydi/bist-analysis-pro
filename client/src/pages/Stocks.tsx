@@ -21,7 +21,32 @@ type SortField = "symbol" | "name" | "sector" | "price" | "changePct" | "volume"
 type SortDir = "asc" | "desc";
 
 const WATCHLIST_KEY = "bist-watchlist-v1";
+const SCREENER_STATE_KEY = "bist-screener-state-v1";
 const PAGE_SIZE = 25;
+
+type ScreenerState = {
+  searchTerm: string;
+  sectorFilter: string;
+  sortField: SortField;
+  sortDir: SortDir;
+  page: number;
+};
+
+function loadScreenerState(): ScreenerState {
+  try {
+    const raw = localStorage.getItem(SCREENER_STATE_KEY);
+    if (!raw) return { searchTerm: "", sectorFilter: "all", sortField: "changePct", sortDir: "desc", page: 1 };
+    return JSON.parse(raw) as ScreenerState;
+  } catch {
+    return { searchTerm: "", sectorFilter: "all", sortField: "changePct", sortDir: "desc", page: 1 };
+  }
+}
+
+function saveScreenerState(state: ScreenerState) {
+  try {
+    localStorage.setItem(SCREENER_STATE_KEY, JSON.stringify(state));
+  } catch {}
+}
 
 function loadWatchlist(): Set<string> {
   try {
@@ -106,16 +131,22 @@ function getSectorColor(sector: string): string {
 export default function Stocks() {
   const [, setLocation] = useLocation();
   const [locale] = useState<Locale>("en");
-  const [sortField, setSortField] = useState<SortField>("changePct");
-  const [sortDir, setSortDir] = useState<SortDir>("desc");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [sectorFilter, setSectorFilter] = useState("all");
-  const [page, setPage] = useState(1);
+
+  const initialState = useMemo(() => loadScreenerState(), []);
+  const [sortField, setSortField] = useState<SortField>(initialState.sortField);
+  const [sortDir, setSortDir] = useState<SortDir>(initialState.sortDir);
+  const [searchTerm, setSearchTerm] = useState(initialState.searchTerm);
+  const [sectorFilter, setSectorFilter] = useState(initialState.sectorFilter);
+  const [page, setPage] = useState(initialState.page);
   const [watchlist, setWatchlist] = useState<Set<string>>(loadWatchlist);
 
   useEffect(() => {
     saveWatchlist(watchlist);
   }, [watchlist]);
+
+  useEffect(() => {
+    saveScreenerState({ searchTerm, sectorFilter, sortField, sortDir, page });
+  }, [searchTerm, sectorFilter, sortField, sortDir, page]);
 
   const { data, isLoading, isError, refetch } = trpc.market.bist100List.useQuery(undefined, {
     refetchInterval: 30_000,
@@ -414,7 +445,7 @@ export default function Stocks() {
                     return (
                       <tr
                         key={row.symbol}
-                        onClick={() => setLocation(`/?symbol=${row.symbol}`)}
+                        onClick={() => setLocation(`/stocks/${row.symbol}`)}
                         className="cursor-pointer border-b border-slate-700/15 transition-colors duration-75 hover:bg-cyan-400/5"
                       >
                         <td className="px-2 py-2.5">

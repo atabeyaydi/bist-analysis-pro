@@ -98,3 +98,7 @@ externalPort = 3000
 deploymentTarget = "autoscale"
 run = ["node", "dist/index.js"]
 build = ["pnpm", "build"]
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 90000

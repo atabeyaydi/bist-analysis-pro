@@ -15,7 +15,6 @@ import { useCallback, useMemo, useState } from "react";
 import { useParams, useLocation } from "wouter";
 import {
   Bar,
-  BarChart,
   CartesianGrid,
   ComposedChart,
   Customized,
@@ -90,7 +89,8 @@ function CandlestickLayer({ xAxisMap, yAxisMap, data }: CandleLayerProps) {
   if (!xAxisMap || !yAxisMap || !data || data.length === 0) return null;
 
   const xAxis = Object.values(xAxisMap)[0];
-  const yAxis = Object.values(yAxisMap)[0];
+  // Prefer the named "price" yAxis; fall back to first available
+  const yAxis = yAxisMap["price"] ?? Object.values(yAxisMap)[0];
   if (!xAxis?.scale || !yAxis?.scale) return null;
 
   const xScale = xAxis.scale;
@@ -204,7 +204,7 @@ export default function StockChart() {
 
   const historyQuery = trpc.market.history.useQuery(
     { symbol: symbol ?? "", timeframe },
-    { enabled: !!symbol, retry: 2 },
+    { enabled: !!symbol, retry: 2, refetchInterval: 60_000 },
   );
 
   const candles = useMemo((): OHLCVPoint[] => {
@@ -245,6 +245,11 @@ export default function StockChart() {
   const priceMax = useMemo(() => {
     if (candles.length === 0) return undefined;
     return Math.max(...candles.map((c) => c.high)) * 1.005;
+  }, [candles]);
+
+  const maxVol = useMemo(() => {
+    if (candles.length === 0) return 1;
+    return Math.max(...candles.map((c) => c.volume));
   }, [candles]);
 
   const candleRenderer = useMemo(
@@ -359,7 +364,7 @@ export default function StockChart() {
               </div>
 
               <div className="p-4">
-                <div className="h-80">
+                <div className="h-96">
                   {historyQuery.isLoading ? (
                     <Skeleton className="h-full w-full bg-slate-700/40" />
                   ) : historyQuery.isError || chartData.length === 0 ? (
@@ -391,7 +396,9 @@ export default function StockChart() {
                           tickLine={false}
                           minTickGap={28}
                         />
+                        {/* Primary price axis */}
                         <YAxis
+                          yAxisId="price"
                           domain={[priceMin ?? "auto", priceMax ?? "auto"]}
                           tick={{ fill: "#94a3b8", fontSize: 10 }}
                           axisLine={false}
@@ -401,12 +408,44 @@ export default function StockChart() {
                             v.toLocaleString("tr-TR", { maximumFractionDigits: 0 })
                           }
                         />
+                        {/* Volume axis — hidden, domain scaled so bars occupy bottom ~20% */}
+                        <YAxis
+                          yAxisId="volume"
+                          orientation="right"
+                          domain={[0, maxVol * 5]}
+                          hide
+                        />
                         <Tooltip content={<OHLCTooltip />} />
 
+                        {/* Volume bars rendered first (background) */}
+                        <Bar
+                          yAxisId="volume"
+                          dataKey="volume"
+                          fill="#00d4ff"
+                          fillOpacity={0.18}
+                          radius={[2, 2, 0, 0]}
+                          isAnimationActive={false}
+                        />
+
+                        {/* OHLC candlestick layer — reads yAxisMap["price"] */}
                         <Customized component={candleRenderer} />
 
+                        {/* Visible close-price trend line */}
+                        <Line
+                          yAxisId="price"
+                          type="monotone"
+                          dataKey="close"
+                          stroke="rgba(0,212,255,0.45)"
+                          strokeWidth={1}
+                          dot={false}
+                          isAnimationActive={false}
+                          name="Close"
+                        />
+
+                        {/* Pine indicator overlays on price pane */}
                         {pricePricePlots.map((plot, idx) => (
                           <Line
+                            yAxisId="price"
                             key={plot.id}
                             type="monotone"
                             dataKey={plot.id}
@@ -424,6 +463,7 @@ export default function StockChart() {
 
                         {priceHlines.map((hl) => (
                           <ReferenceLine
+                            yAxisId="price"
                             key={hl.id}
                             y={hl.value}
                             stroke={hl.color}
@@ -437,53 +477,8 @@ export default function StockChart() {
                             }}
                           />
                         ))}
-
-                        <Line
-                          type="monotone"
-                          dataKey="close"
-                          stroke="transparent"
-                          dot={false}
-                          isAnimationActive={false}
-                        />
                       </ComposedChart>
                     </ResponsiveContainer>
-                  )}
-                </div>
-
-                <div className="mt-2 h-20">
-                  {!historyQuery.isLoading && chartData.length > 0 ? (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={chartData} margin={{ top: 0, right: 8, bottom: 0, left: 0 }}>
-                        <XAxis dataKey="label" hide />
-                        <YAxis
-                          tick={{ fill: "#475569", fontSize: 9 }}
-                          axisLine={false}
-                          tickLine={false}
-                          width={72}
-                          tickFormatter={fmtVol}
-                        />
-                        <Tooltip
-                          contentStyle={{
-                            backgroundColor: "#060e1b",
-                            border: "1px solid rgba(0,212,255,0.15)",
-                            borderRadius: 10,
-                            fontSize: 11,
-                          }}
-                          formatter={(value: number) => [fmtVol(value), "Volume"]}
-                        />
-                        <Bar
-                          dataKey="volume"
-                          fill="#00d4ff"
-                          fillOpacity={0.25}
-                          radius={[2, 2, 0, 0]}
-                          isAnimationActive={false}
-                        />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-[10px] text-slate-700">
-                      Volume
-                    </div>
                   )}
                 </div>
 

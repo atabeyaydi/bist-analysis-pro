@@ -37,6 +37,7 @@ import { TickerTape } from "@/components/TickerTape";
 import { trpc } from "@/lib/trpc";
 import type { LucideIcon } from "lucide-react";
 import {
+  AlertTriangle,
   ArrowUpRight,
   BadgeDollarSign,
   Banknote,
@@ -47,6 +48,7 @@ import {
   Landmark,
   Leaf,
   Menu,
+  RefreshCw,
   Scale,
   Search,
   ShieldAlert,
@@ -269,13 +271,13 @@ export default function Home() {
     if (historyQuery.data && historyQuery.data.length > 0) {
       return buildLiveChartSeries(historyQuery.data);
     }
-    return buildCommoditySeries(selectedSymbol, selectedTimeframe);
-  }, [historyQuery.data, selectedSymbol, selectedTimeframe]);
+    return [];
+  }, [historyQuery.data]);
 
   const commoditySummary = useMemo(() => {
     const liveQuote = quoteQuery.data;
     const chartPoints = commodityChartData;
-    const lastPoint = chartPoints[chartPoints.length - 1];
+    const lastPoint = chartPoints.length > 0 ? chartPoints[chartPoints.length - 1] : null;
 
     if (liveQuote && lastPoint) {
       return {
@@ -289,7 +291,19 @@ export default function Home() {
       };
     }
 
-    return buildCommoditySummary(selectedSymbol, selectedTimeframe, commodityChartData);
+    if (!lastPoint) {
+      return {
+        price: liveQuote?.price ?? selectedCommodity.basePrice,
+        changePct: liveQuote?.changePct ?? 0,
+        volume: liveQuote?.volume ?? selectedCommodity.avgVolumeMillion * 1_000_000,
+        marketCapBillionTry: selectedCommodity.marketCapBillionTry,
+        ma20: 0,
+        ma50: 0,
+        rsi: 50,
+      };
+    }
+
+    return buildCommoditySummary(selectedSymbol, selectedTimeframe, chartPoints);
   }, [quoteQuery.data, commodityChartData, selectedSymbol, selectedTimeframe, selectedCommodity]);
 
   const filteredSymbols = useMemo(
@@ -441,9 +455,10 @@ export default function Home() {
                           metricKey={kpi.key as keyof typeof animatedTargets}
                           locale={locale}
                           liveValue={
-                            kpi.key === "bist100"     ? (indexQuery.data?.price ?? null)
-                            : kpi.key === "marketCap" ? liveMarketCapT
-                            : kpi.key === "dailyVolume" ? liveDailyVolumeB
+                            kpi.key === "bist100"          ? (indexQuery.data?.price ?? null)
+                            : kpi.key === "marketCap"      ? liveMarketCapT
+                            : kpi.key === "dailyVolume"    ? liveDailyVolumeB
+                            : kpi.key === "listedCompanies" ? (bist100ListQuery.data?.length ?? null)
                             : null
                           }
                         />
@@ -649,6 +664,14 @@ export default function Home() {
                 <div className="h-72">
                   {isLoadingSymbol ? (
                     <Skeleton className="h-full w-full bg-slate-700/55" />
+                  ) : commodityChartData.length === 0 ? (
+                    <div className="flex h-full flex-col items-center justify-center gap-3">
+                      <AlertTriangle className="h-7 w-7 text-rose-400/55" />
+                      <p className="text-xs text-slate-500">{locale === "en" ? "Chart data unavailable for this timeframe" : "Bu zaman dilimine ait grafik verisi yok"}</p>
+                      <Button variant="outline" size="sm" onClick={() => historyQuery.refetch()} className="border-slate-600 bg-[#111c30] text-xs text-slate-300 hover:bg-[#1a2b45] hover:text-cyan-100">
+                        <RefreshCw className="mr-1.5 h-3 w-3" />{locale === "en" ? "Retry" : "Tekrar Dene"}
+                      </Button>
+                    </div>
                   ) : (
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={commodityChartData}>
@@ -674,6 +697,8 @@ export default function Home() {
                   <div className="mt-4 h-60">
                     {isLoadingSymbol ? (
                       <Skeleton className="h-full w-full bg-slate-700/55" />
+                    ) : commodityChartData.length === 0 ? (
+                      <div className="flex h-full items-center justify-center text-xs text-slate-600">{locale === "en" ? "No volume data" : "Hacim verisi yok"}</div>
                     ) : (
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={commodityChartData}>
@@ -696,6 +721,8 @@ export default function Home() {
                   <div className="mt-4 h-36">
                     {isLoadingSymbol ? (
                       <Skeleton className="h-full w-full bg-slate-700/55" />
+                    ) : commodityChartData.length === 0 ? (
+                      <div className="flex h-full items-center justify-center text-xs text-slate-600">{locale === "en" ? "No RSI data" : "RSI verisi yok"}</div>
                     ) : (
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={commodityChartData}>

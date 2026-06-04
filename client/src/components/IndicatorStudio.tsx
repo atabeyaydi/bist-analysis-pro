@@ -21,7 +21,7 @@ import {
   X,
   AlertCircle,
 } from "lucide-react";
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, memo } from "react";
 
 type Tab = "picker" | "editor";
 
@@ -167,7 +167,7 @@ type Props = {
   onResult: (result: InterpreterResult) => void;
 };
 
-export function IndicatorStudio({ candles, onResult }: Props) {
+export const IndicatorStudio = memo(function IndicatorStudio({ candles, onResult }: Props) {
   const [tab, setTab] = useState<Tab>("picker");
   const [code, setCode] = useState<string>(() => loadLastCode());
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
@@ -673,4 +673,4 @@ export function IndicatorStudio({ candles, onResult }: Props) {
       )}
     </div>
   );
-}
+});

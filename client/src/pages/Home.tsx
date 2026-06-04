@@ -147,6 +147,8 @@ function SectionHeader({
   title: string;
   description: string;
 }) {
+
+
   return (
     <div className="mb-8 max-w-3xl space-y-3 md:mb-10">
       <span className="inline-flex rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.28em] text-cyan-100/85">
@@ -255,6 +257,18 @@ export default function Home() {
     refetchInterval: 30_000,
     retry: 2,
   });
+
+
+  const candles = useMemo(() => {
+    return historyQuery.data?.map((p: any) => ({
+      date: p.date,
+      open: p.open ?? p.close,
+      high: p.high ?? p.close,
+      low: p.low ?? p.close,
+      close: p.close,
+      volume: p.volume ?? 0,
+    })) ?? [];
+  }, [historyQuery.data]);
 
   const liveMarketCapT = useMemo(() => {
     if (!bist100ListQuery.data) return null;
@@ -907,14 +921,7 @@ export default function Home() {
               </h3>
             </div>
             <IndicatorStudio
-              candles={historyQuery.data?.map((p) => ({
-                date: p.date,
-                open: p.open ?? p.close,
-                high: p.high ?? p.close,
-                low: p.low ?? p.close,
-                close: p.close,
-                volume: p.volume ?? 0,
-              })) ?? []}
+              candles={candles}
               onResult={setPineResult}
             />
             {pineResult.plots.length > 0 && (

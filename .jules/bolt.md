@@ -1,0 +1,3 @@
+## 2026-06-05 - Add composite indexes for market data caching queries
+**Learning:** Found that the caching mechanism for market quotes and history lacked appropriate database indexes, forcing sequential scans during `marketRouter` lookups for cached values (e.g. `marketQuotes` by `yahooTicker` + `fetchedAt`, `marketHistory` by `yahooTicker` + `intervalRange` + `fetchedAt` / `tradeDate`). Adding these composite indexes speeds up the cache read paths significantly.
+**Action:** Always verify query plans or indexing strategies for tables queried by complex caching mechanisms, especially composite queries involving filters and sorts.

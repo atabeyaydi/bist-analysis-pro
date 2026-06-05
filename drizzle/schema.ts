@@ -2,6 +2,7 @@ import {
   bigint,
   decimal,
   int,
+  index,
   mysqlEnum,
   mysqlTable,
   text,
@@ -34,7 +35,10 @@ export const marketQuotes = mysqlTable("market_quotes", {
   volume: bigint("volume", { mode: "number" }),
   marketCap: bigint("marketCap", { mode: "number" }),
   fetchedAt: timestamp("fetchedAt").notNull(),
-});
+}, (table) => ({
+  // Optimization: Speeds up querying latest quotes for specific tickers
+  yahooTickerFetchedAtIdx: index("yahooTicker_fetchedAt_idx").on(table.yahooTicker, table.fetchedAt),
+}));
 
 export const marketHistory = mysqlTable("market_history", {
   id: int("id").autoincrement().primaryKey(),
@@ -48,7 +52,12 @@ export const marketHistory = mysqlTable("market_history", {
   close: decimal("close", { precision: 14, scale: 4 }).notNull(),
   volume: bigint("volume", { mode: "number" }),
   fetchedAt: timestamp("fetchedAt").notNull(),
-});
+}, (table) => ({
+  // Optimization: Speeds up checking if cached history exists and is fresh
+  historyLookupIdx: index("history_lookup_idx").on(table.yahooTicker, table.intervalRange, table.fetchedAt),
+  // Optimization: Speeds up fetching cached history ordered by date
+  historyFetchIdx: index("history_fetch_idx").on(table.yahooTicker, table.intervalRange, table.tradeDate),
+}));
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;

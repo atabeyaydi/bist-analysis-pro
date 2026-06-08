@@ -4,7 +4,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { Locale } from "@/lib/bistContent";
 import { trpc } from "@/lib/trpc";
 import { AlertTriangle, ArrowUpDown, ChevronDown, ChevronUp, RefreshCw, Star } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 
 type SortField = "symbol" | "name" | "sector" | "price" | "changePct" | "volume" | "marketCap";
 type SortDir   = "asc" | "desc";
@@ -54,7 +54,7 @@ type Props = {
   onSelectSymbol: (symbol: string) => void;
 };
 
-export function MarketGrid({ locale, selectedSymbol, onSelectSymbol }: Props) {
+export const MarketGrid = memo(function MarketGrid({ locale, selectedSymbol, onSelectSymbol }: Props) {
   const { data, isLoading, isError, refetch, dataUpdatedAt } = trpc.market.bist100List.useQuery(undefined, {
     refetchInterval: 30_000,
     retry: 2,
@@ -313,4 +313,4 @@ export function MarketGrid({ locale, selectedSymbol, onSelectSymbol }: Props) {
       )}
     </div>
   );
-}
+});

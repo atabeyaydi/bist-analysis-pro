@@ -1,9 +1,10 @@
 import { trpc } from "@/lib/trpc";
 import type { Locale } from "@/lib/bistContent";
+import { memo } from "react";
 
 type Props = { locale: Locale };
 
-export function TickerTape({ locale }: Props) {
+export const TickerTape = memo(function TickerTape({ locale }: Props) {
   const { data, isLoading, isError } = trpc.market.bist100List.useQuery(undefined, {
     refetchInterval: 30_000,
     retry: 2,
@@ -89,4 +90,4 @@ export function TickerTape({ locale }: Props) {
       </div>
     </>
   );
-}
+});

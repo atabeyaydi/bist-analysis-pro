@@ -4,6 +4,7 @@ import { buildIndicatorSnippet, interpretPine, type OHLCVPoint, type PlotSeries,
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { oneDark } from "@codemirror/theme-one-dark";
+import { memo } from "react";
 import {
   Activity,
   BarChart2,
@@ -167,7 +168,7 @@ type Props = {
   onResult: (result: InterpreterResult) => void;
 };
 
-export function IndicatorStudio({ candles, onResult }: Props) {
+export const IndicatorStudio = memo(function IndicatorStudio({ candles, onResult }: Props) {
   const [tab, setTab] = useState<Tab>("picker");
   const [code, setCode] = useState<string>(() => loadLastCode());
   const [enabled, setEnabled] = useState<Set<string>>(new Set());
@@ -673,4 +674,4 @@ export function IndicatorStudio({ candles, onResult }: Props) {
       )}
     </div>
   );
-}
+});

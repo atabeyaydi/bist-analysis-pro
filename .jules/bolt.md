@@ -1,0 +1,3 @@
+## 2024-06-10 - Adding DB Indexes for Drizzle ORM
+**Learning:** For performance optimization, Drizzle ORM supports defining table indexes using the `index(...).on(...)` syntax within the second argument of the table definition. It's important to identify common querying patterns with multiple properties (such as `.where(and(eq(marketHistory.yahooTicker, yahooTicker), eq(marketHistory.intervalRange, intervalRange))).orderBy(asc(marketHistory.tradeDate))`) and define composite indexes specifically for them to optimize lookup speed from O(N) to O(log N).
+**Action:** Review routing layers where Drizzle queries are constructed. Map frequently matched columns and sorts to composite indexes in `drizzle/schema.ts`.

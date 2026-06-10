@@ -1,6 +1,7 @@
 import {
   bigint,
   decimal,
+  index,
   int,
   mysqlEnum,
   mysqlTable,
@@ -34,7 +35,11 @@ export const marketQuotes = mysqlTable("market_quotes", {
   volume: bigint("volume", { mode: "number" }),
   marketCap: bigint("marketCap", { mode: "number" }),
   fetchedAt: timestamp("fetchedAt").notNull(),
-});
+}, (table) => ({
+  // ⚡ Bolt Optimization: Composite index for fast lookups by ticker and recency
+  // Accelerates queries in getCachedQuote like: .where(eq(marketQuotes.yahooTicker, yahooTicker)).orderBy(desc(marketQuotes.fetchedAt))
+  tickerFetchedIdx: index("ticker_fetched_idx").on(table.yahooTicker, table.fetchedAt),
+}));
 
 export const marketHistory = mysqlTable("market_history", {
   id: int("id").autoincrement().primaryKey(),
@@ -48,7 +53,12 @@ export const marketHistory = mysqlTable("market_history", {
   close: decimal("close", { precision: 14, scale: 4 }).notNull(),
   volume: bigint("volume", { mode: "number" }),
   fetchedAt: timestamp("fetchedAt").notNull(),
-});
+}, (table) => ({
+  // ⚡ Bolt Optimization: Indexes to accelerate historical data retrievals in getCachedHistory
+  // Accelerates exact interval lookups sorted by trade date or fetch time
+  tickerIntervalDateIdx: index("ticker_interval_date_idx").on(table.yahooTicker, table.intervalRange, table.tradeDate),
+  tickerIntervalFetchedIdx: index("ticker_interval_fetched_idx").on(table.yahooTicker, table.intervalRange, table.fetchedAt),
+}));
 
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;

@@ -302,6 +302,17 @@ export default function Home() {
     return [];
   }, [historyQuery.data]);
 
+  const indicatorCandles = useMemo(() => {
+    return historyQuery.data?.map((p) => ({
+      date: p.date,
+      open: p.open ?? p.close,
+      high: p.high ?? p.close,
+      low: p.low ?? p.close,
+      close: p.close,
+      volume: p.volume ?? 0,
+    })) ?? [];
+  }, [historyQuery.data]);
+
   const commoditySummary = useMemo(() => {
     const liveQuote = quoteQuery.data;
     const chartPoints = commodityChartData;
@@ -907,14 +918,7 @@ export default function Home() {
               </h3>
             </div>
             <IndicatorStudio
-              candles={historyQuery.data?.map((p) => ({
-                date: p.date,
-                open: p.open ?? p.close,
-                high: p.high ?? p.close,
-                low: p.low ?? p.close,
-                close: p.close,
-                volume: p.volume ?? 0,
-              })) ?? []}
+              candles={indicatorCandles}
               onResult={setPineResult}
             />
             {pineResult.plots.length > 0 && (
